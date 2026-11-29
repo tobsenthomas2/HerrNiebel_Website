@@ -10,8 +10,9 @@ Kein Zeitlimit, keine Speicherung (keine Cookies, kein localStorage), keine Frem
 Auf Übersicht und Testseite steht der Hinweis, dass Fehler möglich sind; unter jeder ausgewerteten Aufgabe gibt es
 einen „Fehler melden“-Link (mailto an kontakt@herrniebel.de mit Aufgaben-Nr.).
 
-**Quelle der Aufgaben:** 121 eigene Ankreuzaufgaben zu den Themen der drei eigenen Übungsprüfungen
-(Systementwurf, Funktions- und Systemanalyse, Kundenauftrag „Bäckerei Brandl“). In der echten Gesellenprüfung sind
+**Quelle der Aufgaben:** 150 eigene Ankreuzaufgaben zu den Themen der drei eigenen Übungsprüfungen
+(Systementwurf, Funktions- und Systemanalyse, Kundenauftrag „Bäckerei Brandl“), ergänzt um Blitz- und
+Überspannungsschutz sowie Auftragsabwicklung und Kalkulation (wie im praktischen Prüfungsteil „Kalkulation“). In der echten Gesellenprüfung sind
 die Aufgaben offen zu beantworten; die Tests prüfen das dafür nötige Wissen, die Erklärungen zeigen den Rechenweg.
 Keine Originaltexte der Prüfungen (automatisch gegen die Originale geprüft), keine Hinweise auf Prüfungstermine.
 Abbildungen sind die eigenen Grafiken aus den Übungsprüfungen (WebP).
@@ -64,8 +65,9 @@ Einen Test in `tests.js` ergänzen: `{ id, topic, title, short, icon, desc, ids:
 | E | Energie- und Antriebstechnik | 18 | e1–e3 |
 | L | Licht und Wärme | 14 | l1–l2 |
 | H | Hausanschluss, Bad und E-Mobilität | 15 | h1–h2 |
-| B | Blitzschutz und Erdung | 14 | b1–b2 |
+| B | Blitzschutz, Überspannungsschutz und Erdung | 26 | b1–b3 |
 | K | Kommunikation, Meldetechnik und Steuerung | 17 | k1–k2 |
+| W | Auftragsabwicklung und Kalkulation | 17 | w1–w2 |
 | A | Arbeitssicherheit und Installation | 14 | a1–a2 |
 |  | Gemischter Test (10 zufällige Aufgaben) |  | mix |
 |  | Großer gemischter Test (20 zufällige Aufgaben) |  | mix20 |
