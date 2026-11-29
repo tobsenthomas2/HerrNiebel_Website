@@ -48,6 +48,17 @@ select,input[type=number]{font:inherit;font-size:16px;color:var(--ink);backgroun
 .stackc{display:grid;gap:14px}
 .therm{height:300px}
 .bars{margin-top:8px}
+.info{display:inline-grid;place-items:center;width:26px;height:26px;min-height:0;padding:0;margin-left:8px;vertical-align:-4px;border-radius:50%;border:2px solid var(--cu);background:var(--bg);color:var(--cu);font:700 15px/1 "Barlow Semi Condensed",Barlow,system-ui,sans-serif;cursor:pointer;position:relative}
+.info::after{content:"";position:absolute;inset:-9px;border-radius:50%}
+.info:hover,.info[aria-expanded=true]{background:var(--cu);color:var(--bg)}
+.info:focus-visible{outline:3px solid color-mix(in srgb,var(--cu) 45%,transparent);outline-offset:2px}
+.infobox{margin:12px 0 16px;padding:16px 20px;border:1px solid var(--line);border-left:4px solid var(--cu);border-radius:0 12px 12px 0;background:var(--bg);max-width:860px}
+.infobox h3{margin-bottom:8px}
+.infobox ol{margin:0;padding-left:1.3em;display:grid;gap:10px}
+.infobox .eq{font-family:"Barlow Semi Condensed",Barlow,system-ui,sans-serif;font-weight:600;white-space:nowrap;color:var(--ink)}
+.infobox .eq.big{font-size:19px;color:var(--cu)}
+.infobox .ov{margin-top:12px;color:var(--muted)}
+.infobox .merk{margin-top:10px;padding:10px 14px;background:var(--cu2);border-radius:8px}
 .bar{display:grid;grid-template-columns:4.6em minmax(0,1fr) 6.2em;align-items:center;gap:10px;padding:3px 0;font-size:15px}
 .bar i{display:block;height:16px;border-radius:4px;background:color-mix(in srgb,var(--cu) 35%,transparent)}
 .bar.sel i{background:var(--cu)}.bar.sel{font-weight:600}
@@ -72,7 +83,7 @@ footer{color:var(--muted);font-size:14px}
 </head>
 <body>
 <header class="band top"><div class="wrap row">
-  <div><p class="crumb" style="margin:0 0 10px;font-size:14px"><a href="../../../index.html#/et10/leitungsbemessung" style="color:var(--cu);font-weight:600;text-decoration:none">← herrniebel.de · ET 10 · Leitungsbemessung</a></p>
+  <div><p class="crumb" style="margin:0 0 10px;font-size:14px"><a href="../../../index.html#/et10/leitungsbemessung" style="color:var(--cu);font-weight:600;text-decoration:none">← Leitungsbemessung</a></p>
   <h1>Stromdichte</h1>
   <p class="lead">Drei Simulationen zum Arbeitsblatt „Leitungsbemessung und Absicherung“: Was passiert an einer Engstelle, wie warm wird eine Leitung, und wie wird sie bemessen?</p></div>
   <nav><a href="#engstelle">Engstelle</a><a href="#erwaermung">Erwärmung</a><a href="#bemessung">Bemessung</a></nav>
@@ -112,7 +123,24 @@ footer{color:var(--muted);font-size:14px}
     </div>
   </div>
   <h3 style="margin-top:22px">Zulässige Stromdichte je Querschnitt <span class="sub" id="b2t" style="font-weight:400"></span></h3>
-  <p class="sub">Dünne Leiter haben im Verhältnis zu ihrem Volumen mehr Oberfläche, kühlen besser und dürfen deshalb mit höherer Stromdichte belastet werden.</p>
+  <p class="sub">Dünne Leiter haben im Verhältnis zu ihrem Volumen mehr Oberfläche, kühlen besser und dürfen deshalb mit höherer Stromdichte belastet werden.<button type="button" class="info" id="infoBtn" aria-expanded="false" aria-controls="infoBox" title="Warum ist das so? Mathematische Begründung anzeigen">!</button></p>
+  <div class="infobox" id="infoBox" hidden>
+    <h3>Warum dürfen dünne Leiter eine höhere Stromdichte haben?</h3>
+    <ol>
+      <li><b>Wärme entsteht im ganzen Volumen.</b><br>
+        <span class="eq">P<sub>zu</sub> = I² · R = I² · ρ · l / A</span> und mit <span class="eq">I = J · A</span>:
+        <span class="eq">P<sub>zu</sub> = J² · ρ · A · l</span> – die erzeugte Wärme wächst mit dem Volumen <span class="eq">V = A · l</span>.</li>
+      <li><b>Abgeben kann der Leiter die Wärme nur über seine Oberfläche.</b><br>
+        Runder Leiter: <span class="eq">d = 2 · √(A / π)</span>, Oberfläche <span class="eq">O = π · d · l = 2 · √(π · A) · l</span> – sie wächst nur mit <span class="eq">√A</span>.<br>
+        Abgegebene Wärme: <span class="eq">P<sub>ab</sub> = α · O · Δϑ</span> (α: Wärmeübergang, Δϑ: erlaubte Erwärmung, z. B. 70 °C − 30 °C = 40 K).</li>
+      <li><b>Im Gleichgewicht gilt P<sub>zu</sub> = P<sub>ab</sub>:</b><br>
+        <span class="eq">J² · ρ · A · l = α · 2 · √(π · A) · l · Δϑ</span> ⇒ <span class="eq">J² = 2 · √π · α · Δϑ / (ρ · √A)</span> ⇒ <span class="eq big">J ~ 1 / <sup>4</sup>√A</span></li>
+      <li><b>Zahlenbeispiel:</b> Querschnitt 4-fach (2,5 mm² → 10 mm²): Volumen 4-fach, Oberfläche nur 2-fach. Die zulässige Stromdichte sinkt auf <span class="eq">1 / <sup>4</sup>√4 ≈ 0,71</span>, der zulässige Strom steigt nur auf <span class="eq">4<sup>3/4</sup> ≈ 2,8</span>-fach.</li>
+      <li><b>Vergleich mit der Tabelle</b> (B2, 3 belastete Adern): 2,5 mm² → 20 A (8 A/mm²), 10 mm² → 46 A (4,6 A/mm²). Der Strom steigt nur 2,3-fach – in echten Leitungen bremsen Isolierung und Mantel die Wärmeabgabe zusätzlich, und die Adern heizen sich gegenseitig auf.</li>
+    </ol>
+    <p class="ov" id="ovline"></p>
+    <p class="merk"><b>Merke:</b> Das Volumen wächst mit A, die Oberfläche nur mit √A. Je dicker der Leiter, desto weniger Oberfläche hat er je Kubikmillimeter Kupfer – also muss die Stromdichte kleiner sein.</p>
+  </div>
   <div class="bars" id="bars"></div>
 </div></section>
 
@@ -137,7 +165,7 @@ footer{color:var(--muted);font-size:14px}
   </div>
 </div></section>
 
-<footer class="band"><div class="wrap">Strombelastbarkeit nach DIN VDE 0298-4 (Kupfer, PVC, 30 °C), Umrechnungsfaktoren für Umgebungstemperatur und Häufung, Leitfähigkeit κ = 56 m/(Ω·mm²). Vereinfachte Lernsimulation – maßgebend sind Tabellenbuch, Normen und Herstellerangaben.</div></footer>
+<footer class="band"><div class="wrap"><p class="ki">Diese Seite enthält mit KI erstellte Inhalte. Trotz sorgfältiger Prüfung können Fehler enthalten sein – Hinweise bitte gern per E-Mail an <a href="mailto:kontakt@herrniebel.de?subject=Fehler%20melden%3A%20Stromdichte" style="color:var(--cu)">kontakt@herrniebel.de</a>.</p>Strombelastbarkeit nach DIN VDE 0298-4 (Kupfer, PVC, 30 °C), Umrechnungsfaktoren für Umgebungstemperatur und Häufung, Leitfähigkeit κ = 56 m/(Ω·mm²). Vereinfachte Lernsimulation – maßgebend sind Tabellenbuch, Normen und Herstellerangaben.</div></footer>
 
 <!-- Impressum und Datenschutz: müssen von jeder Seite aus erreichbar sein -->
 <p class="hn-legal" style="margin:0;padding:10px 12px;text-align:center;font:12px/1.4 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;opacity:.8;position:relative;z-index:1;clear:both"><a href="../../../impressum.html" style="color:inherit;text-decoration:underline">Impressum</a> · <a href="../../../datenschutz.html" style="color:inherit;text-decoration:underline">Datenschutz</a></p>
@@ -248,8 +276,11 @@ function ui2() { const s = st2(), r = calc2(s);
   const js = AS.slice(0, 7).map((A, i) => IR[s.v][s.n - 2][i] * r.f1 * r.f2 / A), mx = Math.max(...js);
   $('b2t').textContent = `(${s.v}, ${s.n} belastete Adern, ${s.t} °C, ${s.h} Stromkreis${s.h > 1 ? 'e' : ''})`;
   $('bars').innerHTML = js.map((j, i) => `<div class="bar ${i === s.ai ? 'sel' : ''}"><span>${fmt(AS[i], AS[i] % 1 ? 1 : 0)} mm²</span><i style="width:${(j / mx * 100).toFixed(1)}%"></i><em>${fmt(j, 1)} A/mm²</em></div>`).join('');
+  const A0 = AS[s.ai], ov = 2 * Math.sqrt(Math.PI / A0);
+  $('ovline').innerHTML = `Für den eingestellten Querschnitt ${fmt(A0, A0 % 1 ? 1 : 0)} mm²: Oberfläche je Volumen O / V = 2 · √(π / A) ≈ <b>${fmt(ov, 2)} mm² je mm³</b> (1,5 mm²: 2,89 · 25 mm²: 0,71).`;
   draw2(); }
 ['i2', 'a2', 'v2', 'n2', 't2', 'h2'].forEach(id => $(id).addEventListener('input', ui2));
+$('infoBtn').addEventListener('click', () => { const open = $('infoBox').hidden; $('infoBox').hidden = !open; $('infoBtn').setAttribute('aria-expanded', String(open)); });
 new ResizeObserver(draw2).observe($('tf'));
 
 /* ---------- 3  Bemessung ---------- */
