@@ -48,6 +48,8 @@ select,input[type=number]{font:inherit;font-size:16px;color:var(--ink);backgroun
 .stackc{display:grid;gap:14px}
 .therm{height:300px}
 .bars{margin-top:8px}
+.eq{font-family:"Barlow Semi Condensed",Barlow,system-ui,sans-serif;font-weight:600;white-space:nowrap;color:var(--ink)}
+.eq.big{font-size:19px;color:var(--cu)}
 .info{display:inline-grid;place-items:center;width:26px;height:26px;min-height:0;padding:0;margin-left:8px;vertical-align:-4px;border-radius:50%;border:2px solid var(--cu);background:var(--bg);color:var(--cu);font:700 15px/1 "Barlow Semi Condensed",Barlow,system-ui,sans-serif;cursor:pointer;position:relative}
 .info::after{content:"";position:absolute;inset:-9px;border-radius:50%}
 .info:hover,.info[aria-expanded=true]{background:var(--cu);color:var(--bg)}
@@ -55,10 +57,20 @@ select,input[type=number]{font:inherit;font-size:16px;color:var(--ink);backgroun
 .infobox{margin:12px 0 16px;padding:16px 20px;border:1px solid var(--line);border-left:4px solid var(--cu);border-radius:0 12px 12px 0;background:var(--bg);max-width:860px}
 .infobox h3{margin-bottom:8px}
 .infobox ol{margin:0;padding-left:1.3em;display:grid;gap:10px}
-.infobox .eq{font-family:"Barlow Semi Condensed",Barlow,system-ui,sans-serif;font-weight:600;white-space:nowrap;color:var(--ink)}
-.infobox .eq.big{font-size:19px;color:var(--cu)}
 .infobox .ov{margin-top:12px;color:var(--muted)}
-.infobox .merk{margin-top:10px;padding:10px 14px;background:var(--cu2);border-radius:8px}
+.merk{margin-top:10px;padding:10px 14px;background:var(--cu2);border-radius:8px}
+.mores{display:grid;gap:10px;margin-top:16px;max-width:860px}
+.more{border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.more>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;min-height:44px;padding:8px 14px;font-weight:600;color:var(--cu)}
+.more>summary::-webkit-details-marker{display:none}
+.more>summary::before{content:"+";flex:none;display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;border:2px solid var(--cu);font:700 15px/1 "Barlow Semi Condensed",Barlow,system-ui,sans-serif}
+.more[open]>summary::before{content:"−";background:var(--cu);color:var(--bg)}
+.more>summary:focus-visible{outline:3px solid color-mix(in srgb,var(--cu) 45%,transparent);outline-offset:2px;border-radius:12px}
+.more>div{padding:0 16px 14px}
+.more ul{margin:.4em 0;padding-left:1.2em;display:grid;gap:6px}
+.more table{border-collapse:collapse;margin:6px 0 8px;font-size:15px;width:100%}
+.more th,.more td{text-align:left;vertical-align:top;padding:5px 12px 5px 0;border-bottom:1px solid var(--line)}
+.more th{font-weight:600;color:var(--muted);font-size:14px}
 .bar{display:grid;grid-template-columns:4.6em minmax(0,1fr) 6.2em;align-items:center;gap:10px;padding:3px 0;font-size:15px}
 .bar i{display:block;height:16px;border-radius:4px;background:color-mix(in srgb,var(--cu) 35%,transparent)}
 .bar.sel i{background:var(--cu)}.bar.sel{font-weight:600}
@@ -66,8 +78,10 @@ select,input[type=number]{font:inherit;font-size:16px;color:var(--ink);backgroun
 .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 button{font:inherit;font-weight:600;font-size:15px;min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid var(--cu);background:var(--bg);color:var(--cu);cursor:pointer}
 button:hover{background:var(--cu2)}button.on{background:var(--cu);color:var(--bg)}
+button.chk{border-style:dashed}
 .form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px}
 .form .ctrl label{font-size:14px;display:block}
+.form .wide{grid-column:1/-1}
 .steps{list-style:none;margin:0;padding:0;counter-reset:s;position:sticky;top:12px}
 .steps li{counter-increment:s;display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}
 .steps li::before{content:counter(s);width:30px;height:30px;border-radius:50%;background:var(--cu);color:var(--bg);display:grid;place-items:center;font-weight:700;font-family:"Barlow Semi Condensed",Barlow,system-ui,sans-serif}
@@ -79,6 +93,8 @@ button:hover{background:var(--cu2)}button.on{background:var(--cu);color:var(--bg
 footer{color:var(--muted);font-size:14px}
 @media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}.steps{position:static}}
 @media(max-width:480px){.form{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:400px){.eq{white-space:normal}}
+@media print{.more:not([open]),.info,nav,#pre{display:none}}
 </style>
 </head>
 <body>
@@ -91,34 +107,51 @@ footer{color:var(--muted);font-size:14px}
 
 <section class="band" id="engstelle"><div class="wrap">
   <h2>Engstelle: hier ist der Strom dichter</h2>
-  <p class="sub">Durch jeden Querschnitt fließt derselbe Strom. Die Linien zeigen die Stromdichte, die Punkte die Bewegung der Elektronen. Je heißer, desto röter leuchtet der Leiter.</p>
-  <div class="fig" id="cf"><canvas id="cv" role="img" aria-label="Kupferleiter mit Engstelle, Stromlinien und bewegten Elektronen"></canvas></div>
+  <p class="sub">Durch jeden Querschnitt fließt derselbe Strom. Die weißen Linien zeigen die Stromdichte: Je enger sie liegen, desto größer ist sie. Die blauen Punkte sind die Elektronen. Sie sind überall gleich dicht gepackt und driften dort schneller, wo die Stromdichte größer ist. Je heißer, desto röter leuchtet der Leiter.</p>
+  <div class="fig" id="cf"><canvas id="cv" role="img" aria-label="Kupferleiter mit Engstelle, Stromlinien und driftenden Elektronen"></canvas></div>
   <div class="ctrls">
-    <div class="ctrl"><label for="i1">Strom I <b id="i1v"></b></label><input type="range" id="i1" min="1" max="60" step="1" value="23"></div>
-    <div class="ctrl"><label for="a1">Querschnitt A <b id="a1v"></b></label><input type="range" id="a1" min="0" max="6" step="1" value="2"></div>
+    <div class="ctrl"><label for="i1">Strom I <b id="i1v"></b></label><input type="range" id="i1" min="1" max="60" step="1" value="16"></div>
+    <div class="ctrl"><label for="a1">Querschnitt A <b id="a1v"></b></label><input type="range" id="a1" min="0" max="6" step="1" value="1"></div>
     <div class="ctrl"><label for="k1">Engstelle (Rest-Querschnitt) <b id="k1v"></b></label><input type="range" id="k1" min="20" max="100" step="5" value="50"></div>
   </div>
   <div class="figs" id="f1"></div>
   <p class="note" id="n1"></p>
+  <div class="mores">
+    <details class="more"><summary><span>Formel: Stromdichte J = I / A</span></summary><div>
+      <p><span class="eq big">J = I / A</span></p>
+      <table><tr><td><b>J</b></td><td>Stromdichte in A/mm²</td></tr><tr><td><b>I</b></td><td>Strom in A</td></tr><tr><td><b>A</b></td><td>Leiterquerschnitt in mm²</td></tr></table>
+      <p id="jx"></p>
+      <p>Umgestellt: <span class="eq">I = J · A</span> und <span class="eq">A = I / J</span>.</p>
+    </div></details>
+    <details class="more"><summary><span>Wie schnell sind die Elektronen wirklich?</span></summary><div>
+      <p>Die Driftgeschwindigkeit ist <span class="eq">v = J / (n · e)</span>. Kupfer hat etwa n = 8,5 · 10²⁸ freie Elektronen je m³, die Elementarladung ist e = 1,6 · 10⁻¹⁹ C.</p>
+      <p id="vx"></p>
+      <p>Trotzdem leuchtet die Lampe sofort: Das elektrische Feld breitet sich fast mit Lichtgeschwindigkeit entlang der Leitung aus und setzt alle Elektronen gleichzeitig in Bewegung – wie Wasser in einem Schlauch, der schon voll ist.</p>
+      <p>Die Simulation ist eine Momentaufnahme wie bei Gleichstrom. Bei 50-Hz-Wechselstrom pendeln die Elektronen nur hin und her, und zwar um wenige Tausendstel Millimeter.</p>
+    </div></details>
+  </div>
 </div></section>
 
 <section class="band alt" id="erwaermung"><div class="wrap">
   <h2>Wie warm wird die Leitung?</h2>
-  <p class="sub">Die Strombelastbarkeit hängt vom Querschnitt und davon ab, wie gut die Leitung ihre Wärme loswird. Bei I = I<sub>z</sub> erreicht eine PVC-Leitung 70 °C.</p>
+  <p class="sub">Die Strombelastbarkeit hängt vom Querschnitt und davon ab, wie gut die Leitung ihre Wärme loswird. Bei I = I<sub>z</sub> erreicht eine PVC-Leitung 70 °C. Tabellenwerte wie im Tabellenbuch: Kupfer, PVC, Umgebung 25 °C.</p>
   <div class="two">
     <div class="stackc">
-      <div class="ctrl"><label for="i2">Strom I <b id="i2v"></b></label><input type="range" id="i2" min="1" max="80" step="1" value="25"></div>
-      <div class="ctrl"><label for="a2">Querschnitt A <b id="a2v"></b></label><input type="range" id="a2" min="0" max="6" step="1" value="2"></div>
+      <div class="ctrl"><label for="i2">Strom I <b id="i2v"></b></label><input type="range" id="i2" min="1" max="80" step="1" value="16"></div>
+      <div class="ctrl"><label for="a2">Querschnitt A <b id="a2v"></b></label><input type="range" id="a2" min="0" max="6" step="1" value="0"></div>
       <div class="ctrl"><label for="v2">Verlegeart</label><select id="v2">
-        <option value="A1">A1 – in wärmegedämmter Wand</option><option value="B1">B1 – Einzeladern im Rohr/Kanal</option>
-        <option value="B2" selected>B2 – mehradrige Leitung im Kanal</option><option value="C">C – direkt auf/in der Wand</option>
-        <option value="E">E – frei in Luft</option></select></div>
-      <div class="ctrl"><label for="n2">Belastete Adern</label><select id="n2"><option value="2">2 (Wechselstrom)</option><option value="3" selected>3 (Drehstrom)</option></select></div>
-      <div class="ctrl"><label for="t2">Umgebungstemperatur <b id="t2v"></b></label><input type="range" id="t2" min="10" max="50" step="5" value="30"></div>
+        <option value="A1">A1 – Aderleitungen im Rohr in wärmegedämmter Wand</option>
+        <option value="A2">A2 – Mantelleitung im Rohr in wärmegedämmter Wand</option>
+        <option value="B1">B1 – Aderleitungen im Rohr/Kanal auf oder in der Wand</option>
+        <option value="B2">B2 – Mantelleitung im Rohr/Kanal auf oder in der Wand</option>
+        <option value="C" selected>C – Mantelleitung direkt auf der Wand oder im Putz</option>
+        <option value="E">E – Leitung frei in Luft</option></select></div>
+      <div class="ctrl"><label for="n2">Belastete Adern</label><select id="n2"><option value="2" selected>2 (Wechselstrom)</option><option value="3">3 (Drehstrom)</option></select></div>
+      <div class="ctrl"><label for="t2">Umgebungstemperatur <b id="t2v"></b></label><input type="range" id="t2" min="10" max="50" step="5" value="25"></div>
       <div class="ctrl"><label for="h2">Gebündelte Stromkreise <b id="h2v"></b></label><input type="range" id="h2" min="1" max="6" step="1" value="1"></div>
     </div>
     <div>
-      <div class="fig therm" id="tf"><svg id="ts" role="img" aria-label="Thermometer der Leitertemperatur"></svg></div>
+      <div class="fig therm" id="tf"><svg id="ts" role="img" aria-label="Thermometer der Leitertemperatur und Querschnitt der Leitung"></svg></div>
       <div class="figs" id="f2"></div>
     </div>
   </div>
@@ -127,60 +160,127 @@ footer{color:var(--muted);font-size:14px}
   <div class="infobox" id="infoBox" hidden>
     <h3>Warum dürfen dünne Leiter eine höhere Stromdichte haben?</h3>
     <ol>
-      <li><b>Wärme entsteht im ganzen Volumen.</b><br>
+      <li><b>Wärmeleistung entsteht im ganzen Volumen.</b><br>
         <span class="eq">P<sub>zu</sub> = I² · R = I² · ρ · l / A</span> und mit <span class="eq">I = J · A</span>:
-        <span class="eq">P<sub>zu</sub> = J² · ρ · A · l</span> – die erzeugte Wärme wächst mit dem Volumen <span class="eq">V = A · l</span>.</li>
-      <li><b>Abgeben kann der Leiter die Wärme nur über seine Oberfläche.</b><br>
+        <span class="eq">P<sub>zu</sub> = J² · ρ · A · l</span> – die erzeugte Wärmeleistung wächst mit dem Volumen <span class="eq">V = A · l</span>.</li>
+      <li><b>Abgeben kann der Leiter die Wärmeleistung nur über seine Oberfläche.</b><br>
         Runder Leiter: <span class="eq">d = 2 · √(A / π)</span>, Oberfläche <span class="eq">O = π · d · l = 2 · √(π · A) · l</span> – sie wächst nur mit <span class="eq">√A</span>.<br>
-        Abgegebene Wärme: <span class="eq">P<sub>ab</sub> = α · O · Δϑ</span> (α: Wärmeübergang, Δϑ: erlaubte Erwärmung, z. B. 70 °C − 30 °C = 40 K).</li>
+        Abgegebene Wärmeleistung: <span class="eq">P<sub>ab</sub> = α · O · Δϑ</span> (α: Wärmeübergang, Δϑ: erlaubte Erwärmung, z. B. 70 °C − 25 °C = 45 K).</li>
       <li><b>Im Gleichgewicht gilt P<sub>zu</sub> = P<sub>ab</sub>:</b><br>
         <span class="eq">J² · ρ · A · l = α · 2 · √(π · A) · l · Δϑ</span> ⇒ <span class="eq">J² = 2 · √π · α · Δϑ / (ρ · √A)</span> ⇒ <span class="eq big">J ~ 1 / <sup>4</sup>√A</span></li>
       <li><b>Zahlenbeispiel:</b> Querschnitt 4-fach (2,5 mm² → 10 mm²): Volumen 4-fach, Oberfläche nur 2-fach. Die zulässige Stromdichte sinkt auf <span class="eq">1 / <sup>4</sup>√4 ≈ 0,71</span>, der zulässige Strom steigt nur auf <span class="eq">4<sup>3/4</sup> ≈ 2,8</span>-fach.</li>
-      <li><b>Vergleich mit der Tabelle</b> (B2, 3 belastete Adern): 2,5 mm² → 20 A (8 A/mm²), 10 mm² → 46 A (4,6 A/mm²). Der Strom steigt nur 2,3-fach – in echten Leitungen bremsen Isolierung und Mantel die Wärmeabgabe zusätzlich, und die Adern heizen sich gegenseitig auf.</li>
+      <li><b>Vergleich mit der Tabelle</b> (B2, 3 belastete Adern, 25 °C): 2,5 mm² → 21 A (8,4 A/mm²), 10 mm² → 49 A (4,9 A/mm²). Der Strom steigt nur 2,3-fach – in echten Leitungen bremsen Isolierung und Mantel die Wärmeabgabe zusätzlich, und die Adern heizen sich gegenseitig auf.</li>
     </ol>
     <p class="ov" id="ovline"></p>
     <p class="merk"><b>Merke:</b> Das Volumen wächst mit A, die Oberfläche nur mit √A. Je dicker der Leiter, desto weniger Oberfläche hat er je Kubikmillimeter Kupfer – also muss die Stromdichte kleiner sein.</p>
   </div>
   <div class="bars" id="bars"></div>
+  <div class="mores">
+    <details class="more"><summary><span>Verlegearten, Temperatur und Häufung – kurz erklärt</span></summary><div>
+      <table><tr><th>Verlegeart</th><th>Beispiel</th></tr>
+        <tr><td>A1</td><td>Aderleitungen (z. B. H07V-U) im Rohr in einer wärmegedämmten Wand</td></tr>
+        <tr><td>A2</td><td>Mantelleitung (z. B. NYM-J) im Rohr in einer wärmegedämmten Wand</td></tr>
+        <tr><td>B1</td><td>Aderleitungen im Rohr oder Kanal auf oder in der Wand</td></tr>
+        <tr><td>B2</td><td>Mantelleitung im Rohr oder Kanal auf oder in der Wand</td></tr>
+        <tr><td>C</td><td>Mantelleitung direkt auf der Wand oder im Putz</td></tr>
+        <tr><td>E</td><td>Leitung frei in Luft mit Abstand zur Wand, z. B. auf einer gelochten Kabelwanne</td></tr></table>
+      <p>Je besser die Leitung ihre Wärme abgeben kann, desto mehr Strom darf fließen: In der gedämmten Wand (A) kühlt sie am schlechtesten, frei in Luft (E) am besten. Ist eine Leitung auf mehr als 0,4 m Länge <b>ganz von Wärmedämmung umgeben</b>, darf sie nur noch mit der Hälfte belastet werden.</p>
+      <p><span class="eq">I<sub>z</sub> = I<sub>r</sub> · f<sub>1</sub> · f<sub>2</sub></span> – f<sub>1</sub> berücksichtigt die Umgebungstemperatur (wärmere Umgebung, weniger Luft bis 70 °C), f<sub>2</sub> die Häufung (mehrere belastete Stromkreise nebeneinander heizen sich gegenseitig auf).</p>
+      <p><b>25 °C oder 30 °C?</b> Die Werte hier stammen wie im Tabellenbuch aus der Tabelle für 25 °C Umgebung (DIN VDE 0298-4). Internationale Tabellen (IEC) gehen von 30 °C aus, dort sind die Werte etwa 6 % kleiner.</p>
+    </div></details>
+    <details class="more"><summary><span>Belastete Adern – welche zählen?</span></summary><div>
+      <p>Belastet sind nur die Adern, die im Betrieb Strom führen und dadurch warm werden.</p>
+      <ul><li><b>Wechselstrom:</b> Der Strom fließt über L hin und über N zurück – 2 belastete Adern. Der PE führt nur im Fehlerfall Strom.</li>
+        <li><b>Drehstrom:</b> L1, L2 und L3 führen Strom. Bei gleichmäßiger Last heben sich die drei Ströme im N auf, er bleibt (fast) stromlos – 3 belastete Adern.</li>
+        <li><b>Ausnahme:</b> Viele Netzteile, LED-Treiber und Umrichter erzeugen Oberschwingungen. Die addieren sich im N, er kann dann sogar mehr Strom führen als die Außenleiter und zählt als belastete Ader.</li></ul>
+    </div></details>
+    <details class="more"><summary><span>Warum höchstens 70 °C?</span></summary><div>
+      <p>70 °C ist die höchste zulässige Dauertemperatur am Leiter für PVC-isolierte Leitungen wie NYM-J oder H07V-U. Im Kurzschluss dürfen es kurzzeitig 160 °C werden.</p>
+      <p>Wird es dauerhaft wärmer, entweichen Weichmacher aus dem PVC: Die Isolierung wird spröde und rissig, es drohen Isolationsfehler, Kurzschluss und Brand. Faustregel: Etwa 10 K mehr halbieren die Lebensdauer der Isolierung.</p>
+      <p>Kabel mit VPE-Isolierung (vernetztes Polyethylen, z. B. N2XY) dürfen 90 °C warm werden und sind deshalb höher belastbar.</p>
+    </div></details>
+  </div>
 </div></section>
 
 <section class="band" id="bemessung"><div class="wrap">
   <h2>Leitungsbemessung Schritt für Schritt</h2>
-  <p class="sub">Startet mit dem Hochdruckreiniger aus dem Arbeitsblatt. Ändern Sie die Werte oder wählen Sie ein anderes Beispiel.</p>
-  <div class="btns" id="pre"><button data-p="0" class="on">Hochdruckreiniger (Arbeitsblatt)</button><button data-p="1">Wallbox 11 kW</button><button data-p="2">Durchlauferhitzer 21 kW</button></div>
+  <p class="sub">Startet mit einem Kompressor. Werte ändern oder ein anderes Beispiel wählen. Den Hochdruckreiniger vom Arbeitsblatt erst aufdecken, wenn die eigene Lösung steht.</p>
+  <div class="btns" id="pre"><button data-p="0" class="on">Kompressor 4 kW</button><button data-p="1">Wallbox 11 kW</button><button data-p="2">Durchlauferhitzer 21 kW</button><button data-p="3" class="chk">Arbeitsblatt: Lösung prüfen</button></div>
   <div class="two">
-    <div class="form">
-      <div class="ctrl"><label for="u3">Netz</label><select id="u3"><option value="400">3~ 400 V</option><option value="230">1~ 230 V</option></select></div>
-      <div class="ctrl"><label for="ib3">Bemessungsstrom I<sub>B</sub> (A)</label><input type="number" id="ib3" min="1" max="120" step="0.1" value="23"></div>
-      <div class="ctrl"><label for="cos3">cos φ</label><input type="number" id="cos3" min="0.5" max="1" step="0.01" value="0.79"></div>
-      <div class="ctrl"><label for="an3">Anschluss</label><select id="an3"><option value="s">Steckdose</option><option value="f">fest angeschlossen</option></select></div>
-      <div class="ctrl"><label for="mo3">Anlaufstrom (· I<sub>B</sub>)</label><select id="mo3"><option value="1">kein Motor</option><option value="3">3 (Stern-Dreieck)</option><option value="5" selected>5</option><option value="7">7</option></select></div>
-      <div class="ctrl"><label for="v3">Verlegeart</label><select id="v3"><option>A1</option><option>B1</option><option selected>B2</option><option>C</option><option>E</option></select></div>
-      <div class="ctrl"><label for="t3">Umgebung (°C)</label><select id="t3"><option>10</option><option>15</option><option>20</option><option>25</option><option selected>30</option><option>35</option><option>40</option><option>45</option><option>50</option></select></div>
-      <div class="ctrl"><label for="h3">Gebündelte Stromkreise</label><select id="h3"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></div>
-      <div class="ctrl"><label for="l3">Leitungslänge (m)</label><input type="number" id="l3" min="1" max="300" step="1" value="30"></div>
-      <div class="ctrl"><label for="du3">max. Spannungsfall (%)</label><input type="number" id="du3" min="0.5" max="5" step="0.5" value="3"></div>
+    <div>
+      <div class="form">
+        <div class="ctrl"><label for="u3">Netz</label><select id="u3"><option value="400">3~ 400 V</option><option value="230">1~ 230 V</option></select></div>
+        <div class="ctrl"><label for="ib3">Bemessungsstrom I<sub>B</sub> (A)</label><input type="number" id="ib3" min="1" max="120" step="0.1" value="8.5"></div>
+        <div class="ctrl"><label for="cos3">cos φ</label><input type="number" id="cos3" min="0.5" max="1" step="0.01" value="0.8"></div>
+        <div class="ctrl"><label for="an3">Anschluss</label><select id="an3"><option value="s">Steckdose</option><option value="f">fest angeschlossen</option><option value="w">Ladepunkt (Wallbox)</option></select></div>
+        <div class="ctrl"><label for="mo3">Anlaufstrom (· I<sub>B</sub>)</label><select id="mo3"><option value="1">kein Motor</option><option value="3">3 (Stern-Dreieck)</option><option value="5" selected>5</option><option value="7">7</option></select></div>
+        <div class="ctrl"><label for="t3">Umgebung (°C)</label><select id="t3"><option>10</option><option>15</option><option>20</option><option selected>25</option><option>30</option><option>35</option><option>40</option><option>45</option><option>50</option></select></div>
+        <div class="ctrl wide"><label for="v3">Verlegeart</label><select id="v3">
+          <option value="A1">A1 – Aderleitungen im Rohr in wärmegedämmter Wand</option>
+          <option value="A2">A2 – Mantelleitung im Rohr in wärmegedämmter Wand</option>
+          <option value="B1">B1 – Aderleitungen im Rohr/Kanal auf oder in der Wand</option>
+          <option value="B2" selected>B2 – Mantelleitung im Rohr/Kanal auf oder in der Wand</option>
+          <option value="C">C – Mantelleitung direkt auf der Wand oder im Putz</option>
+          <option value="E">E – Leitung frei in Luft</option></select></div>
+        <div class="ctrl"><label for="h3">Gebündelte Stromkreise</label><select id="h3"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></div>
+        <div class="ctrl"><label for="l3">Leitungslänge (m)</label><input type="number" id="l3" min="1" max="300" step="1" value="20"></div>
+        <div class="ctrl wide"><label for="du3">max. Spannungsfall Δu (%)</label><input type="number" id="du3" min="0.5" max="5" step="0.5" value="3"></div>
+      </div>
+      <div class="mores">
+        <details class="more"><summary><span>Warum I<sub>B</sub> ≤ I<sub>n</sub> ≤ I<sub>z</sub>?</span></summary><div>
+          <p><b>Die Sicherung schützt die Leitung</b>, nicht das Gerät.</p>
+          <ul><li><b>I<sub>B</sub> ≤ I<sub>n</sub>:</b> Im normalen Betrieb darf die Sicherung nicht auslösen.</li>
+            <li><b>I<sub>n</sub> ≤ I<sub>z</sub>:</b> Die Leitung muss jeden Strom aushalten, den die Sicherung dauerhaft durchlässt. Deshalb wird der Querschnitt mit I<sub>n</sub> gesucht, nicht mit I<sub>B</sub>.</li></ul>
+          <p>Außerdem muss die Sicherung bei Überlast rechtzeitig auslösen: <span class="eq">I<sub>2</sub> ≤ 1,45 · I<sub>z</sub></span>. Ein Leitungsschutzschalter löst bei I<sub>2</sub> = 1,45 · I<sub>n</sub> sicher aus, mit I<sub>n</sub> ≤ I<sub>z</sub> ist das automatisch erfüllt. Bei Schmelzsicherungen gG ist I<sub>2</sub> größer – deshalb nennt das Tabellenbuch dort teils eine kleinere Sicherung (Angabe „LS/gG“, z. B. 20/16).</p>
+        </div></details>
+        <details class="more"><summary><span>B, C oder D – was ist der Unterschied?</span></summary><div>
+          <table><tr><th>Typ</th><th>Schnellauslösung</th><th>typisch für</th></tr>
+            <tr><td>B</td><td>3 … 5 · I<sub>n</sub></td><td>Steckdosen, Licht, Heizung</td></tr>
+            <tr><td>C</td><td>5 … 10 · I<sub>n</sub></td><td>Motoren, Trafos, viele LED-Treiber</td></tr>
+            <tr><td>D</td><td>10 … 20 · I<sub>n</sub></td><td>große Motoren und Trafos mit hohem Einschaltstrom</td></tr></table>
+          <p><b>Untere Grenze:</b> Darunter löst der Schalter sicher <i>nicht</i> schnell aus. Der Anlaufstrom muss darunter bleiben, sonst fällt er schon beim Einschalten.</p>
+          <p><b>Obere Grenze:</b> Ab hier löst er sicher in Sekundenbruchteilen aus. Der Kurzschlussstrom muss sie erreichen, damit im Fehlerfall schnell abgeschaltet wird: <span class="eq">Z<sub>S</sub> ≤ U<sub>0</sub> / I<sub>a</sub></span>. Beispiel 16 A: B → 230 V / 80 A ≈ 2,9 Ω, C → 1,4 Ω, D → 0,72 Ω. Je höher der Typ, desto kleiner muss die Schleifenimpedanz sein.</p>
+        </div></details>
+        <details class="more"><summary><span>Welcher Spannungsfall ist erlaubt?</span></summary><div>
+          <table><tr><th>Bereich</th><th>Δu</th></tr>
+            <tr><td>Hausanschlusskasten → Zähler</td><td>≤ 0,5 %</td></tr>
+            <tr><td>Zähler → Steckdose/Verbraucher (DIN 18015-1, Wohngebäude)</td><td>≤ 3 %</td></tr>
+            <tr><td>Hausanschlusskasten → Verbraucher (DIN VDE 0100-520)</td><td>≤ 4 %</td></tr></table>
+          <p><b>Steckdose oder fest?</b> Bei Steckdosen wird mit I<sub>n</sub> und cos φ = 1 gerechnet, weil dort später jedes Gerät bis zum Nennstrom der Sicherung hängen kann. Bei fest angeschlossenen Geräten genügt I<sub>B</sub> mit dem cos φ des Geräts.</p>
+          <p><span class="eq">A = 2 · l · I · cos φ / (γ · ΔU)</span> (Wechselstrom)<br><span class="eq">A = √3 · l · I · cos φ / (γ · ΔU)</span> (Drehstrom)</p>
+          <p><b>Warme Leitung, mehr Spannungsfall:</b> γ = 56 m/(Ω·mm²) gilt für Kupfer bei 20 °C. Bei 70 °C sind es nur noch 46 m/(Ω·mm²), nach <span class="eq">γ = γ<sub>20</sub> / (1 + 0,004/K · Δϑ)</span>. Der Spannungsfall einer voll belasteten Leitung ist also gut 20 % größer als gerechnet.</p>
+        </div></details>
+        <details class="more"><summary><span>Wallbox – was zusätzlich gilt</span></summary><div>
+          <ul><li>Jeder Ladepunkt bekommt einen <b>eigenen Stromkreis</b> mit eigenem Leitungsschutzschalter (DIN VDE 0100-722).</li>
+            <li><b>Eigener RCD je Ladepunkt</b>, mindestens Typ A mit I<sub>ΔN</sub> ≤ 30 mA. Gegen glatte Gleichfehlerströme zusätzlich eine 6-mA-DC-Erkennung (meist in der Wallbox eingebaut) – sonst RCD Typ B.</li>
+            <li><b>Dauerlast:</b> Ein E-Auto lädt stundenlang mit vollem Strom. Leitung und Klemmen werden dafür ausgelegt, ohne Abschlag für Gleichzeitigkeit. Mindestquerschnitt laut Hersteller beachten.</li>
+            <li><b>Netzbetreiber:</b> Wallboxen bis 12 kVA (11 kW) müssen angemeldet werden, größere (22 kW) brauchen seine Zustimmung. Seit 2024 gelten Wallboxen über 4,2 kW als steuerbare Verbrauchseinrichtung (§ 14a EnWG).</li></ul>
+        </div></details>
+      </div>
     </div>
     <ol class="steps" id="steps"></ol>
   </div>
 </div></section>
 
-<footer class="band"><div class="wrap"><p class="ki">Diese Seite enthält mit KI erstellte Inhalte. Trotz sorgfältiger Prüfung können Fehler enthalten sein – Hinweise bitte gern per E-Mail an <a href="mailto:kontakt@herrniebel.de?subject=Fehler%20melden%3A%20Stromdichte" style="color:var(--cu)">kontakt@herrniebel.de</a>.</p>Strombelastbarkeit nach DIN VDE 0298-4 (Kupfer, PVC, 30 °C), Umrechnungsfaktoren für Umgebungstemperatur und Häufung, Leitfähigkeit κ = 56 m/(Ω·mm²). Vereinfachte Lernsimulation – maßgebend sind Tabellenbuch, Normen und Herstellerangaben.</div></footer>
+<footer class="band"><div class="wrap"><p class="ki">Diese Seite enthält mit KI erstellte Inhalte. Trotz sorgfältiger Prüfung können Fehler enthalten sein – Hinweise bitte gern per E-Mail an <a href="mailto:kontakt@herrniebel.de?subject=Fehler%20melden%3A%20Stromdichte" style="color:var(--cu)">kontakt@herrniebel.de</a>.</p>Strombelastbarkeit nach DIN VDE 0298-4 wie im Tabellenbuch (Kupfer, PVC, Umgebung 25 °C), Umrechnungsfaktoren für Umgebungstemperatur (bezogen auf 25 °C) und Häufung, Leitfähigkeit γ = 56 m/(Ω·mm²). Vereinfachte Lernsimulation – maßgebend sind Tabellenbuch, Normen und Herstellerangaben.</div></footer>
 
 <!-- Impressum und Datenschutz: müssen von jeder Seite aus erreichbar sein -->
+<style>@media print{.hn-legal{display:none!important}}</style>
 <p class="hn-legal" style="margin:0;padding:10px 12px;text-align:center;font:12px/1.4 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;opacity:.8;position:relative;z-index:1;clear:both"><a href="../../../impressum.html" style="color:inherit;text-decoration:underline">Impressum</a> · <a href="../../../datenschutz.html" style="color:inherit;text-decoration:underline">Datenschutz</a></p>
 <script>
 {
 const $ = id => document.getElementById(id);
 const fmt = (x, d = 1) => x.toLocaleString('de-DE', { minimumFractionDigits: d, maximumFractionDigits: d });
+const fA = x => { for (let d = 0; d < 3; d++) if (Math.abs(x * 10 ** d - Math.round(x * 10 ** d)) < 1e-6) return fmt(x, d); return fmt(x, 3); };
 const AS = [1.5, 2.5, 4, 6, 10, 16, 25, 35, 50];
-const IR = { // DIN VDE 0298-4, Cu, PVC, 30 °C: [2 belastete], [3 belastete]
-  A1: [[15.5,19.5,26,34,46,61,80,99,119],[13.5,18,24,31,42,56,73,89,108]],
-  B1: [[17.5,24,32,41,57,76,101,125,151],[15.5,21,28,36,50,68,89,110,134]],
-  B2: [[16.5,23,30,38,52,69,90,111,133],[15,20,27,34,46,62,80,99,118]],
-  C:  [[19.5,27,36,46,63,85,112,138,168],[17.5,24,32,41,57,76,96,119,144]],
-  E:  [[22,30,40,51,70,94,119,148,180],[18.5,25,34,43,60,80,101,126,153]] };
-const F1 = { 10: 1.22, 15: 1.17, 20: 1.12, 25: 1.06, 30: 1, 35: 0.94, 40: 0.87, 45: 0.79, 50: 0.71 };
+const IR = { // Strombelastbarkeit I_r nach DIN VDE 0298-4, Cu, PVC, Umgebung 25 °C (wie Tabellenbuch): [2 belastete], [3 belastete]
+  A1: [[16.5,21,28,36,49,65,85,105,126],[14.5,19,25,33,45,59,77,94,114]],
+  A2: [[16.5,19.5,27,34,46,60,80,98,117],[14,18.5,24,31,41,55,72,88,105]],
+  B1: [[18.5,25,34,43,60,81,107,133,160],[16.5,22,30,38,53,72,94,117,142]],
+  B2: [[17.5,24,32,40,55,73,95,118,141],[16,21,29,36,49,66,85,105,125]],
+  C:  [[21,29,38,49,67,90,119,146,178],[18.5,25,34,43,60,81,102,126,153]],
+  E:  [[23,32,42,54,74,100,126,157,191],[19.5,27,36,46,64,85,107,134,162]] };
+const F1 = { 10: 1.15, 15: 1.11, 20: 1.05, 25: 1, 30: 0.94, 35: 0.88, 40: 0.82, 45: 0.75, 50: 0.67 }; // PVC 70 °C, bezogen auf 25 °C: √((70 − ϑ) / 45)
 const F2 = [1, 1, 0.8, 0.7, 0.65, 0.6, 0.57];
 const IN = [6, 10, 13, 16, 20, 25, 32, 40, 50, 63, 80, 100, 125];
 const probe = document.createElement('span'); probe.hidden = true; document.body.appendChild(probe);
@@ -189,9 +289,10 @@ const mix = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * t));
 const rgb = c => `rgb(${c[0]},${c[1]},${c[2]})`;
 const heat = t => { t = Math.max(0, Math.min(1.6, t)); const c0 = [184, 108, 64], c1 = [214, 88, 40], c2 = [235, 40, 28], c3 = [255, 190, 120];
   return t < 0.8 ? mix(c0, c1, t / 0.8) : t < 1.2 ? mix(c1, c2, (t - 0.8) / 0.4) : mix(c2, c3, (t - 1.2) / 0.4); };
+const VD = 1e6 / (8.5e28 * 1.602e-19) * 1000; // Driftgeschwindigkeit in mm/s je A/mm²
 
 /* ---------- 1  Engstelle ---------- */
-const cv = $('cv'), cf = $('cf'); let ctx = cv.getContext('2d'), W1 = 0, H1 = 0, phase = 0;
+const cv = $('cv'), cf = $('cf'); let ctx = cv.getContext('2d'), W1 = 0, H1 = 0, phase = 0, last = 0;
 const st1 = () => ({ I: +$('i1').value, A: AS[+$('a1').value], k: +$('k1').value / 100 });
 function size1() { const r = window.devicePixelRatio || 1; W1 = cf.clientWidth; H1 = cf.clientHeight; cv.width = W1 * r; cv.height = H1 * r; ctx.setTransform(r, 0, 0, r, 0, 0); }
 new ResizeObserver(() => { size1(); draw1(); }).observe(cf);
@@ -212,38 +313,47 @@ function draw1() {
   // Glanzkante
   ctx.beginPath(); xs.forEach((x, i) => { const y = cy - thick(x, t0, t1) / 2 + 5; i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); });
   ctx.strokeStyle = 'rgba(255,240,225,.45)'; ctx.lineWidth = 3; ctx.stroke();
-  // Stromlinien: Anzahl ~ Strom
+  // Stromlinien: jede Linie steht für etwa 4 A, ihr Abstand zeigt die Stromdichte
   const n = Math.max(2, Math.round(I / 4));
-  ctx.lineWidth = 1.2; ctx.strokeStyle = 'rgba(255,255,255,.75)';
+  ctx.lineWidth = 1; ctx.strokeStyle = 'rgba(255,255,255,.6)';
   for (let j = 0; j < n; j++) { const r = (j + 0.5) / n - 0.5; ctx.beginPath();
     xs.forEach((x, i) => { const y = cy + r * thick(x, t0, t1) * 0.86; i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }); ctx.stroke(); }
-  // Elektronen: Driftgeschwindigkeit ~ Stromdichte, also in der Engstelle schneller
+  // Elektronen: überall gleich dicht (Zeilen ~ Leiterdicke), Driftgeschwindigkeit ~ Stromdichte
   const cum = [0]; for (let i = 1; i < xs.length; i++) cum.push(cum[i - 1] + thick(xs[i], t0, t1));
   const tot = cum[cum.length - 1];
-  const xAt = u => { const v = u * tot; let lo = 0, hi = cum.length - 1; while (hi - lo > 1) { const mid = (lo + hi) >> 1; cum[mid] < v ? lo = mid : hi = mid; } return xs[lo]; };
+  const xAt = u => { const v = u * tot; let lo = 0, hi = cum.length - 1; while (hi - lo > 1) { const mid = (lo + hi) >> 1; cum[mid] < v ? lo = mid : hi = mid; }
+    return xs[lo] + (xs[hi] - xs[lo]) * Math.max(0, Math.min(1, (v - cum[lo]) / ((cum[hi] - cum[lo]) || 1))); };
+  const rows = Math.max(3, Math.round(t0 / 16)), per = Math.max(8, Math.round(W1 / 34));
   ctx.fillStyle = '#1d4f6a';
-  for (let j = 0; j < n; j++) { const r = (j + 0.5) / n - 0.5;
-    for (let m = 0; m < 9; m++) { const u = ((m / 9) + phase + j * 0.137) % 1;
+  for (let j = 0; j < rows; j++) { const r = (j + 0.5) / rows - 0.5, off = (j * 0.37) % 1;
+    for (let m = 0; m < per; m++) { const u = ((m + off) / per + phase) % 1;
       const x = xAt(u), y = cy + r * thick(x, t0, t1) * 0.86;
-      ctx.beginPath(); ctx.arc(x, y, 3.2, 0, 7); ctx.fill(); } }
+      ctx.beginPath(); ctx.arc(x, y, 2.8, 0, 7); ctx.fill(); } }
   // Beschriftung
-  const small = W1 < 560, lx = small ? 12 : W1 * 0.1;
+  const small = W1 < 560, lx = small ? 12 : W1 * 0.1, yt = cy - t0 / 2 - 12, yb = cy + t0 / 2 + 24;
   ctx.font = `600 ${small ? 13 : 15}px Barlow, sans-serif`; ctx.fillStyle = css('--ink'); ctx.textAlign = 'left';
-  ctx.fillText('A = ' + fmt(A, A % 1 ? 1 : 0) + ' mm²', lx, cy + t0 / 2 + 24);
-  ctx.fillText('J = ' + fmt(J) + ' A/mm²', lx, cy - t0 / 2 - 12);
-  ctx.textAlign = 'center';
-  ctx.fillText('A = ' + fmt(A * k, 2) + ' mm²', W1 * (small ? 0.62 : 0.5), cy + t0 / 2 + 24);
-  ctx.fillStyle = css('--hot'); ctx.fillText('J = ' + fmt(Je) + ' A/mm²', W1 * (small ? 0.62 : 0.5), cy - t0 / 2 - 12);
+  const lJ = 'J = ' + fmt(J, 2) + ' A/mm²', lA = 'A = ' + fA(A) + ' mm²';
+  ctx.fillText(lA, lx, yb); ctx.fillText(lJ, lx, yt);
+  if (k < 1) { const nJ = 'J = ' + fmt(Je, 2) + ' A/mm²', nA = 'A = ' + fA(A * k) + ' mm²';
+    const wl = Math.max(ctx.measureText(lJ).width, ctx.measureText(lA).width), wn = Math.max(ctx.measureText(nJ).width, ctx.measureText(nA).width);
+    const xc = Math.min(W1 - wn / 2 - 8, Math.max(W1 * 0.5, lx + wl + 14 + wn / 2)); // mittig über der Engstelle, nur bei Platzmangel nach rechts
+    ctx.textAlign = 'center'; ctx.fillText(nA, xc, yb); ctx.fillStyle = css('--hot'); ctx.fillText(nJ, xc, yt); }
 }
-function tick() { const { I } = st1(); phase = (phase + 0.0006 * I / 10) % 1; draw1(); if (!matchMedia('(prefers-reduced-motion: reduce)').matches) requestAnimationFrame(tick); }
-function ui1() { const { I, A, k } = st1(); const jz = IR.B2[1][AS.indexOf(A)] / A, J = I / A, Je = J / k;
-  $('i1v').textContent = I + ' A'; $('a1v').textContent = fmt(A, A % 1 ? 1 : 0) + ' mm²'; $('k1v').textContent = Math.round(k * 100) + ' %';
+function tick(ts) { const { I, A } = st1(); const dt = last && ts ? Math.min(0.05, (ts - last) / 1000) : 0; last = ts || 0;
+  phase = (phase + 0.0144 * Math.min(I / A, 25) * dt) % 1; draw1();
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) requestAnimationFrame(tick); }
+function ui1() { const { I, A, k } = st1(); const jz = IR.B2[1][AS.indexOf(A)] / A, J = I / A, Je = J / k, vd = J * VD, dv = vd < 0.1 ? 3 : 2;
+  $('i1v').textContent = I + ' A'; $('a1v').textContent = fA(A) + ' mm²'; $('k1v').textContent = Math.round(k * 100) + ' %';
   const fac = (1 / k) ** 2;
   $('f1').innerHTML = [['Stromdichte im Leiter', fmt(J, 2) + ' A/mm²', J > jz ? 'warn' : ''], ['Stromdichte in der Engstelle', fmt(Je, 2) + ' A/mm²', Je > jz ? 'warn' : ''],
-    ['Wärme je Volumen in der Engstelle', fmt(fac, fac < 10 ? 1 : 0) + '-fach', fac > 1.01 ? 'warn' : ''], ['zulässig (B2, 3 Adern)', fmt(jz, 2) + ' A/mm²', 'good']]
+    ['Wärmeleistung je Volumen in der Engstelle', fmt(fac, fac < 10 ? 1 : 0) + '-fach', Je > jz ? 'warn' : ''], ['zulässig (B2, 3 Adern, 25 °C)', fmt(jz, 2) + ' A/mm²', 'good'],
+    ['Driftgeschwindigkeit im Leiter', fmt(vd, dv) + ' mm/s', '']]
     .map(([l, v, c]) => `<div class="k ${c}"><span>${l}</span><b>${v}</b></div>`).join('');
-  $('n1').innerHTML = k < 1 ? `Der Querschnitt ist an der Engstelle auf ${Math.round(k * 100)} % verringert. Die Stromdichte steigt auf das ${fmt(1 / k, 2)}-Fache, die Wärme je Volumen sogar auf das ${fmt(fac, 1)}-Fache (P ~ J²). So entstehen heiße Stellen an gequetschten Leitungen, eingeschnittenen Adern oder lockeren Klemmen.`
-    : 'Ohne Engstelle ist die Stromdichte überall gleich. Ziehen Sie den Regler „Engstelle“ nach links.';
+  $('n1').innerHTML = k < 1 ? `Der Querschnitt ist an der Engstelle auf ${Math.round(k * 100)} % verringert. Die Stromdichte steigt auf das ${fmt(1 / k, 2)}-Fache, die Wärmeleistung je Volumen sogar auf das ${fmt(fac, 1)}-Fache (P ~ J²). So entstehen heiße Stellen an gequetschten Leitungen, eingeschnittenen Adern oder lockeren Klemmen.`
+    : 'Ohne Engstelle ist die Stromdichte überall gleich. Zum Ausprobieren den Regler „Engstelle“ nach links ziehen.';
+  $('jx').innerHTML = `Im Leiter: <span class="eq">J = ${I} A / ${fA(A)} mm² = ${fmt(J, 2)} A/mm²</span>` + (k < 1 ? `<br>In der Engstelle: <span class="eq">J = ${I} A / ${fA(A * k)} mm² = ${fmt(Je, 2)} A/mm²</span>` : '');
+  const sec = 1000 / vd, tt = sec < 120 ? 'etwa ' + fmt(sec, 0) + ' Sekunden' : sec < 7200 ? 'rund ' + fmt(sec / 60, 0) + ' Minuten' : 'rund ' + fmt(sec / 3600, 0) + ' Stunden';
+  $('vx').innerHTML = `Bei J = ${fmt(J, 2)} A/mm²: <span class="eq">v ≈ ${fmt(vd, dv)} mm/s</span>` + (k < 1 ? `, in der Engstelle ${fmt(vd / k, dv)} mm/s` : '') + `. Für 1 m Leitung bräuchte ein Elektron ${tt}.`;
   draw1(); }
 ['i1', 'a1', 'k1'].forEach(id => $(id).addEventListener('input', ui1));
 
@@ -256,62 +366,82 @@ function draw2() { const s = st2(), r = calc2(s), svg = $('ts'), W = $('tf').cli
   const col = r.T > 70 ? 'var(--hot)' : r.T > 60 ? 'var(--cu)' : 'var(--cool)';
   let tk = ''; for (let T = 0; T <= 130; T += 10) tk += T === 70 ? `<text x="${x + 30}" y="${y(T) + 5}" font-size="13" fill="var(--hot)" font-weight="600">70 °C PVC max.</text>`
     : (T === 60 || T === 80) ? '' : `<line x1="${x + 16}" x2="${x + 24}" y1="${y(T)}" y2="${y(T)}" stroke="currentColor" opacity=".5"/><text x="${x + 30}" y="${y(T) + 5}" font-size="13" fill="currentColor" opacity=".7">${T} °C</text>`;
-  const cx = (x + 140 + W) / 2, cr = Math.max(28, Math.min(70, (W - x - 140) / 2 - 6, (H - 80) / 3));
-  // Leitungsquerschnitt: Adern im Mantel, Farbe nach Temperatur
-  const core = (dx, dy, c) => `<circle cx="${cx + dx}" cy="${H / 2 + dy}" r="${cr * 0.3}" fill="${c}" stroke="#7a4a2a"/><circle cx="${cx + dx}" cy="${H / 2 + dy}" r="${cr * 0.2}" fill="${rgb(heat((s.I / r.Iz) ** 2))}"/>`;
-  const cores = s.n === 3 ? [[0, -cr * .42, '#8a5a3c'], [-cr * .42, cr * .28, '#222'], [cr * .42, cr * .28, '#888']] : [[-cr * .36, 0, '#2b5fa8'], [cr * .36, 0, '#8a5a3c']];
-  svg.innerHTML = `<g style="color:var(--ink)">
+  // Leitungsquerschnitt: alle Adern, belastete glühen, N/PE bleiben kalt; A1/B1 = Aderleitungen im Rohr
+  const cx = (x + 140 + W) / 2, cyc = H / 2, cr = Math.max(28, Math.min(66, (W - x - 140) / 2 - 6, (H - 110) / 2.6));
+  const pipe = s.v === 'A1' || s.v === 'B1', glow = rgb(heat((s.I / r.Iz) ** 2)), cold = rgb(heat(0));
+  const ins = s.n === 3 ? [['#8a5a3c', 1], ['#222', 1], ['#888', 1], ['#2b5fa8', 0], ['url(#gnye)', 0]] : [['#8a5a3c', 1], ['#2b5fa8', 1], ['url(#gnye)', 0]];
+  const N = ins.length, rr = cr * (N === 5 ? 0.5 : 0.42), rc = cr * (N === 5 ? 0.25 : 0.3);
+  const cores = ins.map(([c, hot], i) => { const a = -Math.PI / 2 + i * 2 * Math.PI / N, px = cx + rr * Math.cos(a), py = cyc + rr * Math.sin(a);
+    return `<circle cx="${px}" cy="${py}" r="${rc}" fill="${c}" stroke="#4a3a2e" stroke-width="1"/><circle cx="${px}" cy="${py}" r="${rc * 0.6}" fill="${hot ? glow : cold}"/>`; }).join('');
+  const shell = pipe ? `<circle cx="${cx}" cy="${cyc}" r="${cr}" fill="none" stroke="#9a948e" stroke-width="5"/>` : `<circle cx="${cx}" cy="${cyc}" r="${cr}" fill="#d9d4cf" stroke="#9a948e" stroke-width="2"/>`;
+  const name = (pipe ? `${N} × H07V-U ` : `NYM-J ${N} × `) + fA(r.A) + ' mm²';
+  const leg = s.n === 3 ? ['L1, L2, L3 belastet', 'N und PE stromlos'] : ['L und N belastet', 'PE stromlos'];
+  svg.innerHTML = `<defs><pattern id="gnye" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#e3c21c"/><rect width="3" height="6" fill="#2e8b3a"/></pattern></defs><g style="color:var(--ink)">
     <rect x="${x - 10}" y="${top - 12}" width="20" height="${bot - top + 14}" rx="10" fill="none" stroke="currentColor" opacity=".35" stroke-width="2"/>
     <rect x="${x - 6}" y="${y(r.T)}" width="12" height="${bot - y(r.T)}" rx="6" fill="${col}"/>
     <circle cx="${x}" cy="${bot + 8}" r="16" fill="${col}"/>
     <line x1="${x - 18}" x2="${x + 26}" y1="${y(70)}" y2="${y(70)}" stroke="var(--hot)" stroke-dasharray="5 4" stroke-width="2"/>${tk}
-    <circle cx="${cx}" cy="${H / 2}" r="${cr}" fill="#d9d4cf" stroke="#9a948e" stroke-width="2"/>${cores.map(c => core(...c)).join('')}
-    <text x="${cx}" y="${H / 2 + cr + 28}" text-anchor="middle" font-size="18" font-weight="600" fill="${col}">≈ ${fmt(r.T, 0)} °C</text></g>`; }
+    <text x="${cx}" y="${cyc - cr - 12}" text-anchor="middle" font-size="14" font-weight="600" fill="currentColor">${name}</text>
+    ${shell}${cores}
+    <text x="${cx}" y="${cyc + cr + 26}" text-anchor="middle" font-size="18" font-weight="600" fill="${col}">≈ ${fmt(r.T, 0)} °C</text>
+    <text x="${cx}" y="${cyc + cr + 44}" text-anchor="middle" font-size="12.5" fill="currentColor" opacity=".7">${leg[0]}</text>
+    <text x="${cx}" y="${cyc + cr + 59}" text-anchor="middle" font-size="12.5" fill="currentColor" opacity=".7">${leg[1]}</text></g>`; }
 function ui2() { const s = st2(), r = calc2(s);
-  $('i2v').textContent = s.I + ' A'; $('a2v').textContent = fmt(r.A, r.A % 1 ? 1 : 0) + ' mm²'; $('t2v').textContent = s.t + ' °C'; $('h2v').textContent = s.h;
+  $('i2v').textContent = s.I + ' A'; $('a2v').textContent = fA(r.A) + ' mm²'; $('t2v').textContent = s.t + ' °C'; $('h2v').textContent = s.h;
   const over = s.I > r.Iz;
   $('f2').innerHTML = [['Tabellenwert I_r', fmt(r.Ir, 1) + ' A', ''], ['Faktoren f₁ · f₂', fmt(r.f1, 2) + ' · ' + fmt(r.f2, 2), ''], ['Strombelastbarkeit I_z', fmt(r.Iz, 1) + ' A', over ? 'warn' : 'good'],
     ['Stromdichte J', fmt(r.J, 2) + ' A/mm²', over ? 'warn' : ''], ['zulässig J_z', fmt(r.Jz, 2) + ' A/mm²', ''], ['Leitertemperatur', '≈ ' + fmt(r.T, 0) + ' °C', r.T > 70 ? 'warn' : 'good']]
     .map(([l, v, c]) => `<div class="k ${c}"><span>${l.replace(/_(\w)/, '<sub>$1</sub>')}</span><b>${v}</b></div>`).join('');
   const js = AS.slice(0, 7).map((A, i) => IR[s.v][s.n - 2][i] * r.f1 * r.f2 / A), mx = Math.max(...js);
   $('b2t').textContent = `(${s.v}, ${s.n} belastete Adern, ${s.t} °C, ${s.h} Stromkreis${s.h > 1 ? 'e' : ''})`;
-  $('bars').innerHTML = js.map((j, i) => `<div class="bar ${i === s.ai ? 'sel' : ''}"><span>${fmt(AS[i], AS[i] % 1 ? 1 : 0)} mm²</span><i style="width:${(j / mx * 100).toFixed(1)}%"></i><em>${fmt(j, 1)} A/mm²</em></div>`).join('');
+  $('bars').innerHTML = js.map((j, i) => `<div class="bar ${i === s.ai ? 'sel' : ''}"><span>${fA(AS[i])} mm²</span><i style="width:${(j / mx * 100).toFixed(1)}%"></i><em>${fmt(j, 1)} A/mm²</em></div>`).join('');
   const A0 = AS[s.ai], ov = 2 * Math.sqrt(Math.PI / A0);
-  $('ovline').innerHTML = `Für den eingestellten Querschnitt ${fmt(A0, A0 % 1 ? 1 : 0)} mm²: Oberfläche je Volumen O / V = 2 · √(π / A) ≈ <b>${fmt(ov, 2)} mm² je mm³</b> (1,5 mm²: 2,89 · 25 mm²: 0,71).`;
+  $('ovline').innerHTML = `Für den eingestellten Querschnitt ${fA(A0)} mm²: Oberfläche je Volumen O / V = 2 · √(π / A) ≈ <b>${fmt(ov, 2)} mm² je mm³</b> (1,5 mm²: 2,89 · 25 mm²: 0,71).`;
   draw2(); }
 ['i2', 'a2', 'v2', 'n2', 't2', 'h2'].forEach(id => $(id).addEventListener('input', ui2));
 $('infoBtn').addEventListener('click', () => { const open = $('infoBox').hidden; $('infoBox').hidden = !open; $('infoBtn').setAttribute('aria-expanded', String(open)); });
 new ResizeObserver(draw2).observe($('tf'));
 
 /* ---------- 3  Bemessung ---------- */
-const PRE = [{ u: 400, ib: 23, cos: 0.79, an: 's', mo: 5, v: 'B2', t: 30, h: 1, l: 30, du: 3 },
-  { u: 400, ib: 16, cos: 1, an: 'f', mo: 1, v: 'B2', t: 30, h: 1, l: 25, du: 3 },
-  { u: 400, ib: 30.3, cos: 1, an: 'f', mo: 1, v: 'C', t: 30, h: 1, l: 15, du: 3 }];
+const PRE = [{ u: 400, ib: 8.5, cos: 0.8, an: 's', mo: 5, v: 'B2', t: 25, h: 1, l: 20, du: 3 },   // Kompressor 4 kW
+  { u: 400, ib: 16, cos: 1, an: 'w', mo: 1, v: 'B2', t: 25, h: 1, l: 40, du: 3 },                 // Wallbox 11 kW
+  { u: 400, ib: 30.3, cos: 1, an: 'f', mo: 1, v: 'C', t: 25, h: 1, l: 15, du: 3 },                // Durchlauferhitzer 21 kW
+  { u: 400, ib: 23, cos: 0.79, an: 's', mo: 5, v: 'B2', t: 25, h: 1, l: 30, du: 3 }];             // Hochdruckreiniger (Arbeitsblatt)
 const ids3 = { u: 'u3', ib: 'ib3', cos: 'cos3', an: 'an3', mo: 'mo3', v: 'v3', t: 't3', h: 'h3', l: 'l3', du: 'du3' };
 function ui3() { const g = k => $(ids3[k]).value; const U = +g('u'), IB = Math.max(0.1, +g('ib') || 0), cos = Math.min(1, Math.max(0.3, +g('cos') || 1)), an = g('an'), mo = +g('mo'),
-  v = g('v'), t = +g('t'), h = +g('h'), l = Math.max(1, +g('l') || 1), du = Math.max(0.1, +g('du') || 3), dc = U === 400;
+  v = g('v'), t = +g('t'), h = +g('h'), l = Math.max(1, +g('l') || 1), du = Math.max(0.1, +g('du') || 3), dc = U === 400, pipe = v === 'A1' || v === 'B1';
   const In = IN.find(x => x >= IB) || null, IA = IB * mo;
-  let ch = 'B', chWhy = ''; if (mo > 1) { ch = IA < 3 * In ? 'B' : IA < 5 * In ? 'C' : IA < 10 * In ? 'D' : null;
-    chWhy = `Anlaufstrom ≈ ${fmt(IA, 0)} A muss unter der unteren magnetischen Auslöseschwelle bleiben (B: ${3 * In} A, C: ${5 * In} A, D: ${10 * In} A).`; }
+  let ch = 'B', chWhy = ''; if (mo > 1) { ch = !In ? null : IA < 3 * In ? 'B' : IA < 5 * In ? 'C' : IA < 10 * In ? 'D' : null;
+    chWhy = In ? `Anlaufstrom ≈ ${fmt(IA, 0)} A muss unter der unteren Schwelle der Schnellauslösung bleiben (B: ${3 * In} A, C: ${5 * In} A, D: ${10 * In} A).` : '';
+    if (ch === 'D') chWhy += `<br><span class="bad">D löst erst bei 20 · I<sub>n</sub> = ${20 * In} A sicher schnell aus: Schleifenimpedanz Z<sub>S</sub> ≤ 230 V / ${20 * In} A ≈ ${fmt(230 / (20 * In), 2)} Ω nachweisen (Messwert mit 2/3-Regel ≈ ${fmt(230 / (20 * In) * 2 / 3, 2)} Ω).${an === 's' ? ' An Steckdosen unüblich – besser Sanftanlauf oder Herstellerangabe prüfen.' : ''}</span>`; }
   else chWhy = 'Kein Motor: B-Charakteristik genügt in der Regel.';
   const sizes = dc ? [16, 32, 63, 125] : [16, 32, 63]; const sock = an === 's' ? sizes.find(x => x >= In) : null;
-  const sockTxt = an !== 's' ? 'fester Anschluss' : !sock ? 'keine passende Steckdose' : dc ? `CEE ${sock} A, 400 V, rot, 5-polig` : sock === 16 && In <= 16 ? 'Schutzkontakt-Steckdose 16 A (oder CEE 16 A, blau)' : `CEE ${sock} A, 230 V, blau, 3-polig`;
+  const sockTxt = !sock ? 'keine passende Steckdose' : dc ? `CEE ${sock} A, 400 V, rot, 5-polig` : sock === 16 && In <= 16 ? 'Schutzkontakt-Steckdose 16 A (oder CEE 16 A, blau)' : `CEE ${sock} A, 230 V, blau, 3-polig`;
   const adern = dc ? 5 : 3, nb = dc ? 3 : 2;
-  const f = F1[t] * F2[h]; let ai = AS.findIndex((A, i) => IR[v][nb - 2][i] * f >= In); const Iz = ai >= 0 ? IR[v][nb - 2][ai] * f : null;
-  const kU = dc ? Math.sqrt(3) : 2, dU = du / 100 * U, Amin = kU * l * IB * cos / (56 * dU); let au = AS.findIndex(A => A >= Amin);
-  const af = Math.max(ai, au), Af = af >= 0 ? AS[af] : null, dUreal = Af ? kU * l * IB * cos / (56 * Af) : null;
+  const f = F1[t] * F2[h]; const ai = In ? AS.findIndex((A, i) => IR[v][nb - 2][i] * f >= In) : -1; const Iz = ai >= 0 ? IR[v][nb - 2][ai] * f : null;
+  const sockC = an === 's', Iu = sockC && In ? In : IB, cu = sockC ? 1 : cos;
+  const kU = dc ? Math.sqrt(3) : 2, dU = du / 100 * U, Amin = kU * l * Iu * cu / (56 * dU); const au = AS.findIndex(A => A >= Amin);
+  const af = ai < 0 || au < 0 ? -1 : Math.max(ai, au), Af = af >= 0 ? AS[af] : null, dUreal = Af ? kU * l * Iu * cu / (56 * Af) : null;
   const li = (h3, res, why, bad) => `<li><div><h3>${h3}</h3><div class="res ${bad ? 'bad' : ''}">${res}</div><div class="why">${why}</div></div></li>`;
-  const A = x => fmt(x, x % 1 ? 1 : 0) + ' mm²';
+  const A = x => fA(x) + ' mm²';
+  const step3 = an === 's' ? li('Steckdose', sockTxt, 'Bemessungsstrom der Steckdose ≥ Sicherung.' + (sock && sock <= 32 ? ' Zusätzlich RCD mit I<sub>ΔN</sub> ≤ 30 mA (Steckdose bis 32 A).' : ''), !sock)
+    : an === 'w' ? li('Ladepunkt: Fehlerschutz', 'RCD Typ A 30 mA + 6-mA-DC-Erkennung', 'DIN VDE 0100-722: eigener Stromkreis und eigener RCD je Ladepunkt. Die 6-mA-Gleichfehlerstrom-Erkennung steckt meist in der Wallbox – sonst RCD Typ B. Leitung für Dauerlast mit vollem Ladestrom auslegen.')
+    : li('Anschluss', 'fester Anschluss', 'Gerät wird über eine Geräteanschlussdose oder direkt angeschlossen.');
+  const aderRes = adern + (pipe ? ' Aderleitungen' : ' Adern') + (dc ? ' (L1, L2, L3, N, PE)' : ' (L, N, PE)');
+  const aderWhy = dc ? '3 belastete Adern – der N führt bei gleichmäßiger Last keinen Strom.' + (an === 'f' ? ' Bei fest angeschlossenen Drehstromgeräten ohne N genügen 4 Adern.' : an === 'w' ? ' Die Wallbox braucht den N (Elektronik, einphasiges Laden).' : '') : '2 belastete Adern (L und N).';
+  const duWhy = (sockC ? `Steckdosen-Stromkreis: gerechnet mit I<sub>n</sub> = ${fmt(Iu, 0)} A und cos φ = 1, weil dort später jedes Gerät bis ${fmt(Iu, 0)} A hängen kann.` : 'Fester Anschluss: gerechnet mit I<sub>B</sub> und dem cos φ des Geräts.')
+    + `<br>A = ${dc ? '√3' : '2'} · ${l} m · ${fmt(Iu, 1)} A · ${fmt(cu, 2)} / (56 m/(Ω·mm²) · ${fmt(dU, 1)} V) ≈ ${fmt(Amin, 2)} mm² (Δu = ${fmt(du, 1)} % von ${U} V)`;
+  const name = Af ? (pipe ? `${adern} × H07V-U ${A(Af)} im Rohr` : `NYM-J ${adern} × ${A(Af)}`) : '–';
   $('steps').innerHTML =
     li('Sicherung (Bemessungsstrom)', In ? `I<sub>n</sub> = ${In} A` : 'zu groß', `Nächster Normwert über I<sub>B</sub> = ${fmt(IB, 1)} A. Bedingung I<sub>B</sub> ≤ I<sub>n</sub>.`, !In) +
-    li('Auslösecharakteristik', ch && In ? `${ch} ${In}` + (ch === 'B' ? '' : ' oder gG ' + In + ' A') : 'Sanftanlauf oder Herstellerangabe', chWhy, !ch) +
-    li('Steckdose', sockTxt, an === 's' ? 'Bemessungsstrom der Steckdose ≥ Sicherung.' + (sock && sock <= 32 ? ' Zusätzlich RCD mit I<sub>ΔN</sub> ≤ 30 mA (Steckdose bis 32 A).' : '') : 'Gerät wird über Geräteanschlussdose bzw. direkt angeschlossen.', an === 's' && !sock) +
-    li('Adernzahl', dc ? `${adern} Adern (L1, L2, L3, N, PE)` : '3 Adern (L, N, PE)', dc ? `${nb} belastete Adern – der N führt bei gleichmäßiger Last keinen Strom.` + (an === 'f' ? ' Bei fest angeschlossenen Drehstromgeräten ohne N genügen 4 Adern.' : '') : '2 belastete Adern (L und N).') +
+    li('Auslösecharakteristik', ch && In ? `${ch} ${In}` : 'Sanftanlauf oder Herstellerangabe', chWhy, !ch) +
+    step3 +
+    li('Adernzahl', aderRes, aderWhy) +
     li('Querschnitt nach Strombelastbarkeit', ai >= 0 ? A(AS[ai]) : 'über 50 mm²', ai >= 0 ? `Verlegeart ${v}, ${nb} belastete Adern: I<sub>z</sub> = ${fmt(IR[v][nb - 2][ai], 1)} A · ${fmt(F1[t], 2)} · ${fmt(F2[h], 2)} = ${fmt(Iz, 1)} A ≥ I<sub>n</sub> = ${In} A` : 'Tabelle reicht nicht.', ai < 0) +
-    li('Querschnitt nach Spannungsfall', au >= 0 ? A(AS[au]) : 'über 50 mm²', `A = ${dc ? '√3' : '2'} · ${l} m · ${fmt(IB, 1)} A · ${fmt(cos, 2)} / (56 · ${fmt(dU, 1)} V) ≈ ${fmt(Amin, 2)} mm² (ΔU ${fmt(du, 1)} % von ${U} V)`, au < 0) +
-    `<div class="final">Ausführung: <b>${Af ? 'NYM-J ' + (dc ? adern : 3) + ' × ' + A(Af) : '–'}</b><br>${Af ? `Stromdichte J = ${fmt(IB / Af, 2)} A/mm² · Spannungsfall ≈ ${fmt(dUreal / U * 100, 2)} %` : ''}</div>`;
+    li('Querschnitt nach Spannungsfall', au >= 0 ? A(AS[au]) : 'über 50 mm²', duWhy, au < 0) +
+    `<div class="final">Ausführung: <b>${name}</b><br>${Af ? `Stromdichte J = ${fmt(IB / Af, 2)} A/mm² · Spannungsfall ≈ ${fmt(dUreal / U * 100, 2)} %${sockC ? ' (mit I<sub>n</sub>)' : ''}` : ''}</div>`;
 }
-Object.values(ids3).forEach(id => $(id).addEventListener('input', ui3));
+Object.values(ids3).forEach(id => $(id).addEventListener('input', () => { document.querySelectorAll('#pre button').forEach(x => x.classList.remove('on')); ui3(); }));
 $('pre').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const p = PRE[+b.dataset.p];
   for (const k in ids3) $(ids3[k]).value = p[k]; document.querySelectorAll('#pre button').forEach(x => x.classList.toggle('on', x === b)); ui3(); });
 
