@@ -15,6 +15,8 @@ Die Dateien stammen unverändert aus den angegebenen npm-Paketen.
 | `fonts/google-sans.css` | @fontsource/google-sans 5.3.2 | SIL Open Font License 1.1 |
 | `fonts/google-sans-flex.css` | @fontsource-variable/google-sans-flex 5.3.2 | SIL Open Font License 1.1 |
 | `fonts/google-sans-code.css` | @fontsource-variable/google-sans-code 5.3.2 | SIL Open Font License 1.1 |
+| `fonts/barlow.css` | @fontsource/barlow 5.3.0 | SIL Open Font License 1.1 |
+| `fonts/barlow-semi-condensed.css` | @fontsource/barlow-semi-condensed 5.3.0 | SIL Open Font License 1.1 |
 | `fontawesome-free-6.0.0/` | @fortawesome/fontawesome-free 6.0.0 | Icons CC BY 4.0, Fonts OFL 1.1, Code MIT |
 | `three-0.128.0/`, `three-0.146.0/` | three | MIT |
 | `katex-0.16.9/` | katex | MIT |

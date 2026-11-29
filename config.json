@@ -115,6 +115,26 @@
               ]
             }
           ]
+        },
+        {
+          "id": "leitungsbemessung",
+          "title": "Leitungsbemessung",
+          "description": "Leitungen bemessen und absichern",
+          "icon": "📏",
+          "folder": "leitungsbemessung",
+          "children": [
+            {
+              "id": "stromdichte",
+              "title": "Stromdichte",
+              "description": "Simulationen: Engstelle im Leiter, Erwärmung je Verlegeart und Leitungsbemessung Schritt für Schritt.",
+              "icon": "⚡",
+              "folder": "stromdichte",
+              "tags": [
+                "Simulation"
+              ],
+              "badge": "Neu"
+            }
+          ]
         }
       ]
     },
