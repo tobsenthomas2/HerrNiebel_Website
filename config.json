@@ -129,7 +129,7 @@
         {
           "id": "jg11",
           "title": "Jahrgang 11",
-          "description": "1. Ausbildungsjahr",
+          "description": "2. Ausbildungsjahr",
           "icon": "📗",
           "folder": "jahrgang-11",
           "children": [
@@ -175,7 +175,7 @@
         {
           "id": "jg12",
           "title": "Jahrgang 12",
-          "description": "2. Ausbildungsjahr",
+          "description": "3. Ausbildungsjahr",
           "icon": "📘",
           "folder": "jahrgang-12",
           "children": [
@@ -222,7 +222,7 @@
         {
           "id": "jg13",
           "title": "Jahrgang 13",
-          "description": "3. Ausbildungsjahr – Prüfungsvorbereitung",
+          "description": "4. Ausbildungsjahr – Prüfungsvorbereitung",
           "icon": "📙",
           "folder": "jahrgang-13",
           "children": []
@@ -240,7 +240,7 @@
         {
           "id": "jg11",
           "title": "Jahrgang 11",
-          "description": "1. Ausbildungsjahr",
+          "description": "2. Ausbildungsjahr",
           "icon": "📗",
           "folder": "jahrgang-11",
           "children": [
@@ -268,7 +268,7 @@
         {
           "id": "jg12",
           "title": "Jahrgang 12",
-          "description": "2. Ausbildungsjahr",
+          "description": "3. Ausbildungsjahr",
           "icon": "📘",
           "folder": "jahrgang-12",
           "children": []
@@ -276,7 +276,7 @@
         {
           "id": "jg13",
           "title": "Jahrgang 13",
-          "description": "3. Ausbildungsjahr – Prüfungsvorbereitung",
+          "description": "4. Ausbildungsjahr – Prüfungsvorbereitung",
           "icon": "📙",
           "folder": "jahrgang-13",
           "children": []
@@ -294,7 +294,7 @@
         {
           "id": "jg11",
           "title": "Jahrgang 11",
-          "description": "1. Ausbildungsjahr",
+          "description": "2. Ausbildungsjahr",
           "icon": "📗",
           "folder": "jahrgang-11",
           "children": []
@@ -302,7 +302,7 @@
         {
           "id": "jg12",
           "title": "Jahrgang 12",
-          "description": "2. Ausbildungsjahr",
+          "description": "3. Ausbildungsjahr",
           "icon": "📘",
           "folder": "jahrgang-12",
           "children": []
@@ -310,7 +310,7 @@
         {
           "id": "jg13",
           "title": "Jahrgang 13",
-          "description": "3. Ausbildungsjahr – Prüfungsvorbereitung",
+          "description": "4. Ausbildungsjahr – Prüfungsvorbereitung",
           "icon": "📙",
           "folder": "jahrgang-13",
           "children": []
@@ -328,7 +328,7 @@
         {
           "id": "jg11",
           "title": "Jahrgang 11",
-          "description": "1. Ausbildungsjahr",
+          "description": "2. Ausbildungsjahr",
           "icon": "📗",
           "folder": "jahrgang-11",
           "children": [
@@ -375,7 +375,7 @@
         {
           "id": "jg12",
           "title": "Jahrgang 12",
-          "description": "2. Ausbildungsjahr",
+          "description": "3. Ausbildungsjahr",
           "icon": "📘",
           "folder": "jahrgang-12",
           "children": [
@@ -413,7 +413,7 @@
         {
           "id": "jg13",
           "title": "Jahrgang 13",
-          "description": "3. Ausbildungsjahr – Prüfungsvorbereitung",
+          "description": "4. Ausbildungsjahr – Prüfungsvorbereitung",
           "icon": "📙",
           "folder": "jahrgang-13",
           "children": [
@@ -451,7 +451,7 @@
         {
           "id": "jg11",
           "title": "Jahrgang 11",
-          "description": "1. Ausbildungsjahr",
+          "description": "2. Ausbildungsjahr",
           "icon": "📗",
           "folder": "jahrgang-11",
           "children": [
@@ -479,6 +479,7 @@
         {
           "id": "jg12",
           "title": "Jahrgang 12",
+          "description": "3. Ausbildungsjahr",
           "icon": "📘",
           "folder": "jahrgang-12",
           "children": [
@@ -505,7 +506,7 @@
         {
           "id": "jg13",
           "title": "Jahrgang 13",
-          "description": "3. Ausbildungsjahr – Prüfungsvorbereitung",
+          "description": "4. Ausbildungsjahr – Prüfungsvorbereitung",
           "icon": "📙",
           "folder": "jahrgang-13",
           "children": [
