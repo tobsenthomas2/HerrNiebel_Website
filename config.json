@@ -485,12 +485,14 @@
                 {
                   "id": "blitzschutz",
                   "title": "Blitzschutz",
-                  "description": "Simulationen zum Blitzkugel-, Schutzwinkel- & Maschenverfahren",
+                  "description": "Simulationen zum äußeren und inneren Blitzschutz und ein Quiz zum ganzen Skript",
                   "icon": "⚡",
                   "folder": "blitzschutz",
                   "tags": [
-                    "Simulation"
-                  ]
+                    "Simulation",
+                    "Test"
+                  ],
+                  "badge": "Neu"
                 }
               ]
             }

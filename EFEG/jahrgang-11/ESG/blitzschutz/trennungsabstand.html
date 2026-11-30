@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trennungsabstand und Fangstange – Simulation | Blitzschutz</title>
+  <meta name="description" content="Interaktive Simulation zum Trennungsabstand nach DIN EN 62305-3: s = ki · kc / km · l berechnen und eine Fangstange für einen Dachaufbau bemessen.">
+  <link rel="stylesheet" href="assets/blitz.css">
+  <script defer src="assets/blitz.js"></script>
+  <script defer src="assets/sim-trennung.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div id="top-bar"></div>
+    <div class="container hero">
+      <div class="crumbs"><a href="index.html">Blitzschutz</a> / Trennungsabstand</div>
+      <h1>Trennungsabstand und Fangstange</h1>
+      <p>Eine Fangstange soll einen metallenen Dachaufbau schützen. Sie muss so weit entfernt stehen, dass kein Überschlag entsteht – und so hoch sein, dass der Dachaufbau vollständig im Schutzkegel liegt.</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="sim sim--sticky" id="sim-trennung" aria-label="Simulation Trennungsabstand">
+      <div class="sim__stage"><span class="sim__hint"></span>
+        <div class="legend">
+          <span><i style="background:#c8372d;height:4px"></i>Fangstange</span>
+          <span><i style="background:rgba(21,138,69,.3);border:1px solid #158a45"></i>Schutzkegel</span>
+          <span><i style="background:repeating-linear-gradient(45deg,rgba(200,55,45,.45) 0 2px,rgba(200,55,45,.1) 2px 6px);border:1px dashed #c8372d"></i>Trennungsabstand s (Sperrzone)</span>
+          <span><i style="background:#f5b301;border-radius:50%;width:12px;height:12px"></i>Spitze ziehen</span>
+        </div>
+      </div>
+      <div class="sim__panel"></div>
+    </section>
+
+    <div class="text">
+      <div class="card card--accent">
+        <h2>Trennungsabstand</h2>
+        <p>Zu geringe Abstände zwischen dem Blitzschutzsystem und anderen leitfähigen Teilen führen zu gefährlichen, unkontrollierten Überschlägen und damit zu Bränden.</p>
+        <div class="formula">s = k<sub>i</sub> · k<sub>c</sub> / k<sub>m</sub> · l</div>
+        <div class="table-wrap">
+          <table class="data">
+            <thead><tr><th>Faktor</th><th>Bedingung</th><th>Wert</th></tr></thead>
+            <tbody>
+              <tr><td>k<sub>i</sub></td><td>Blitzschutzklasse I</td><td>0,08</td></tr>
+              <tr><td>k<sub>i</sub></td><td>Blitzschutzklasse II</td><td>0,06</td></tr>
+              <tr><td>k<sub>i</sub></td><td>Blitzschutzklasse III und IV</td><td>0,04</td></tr>
+              <tr><td>k<sub>c</sub></td><td>Fangstange</td><td>1,0</td></tr>
+              <tr><td>k<sub>c</sub></td><td>Fang- bzw. Ableitung</td><td>0,5</td></tr>
+              <tr><td>k<sub>m</sub></td><td>Luft</td><td>1,0</td></tr>
+              <tr><td>k<sub>m</sub></td><td>Beton, Ziegel, Holz</td><td>0,5</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="card">
+        <h2>So bemessen Sie die Fangstange</h2>
+        <ol>
+          <li>Trennungsabstand s berechnen und die Stange mindestens im Abstand s aufstellen.</li>
+          <li>Höhe der Stange schätzen und den Schutzwinkel α ablesen.</li>
+          <li>Abstand bis zur äußeren Kante des Objekts: b = s + d.</li>
+          <li>Höhenunterschied: tan α = b / Δh, also Δh = b / tan α.</li>
+          <li>Höhe der Fangstange: h = h<sub>O</sub> + Δh.</li>
+        </ol>
+        <p class="note">Weil α von der Höhe abhängt, ist die erste Rechnung eine Abschätzung. Prüfen Sie das Ergebnis mit dem Winkel der berechneten Höhe.</p>
+      </div>
+      <div class="card">
+        <h2>Gut zu wissen</h2>
+        <ul>
+          <li>Schlägt der Blitz in eine Fangstange ein, führt sie den gesamten Strom: k<sub>c</sub> = 1,0. In einer Fangleitung teilt er sich mindestens auf zwei Richtungen auf: k<sub>c</sub> = 0,5.</li>
+          <li>Je besser das Material zwischen Leitung und Objekt isoliert, desto kleiner darf der Abstand sein – Luft isoliert hier besser als Mauerwerk.</li>
+          <li>Kann der Trennungsabstand nicht eingehalten werden, muss das Objekt über einen Blitzschutz-Potenzialausgleich angeschlossen werden.</li>
+        </ul>
+      </div>
+    </div>
+  </main>
+
+  <footer id="foot"><p><a href="../../../../impressum.html">Impressum</a> · <a href="../../../../datenschutz.html">Datenschutz</a></p></footer>
+</body>
+</html>

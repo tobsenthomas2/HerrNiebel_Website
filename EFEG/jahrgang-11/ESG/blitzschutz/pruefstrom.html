@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prüfströme 10/350 µs und 8/20 µs – Simulation | Blitzschutz</title>
+  <meta name="description" content="Interaktives Diagramm der Prüfströme für Überspannungsschutzgeräte: Wellenformen 10/350 µs und 8/20 µs vergleichen, Stirnzeit und Rückenhalbwertszeit ablesen, Ladung und Energie vergleichen.">
+  <link rel="stylesheet" href="assets/blitz.css">
+  <script defer src="assets/blitz.js"></script>
+  <script defer src="assets/sim-pruefstrom.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div id="top-bar"></div>
+    <div class="container hero">
+      <div class="crumbs"><a href="index.html">Blitzschutz</a> / Prüfströme</div>
+      <h1>Prüfströme 10/350 µs und 8/20 µs</h1>
+      <p>Überspannungsschutzgeräte werden mit genormten Stromimpulsen geprüft. Vergleichen Sie die Verläufe und sehen Sie, warum ein Ableiter Typ 1 viel mehr aushalten muss als ein Typ 2 oder Typ 3.</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="sim" id="sim-pruefstrom" aria-label="Diagramm Prüfströme">
+      <div class="sim__stage">
+        <div class="legend">
+          <span><i style="background:#c8372d;height:4px"></i>Typ 1</span>
+          <span><i style="background:#e08a00;height:4px"></i>Typ 2</span>
+          <span><i style="background:#158a45;height:4px"></i>Typ 3</span>
+          <span><i style="background:none;border-top:2px dashed #142032;height:0"></i><span>Konstruktion T<sub>1</sub> und T<sub>2</sub></span></span>
+          <span>Fahren Sie mit Maus oder Finger über das Diagramm.</span>
+        </div>
+      </div>
+      <div class="sim__panel"></div>
+    </section>
+
+    <div class="text">
+      <div class="card card--accent">
+        <h2>Was bedeutet 10/350 µs?</h2>
+        <ul>
+          <li><strong>Erste Zahl – Stirnzeit T<sub>1</sub>:</strong> Dauer des steilen Anstiegs. Genormt wird sie über die Punkte bei 10 % und 90 % des Scheitelwerts: T<sub>1</sub> = 1,25 · (t<sub>90</sub> − t<sub>10</sub>).</li>
+          <li><strong>Zweite Zahl – Rückenhalbwertszeit T<sub>2</sub>:</strong> Zeit vom Beginn (virtueller Ursprung O<sub>1</sub>) bis der Strom auf die Hälfte des Scheitelwerts abgefallen ist.</li>
+        </ul>
+        <p class="note">Im Arbeitsblatt wird die zweite Zahl vereinfacht als Dauer des Impulses bezeichnet. Genau genommen ist der Strom nach 350 µs erst auf die Hälfte abgefallen – danach fließt er noch eine Weile weiter.</p>
+      </div>
+      <div class="card">
+        <h2>Warum zwei Wellenformen?</h2>
+        <ul>
+          <li><strong>10/350 µs</strong> bildet einen Blitzteilstrom bei direktem Einschlag nach: lange Dauer, sehr viel Ladung und Energie. Damit werden Blitzstrom-Ableiter Typ 1 geprüft.</li>
+          <li><strong>8/20 µs</strong> bildet Überspannungen durch Ferneinschläge und Schalthandlungen nach: kurz und energieärmer. Damit werden Überspannungs-Ableiter Typ 2 und Typ 3 geprüft.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h2>Gut zu wissen</h2>
+        <ul>
+          <li>Die Fläche unter der Kurve ist die Ladung Q = ∫ i dt. Sie bestimmt, wie stark ein Ableiter belastet wird.</li>
+          <li>Die spezifische Energie W/R = ∫ i² dt beschreibt die Erwärmung der Leiter und Bauteile.</li>
+          <li>Ein Schutzgerät muss den Prüfstrom mehrmals zerstörungsfrei ableiten können.</li>
+        </ul>
+      </div>
+    </div>
+  </main>
+
+  <footer id="foot"><p><a href="../../../../impressum.html">Impressum</a> · <a href="../../../../datenschutz.html">Datenschutz</a></p></footer>
+</body>
+</html>

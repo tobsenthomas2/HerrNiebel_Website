@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Schutzstufen und Blitzschutzzonen – Simulation | Blitzschutz</title>
+  <meta name="description" content="Interaktive Simulation zum Überspannungsschutz in drei Stufen: Ableiter Typ 1, 2 und 3 an den Grenzen der Blitzschutzzonen LPZ 0 bis 3 einbauen und gegen Direkteinschlag, Ferneinschlag und Schalthandlung testen.">
+  <link rel="stylesheet" href="assets/blitz.css">
+  <script defer src="assets/blitz.js"></script>
+  <script defer src="assets/sim-schutzstufen.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div id="top-bar"></div>
+    <div class="container hero">
+      <div class="crumbs"><a href="index.html">Blitzschutz</a> / Schutzstufen</div>
+      <h1>Überspannungsschutz in drei Stufen</h1>
+      <p>Ein Ableiter allein reicht nicht. Bauen Sie Ableiter vom Typ 1, 2 und 3 an den richtigen Stellen ein und testen Sie Ihr Schutzkonzept gegen einen direkten Einschlag, einen Ferneinschlag und eine Schalthandlung.</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="sim" id="sim-schutzstufen" aria-label="Simulation Schutzstufen">
+      <div class="sim__stage">
+        <div class="legend">
+          <span><i style="background:#c8372d"></i>Typ 1</span>
+          <span><i style="background:#e08a00"></i>Typ 2</span>
+          <span><i style="background:#158a45"></i>Typ 3</span>
+          <span><i style="background:#fff;border:2px solid #f5b301"></i>Ableiter spricht an</span>
+          <span><i style="background:#2b2b2b"></i>Ableiter zerstört</span>
+          <span><i style="background:#d3dff0;border:1px dashed #2f6fdb"></i>Blitzschutzzone</span>
+        </div>
+      </div>
+      <div class="sim__panel"></div>
+    </section>
+
+    <div class="text">
+      <div class="card card--accent">
+        <h2>Drei Schutzstufen</h2>
+        <div class="table-wrap">
+          <table class="data">
+            <thead><tr><th>Stufe</th><th>Einbauort</th><th>Zonengrenze</th></tr></thead>
+            <tbody>
+              <tr><td>Typ 1 (Grobschutz)</td><td>Zählerschrank / Hauptverteiler</td><td>LPZ 0 → 1</td></tr>
+              <tr><td>Typ 2 (Mittelschutz)</td><td>Unterverteiler</td><td>LPZ 1 → 2</td></tr>
+              <tr><td>Typ 3 (Feinschutz)</td><td>am Endgerät</td><td>LPZ 2 → 3</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">Ein Einbau im Hausanschlusskasten ist nicht erlaubt (VDE-AR-N 4100).</p>
+      </div>
+      <div class="card">
+        <h2>Woher Überspannungen kommen</h2>
+        <ul>
+          <li><strong>Direkter Einschlag:</strong> sehr hohe Energie. Nur ein Typ 1 kann den Blitzteilstrom ableiten.</li>
+          <li><strong>Ferneinschlag</strong> in die Freileitung oder in der Nähe: geringere Amplitude – ein Typ 1 spricht hier nicht an.</li>
+          <li><strong>Schalthandlungen:</strong> Schalten großer Lasten oder Auslösen von Sicherungen. Entstehen sie im Gebäude, hilft der Ableiter am Gebäudeeintritt nicht.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h2>Annahmen im Modell</h2>
+        <ul>
+          <li>Schutzpegel: Typ 1 4 kV, Typ 2 1,5 kV, Typ 3 1,25 kV. Ein Ableiter spricht nur oberhalb seines Schutzpegels an.</li>
+          <li>Ein Typ 2 übersteht keinen Blitzteilstrom, ein Typ 3 braucht einen Typ 2 vor sich.</li>
+          <li>Auf langen Leitungen (hier 20 m) kann sich die Spannung durch Schwingungen bis auf das Doppelte erhöhen.</li>
+          <li>Geräte nach Überspannungskategorie: IV 6 kV, III 4 kV, II 2,5 kV, I 1,5 kV.</li>
+        </ul>
+      </div>
+    </div>
+  </main>
+
+  <footer id="foot"><p><a href="../../../../impressum.html">Impressum</a> · <a href="../../../../datenschutz.html">Datenschutz</a></p></footer>
+</body>
+</html>

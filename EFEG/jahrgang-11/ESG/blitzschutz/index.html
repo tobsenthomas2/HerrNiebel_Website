@@ -3,13 +3,26 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Äußerer Blitzschutz – Simulationen</title>
-  <meta name="description" content="Simulationen zu den drei Planungsverfahren für Fangeinrichtungen nach DIN EN 62305-3: Blitzkugel-, Schutzwinkel- und Maschenverfahren.">
+  <title>Blitzschutz – Simulationen und Quiz</title>
+  <meta name="description" content="Simulationen zum äußeren und inneren Blitzschutz nach DIN EN 62305: Planungsverfahren, Trennungsabstand, Potenzialanhebung, Schutzstufen und Prüfströme – dazu ein Quiz zum Skript.">
   <link rel="stylesheet" href="assets/blitz.css">
   <script defer src="assets/blitz.js"></script>
   <style>
     .methods { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+    .methods--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    @media (max-width: 1100px) { .methods--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     @media (max-width: 900px) { .methods { grid-template-columns: 1fr; } }
+    @media (max-width: 900px) and (min-width: 620px) { .methods--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .methods--4 .method h2 { font-size: 1.15rem; hyphens: manual; }
+    .group { margin: 34px 0 14px; }
+    .group:first-child { margin-top: 0; }
+    .group p { color: var(--ink-2); margin: 0; max-width: 70ch; }
+    .quiz-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; margin-top: 34px; padding: 22px 24px; background: var(--night); color: #fff; border-radius: 14px; }
+    .quiz-cta h2 { color: #fff; margin: 0 0 .25em; }
+    .quiz-cta p { margin: 0; color: #c9d3e0; max-width: 60ch; }
+    .quiz-cta div { flex: 1 1 320px; }
+    .quiz-cta .btn { background: var(--bolt); border-color: var(--bolt); color: var(--night); font-size: 1rem; padding: .7rem 1.2rem; }
+    .quiz-cta .btn:hover { background: #ffc933; }
     .method { display: flex; flex-direction: column; background: var(--paper); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; text-decoration: none; color: inherit; transition: border-color .15s, box-shadow .15s; }
     .method:hover { border-color: var(--night); box-shadow: 0 10px 26px rgba(13,23,38,.12); }
     .method svg { display: block; width: 100%; height: auto; background: #eaf1f9; border-bottom: 1px solid var(--line); }
@@ -31,13 +44,14 @@
   <header class="top">
     <div id="top-bar"></div>
     <div class="container hero">
-      <h1>Äußerer Blitzschutz</h1>
-      <p>Fangeinrichtungen sollen den Blitz abfangen, bevor er in das Gebäude einschlägt. Wo sie sitzen müssen, bestimmen Sie mit einem der drei Verfahren nach DIN EN 62305-3. Probieren Sie alle drei aus.</p>
+      <h1>Blitzschutz</h1>
+      <p>Der äußere Blitzschutz fängt den Blitz ab und leitet ihn in die Erde. Der innere Blitzschutz sorgt dafür, dass im Gebäude keine gefährlichen Spannungen entstehen. Probieren Sie die Simulationen aus und testen Sie danach Ihr Wissen im Quiz.</p>
     </div>
   </header>
 
   <main class="container">
-    <div class="methods">
+    <div class="group"><h2>Äußerer Blitzschutz</h2><p>Wo Fangeinrichtungen sitzen müssen, bestimmen Sie mit einem der drei Verfahren nach DIN EN 62305-3. Dachaufbauten schützen Sie mit Fangstangen – mit ausreichend Trennungsabstand.</p></div>
+    <div class="methods methods--4">
       <a class="method" href="blitzkugel.html">
         <svg viewBox="0 0 320 150" aria-hidden="true">
           <rect x="0" y="128" width="320" height="22" fill="#e6dccb"/>
@@ -74,7 +88,70 @@
         </svg>
         <div><h2>Maschenverfahren</h2><p>Ein Netz aus Fangleitungen auf dem Flachdach. Maschenweite, Leitungslänge und Ableitungen berechnen.</p><span>Simulation öffnen</span></div>
       </a>
+      <a class="method" href="trennungsabstand.html">
+        <svg viewBox="0 0 320 150" aria-hidden="true">
+          <rect x="0" y="0" width="320" height="150" fill="#eaf1f9"/>
+          <rect x="20" y="118" width="280" height="32" fill="#c3ccd8" stroke="#2b3a4f" stroke-width="1.5"/>
+          <polygon points="110,22 40,118 180,118" fill="rgba(21,138,69,.2)" stroke="#158a45" stroke-width="1.5"/>
+          <rect x="146" y="58" width="16" height="60" rx="3" fill="none" stroke="#c8372d" stroke-width="1.5" stroke-dasharray="4 3"/>
+          <rect x="138" y="64" width="54" height="54" rx="12" fill="rgba(200,55,45,.12)" stroke="#c8372d" stroke-width="1.5" stroke-dasharray="5 4"/>
+          <rect x="146" y="78" width="40" height="40" rx="4" fill="#d6dee8" stroke="#2b3a4f" stroke-width="1.5"/>
+          <line x1="110" y1="22" x2="110" y2="118" stroke="#c8372d" stroke-width="4"/>
+          <path d="M112 106 H144" stroke="#142032" stroke-width="1.5"/><text x="122" y="101" font-size="12" font-weight="800" fill="#142032">s</text>
+        </svg>
+        <div><h2>Trennungsabstand</h2><p>Den Trennungsabstand zu einem Dachaufbau berechnen und die Fangstange so bemessen, dass er im Schutzkegel liegt.</p><span>Simulation öffnen</span></div>
+      </a>
     </div>
+
+    <div class="group"><h2>Innerer Blitzschutz</h2><p>Strom-, Telefon- und Datenleitungen führen von außen ins Gebäude. Ableiter und Potenzialausgleich verhindern, dass über sie gefährliche Überspannungen eindringen.</p></div>
+    <div class="methods">
+      <a class="method" href="potenzial.html">
+        <svg viewBox="0 0 320 150" aria-hidden="true">
+          <rect x="0" y="0" width="320" height="112" fill="#eaf1f9"/><rect x="0" y="112" width="320" height="38" fill="#e6dccb"/>
+          <rect x="120" y="40" width="150" height="72" fill="#f1f4f8" stroke="#2b3a4f" stroke-width="1.5"/>
+          <line x1="230" y1="40" x2="230" y2="14" stroke="#c8372d" stroke-width="4"/>
+          <polyline points="230,38 278,38 278,138 110,138" fill="none" stroke="#e08a00" stroke-width="3" stroke-dasharray="7 4"/>
+          <rect x="140" y="96" width="44" height="8" fill="#5a6b80"/>
+          <polyline points="0,126 196,126 196,80" fill="none" stroke="#142032" stroke-width="3"/>
+          <rect x="182" y="64" width="30" height="18" rx="3" fill="#f6b8b2" stroke="#8d241c" stroke-width="1.5"/>
+          <path d="M206 60 l3 7 l7 -3 l-4 6 l7 4 l-8 0 l1 7 l-5 -5 l-5 5 l1 -7 l-8 0 l7 -4 l-4 -6 l7 3 z" fill="#f5b301" stroke="#c8372d"/>
+          <text x="128" y="62" font-size="13" font-weight="800" fill="#8d241c">U = I · R</text>
+        </svg>
+        <div><h2>Potenzialanhebung</h2><p>Beim direkten Einschlag wird der Schutzleiter auf viele Kilovolt angehoben. Wie Blitzstrom-Ableiter Typ 1 Überschläge verhindern.</p><span>Simulation öffnen</span></div>
+      </a>
+      <a class="method" href="schutzstufen.html">
+        <svg viewBox="0 0 320 150" aria-hidden="true">
+          <rect x="0" y="0" width="320" height="150" fill="#eaf1f9"/>
+          <rect x="70" y="18" width="236" height="118" fill="#f3f6fa" stroke="#2b3a4f" stroke-width="1.5"/>
+          <rect x="150" y="30" width="148" height="96" fill="#e4ebf5" stroke="#2f6fdb" stroke-dasharray="5 3"/>
+          <rect x="232" y="42" width="58" height="50" fill="#d3dff0" stroke="#2f6fdb" stroke-dasharray="3 3"/>
+          <polyline points="10,74 250,74" fill="none" stroke="#158a45" stroke-width="3"/>
+          <rect x="94" y="62" width="34" height="24" rx="3" fill="#fff" stroke="#2b3a4f" stroke-width="1.5"/>
+          <rect x="172" y="62" width="34" height="24" rx="3" fill="#fff" stroke="#2b3a4f" stroke-width="1.5"/>
+          <rect x="250" y="58" width="30" height="30" rx="3" fill="#c4e7d1" stroke="#0c5a2c" stroke-width="1.5"/>
+          <rect x="101" y="96" width="20" height="20" rx="3" fill="#c8372d"/><text x="111" y="110" font-size="10" font-weight="800" fill="#fff" text-anchor="middle">T1</text>
+          <rect x="179" y="96" width="20" height="20" rx="3" fill="#e08a00"/><text x="189" y="110" font-size="10" font-weight="800" fill="#fff" text-anchor="middle">T2</text>
+          <rect x="255" y="96" width="20" height="20" rx="3" fill="#158a45"/><text x="265" y="110" font-size="10" font-weight="800" fill="#fff" text-anchor="middle">T3</text>
+        </svg>
+        <div><h2>Schutzstufen</h2><p>Ableiter Typ 1, 2 und 3 an den Grenzen der Blitzschutzzonen einbauen und gegen Einschlag und Schalthandlung testen.</p><span>Simulation öffnen</span></div>
+      </a>
+      <a class="method" href="pruefstrom.html">
+        <svg viewBox="0 0 320 150" aria-hidden="true">
+          <rect x="0" y="0" width="320" height="150" fill="#f7fafd"/>
+          <line x1="30" y1="128" x2="300" y2="128" stroke="#142032" stroke-width="1.5"/><line x1="30" y1="128" x2="30" y2="14" stroke="#142032" stroke-width="1.5"/>
+          <path d="M30 128 C 40 128, 44 26, 52 24 C 80 22, 120 60, 300 104" fill="rgba(200,55,45,.12)" stroke="#c8372d" stroke-width="3"/>
+          <path d="M30 128 C 36 128, 38 76, 44 74 C 52 72, 58 120, 80 127" fill="none" stroke="#e08a00" stroke-width="3"/>
+          <text x="150" y="58" font-size="13" font-weight="800" fill="#8d241c">10/350 µs</text>
+          <text x="66" y="98" font-size="13" font-weight="800" fill="#8a4f00">8/20 µs</text>
+        </svg>
+        <div><h2>Prüfströme</h2><p>Die Wellenformen 10/350 µs und 8/20 µs vergleichen, Stirnzeit und Rückenhalbwertszeit ablesen.</p><span>Simulation öffnen</span></div>
+      </a>
+    </div>
+
+    <section class="quiz-cta" aria-label="Quiz">
+      <div><h2>Testen Sie Ihr Wissen</h2><p>Kleine Tests zum ganzen Skript – von den Blitzschutzklassen bis zum Überspannungsschutz, mit Erklärungen und Rechenwegen.</p></div>
+      <a class="btn" href="quiz/index.html">Zum Quiz</a>
+    </section>
 
     <div class="parts">
       <div><h3>Fangeinrichtung</h3><p>Fangstangen, Fangleitungen oder Maschen auf dem Dach nehmen den Blitz auf.</p></div>

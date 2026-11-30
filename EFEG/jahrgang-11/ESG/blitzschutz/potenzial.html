@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Potenzialanhebung und Blitzstrom-Ableiter Typ 1 – Simulation | Blitzschutz</title>
+  <meta name="description" content="Interaktive Simulation: Wie ein direkter Blitzeinschlag das Schutzleitersystem anhebt (U = I · R) und wie Blitzstrom-Ableiter Typ 1 und der Blitzschutz-Potenzialausgleich unkontrollierte Überschläge verhindern.">
+  <link rel="stylesheet" href="assets/blitz.css">
+  <script defer src="assets/blitz.js"></script>
+  <script defer src="assets/sim-potenzial.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div id="top-bar"></div>
+    <div class="container hero">
+      <div class="crumbs"><a href="index.html">Blitzschutz</a> / Potenzialanhebung</div>
+      <h1>Potenzialanhebung beim direkten Einschlag</h1>
+      <p>Der äußere Blitzschutz leitet den Blitzstrom sicher in die Erde. Doch der Erder hat einen Widerstand – und plötzlich liegen Schutzleiter und Gehäuse im Haus auf vielen Kilovolt. Was passiert mit den Leitungen, die von außen kommen?</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="sim sim--sticky" id="sim-potenzial" aria-label="Simulation Potenzialanhebung">
+      <div class="sim__stage">
+        <div class="legend">
+          <span><i style="background:#142032;height:4px"></i>Stromversorgung</span>
+          <span><i style="background:#d9a900;height:4px"></i>Telefon/DSL</span>
+          <span><i style="background:#3b82c4;height:6px"></i>Wasserleitung</span>
+          <span><i style="background:repeating-linear-gradient(90deg,#158a45 0 6px,#f5d000 6px 12px);height:5px"></i>Potenzialausgleich</span>
+          <span><i style="background:#c8372d;width:12px;height:12px;border-radius:3px"></i>Blitzstrom-Ableiter</span>
+          <span><i style="background:#5a6b80;height:6px"></i>HES = Haupterdungsschiene</span>
+        </div>
+      </div>
+      <div class="sim__panel"></div>
+    </section>
+
+    <div class="text">
+      <div class="card card--accent">
+        <h2>Warum das Schutzleitersystem angehoben wird</h2>
+        <p>Beim direkten Einschlag fließt der Blitzstrom über Fangeinrichtung und Ableitungen in die Erdungsanlage. Die Haupterdungsschiene (HES) ist mit dem Erder verbunden – also auch Schutzleiter und Gehäuse aller Geräte der Schutzklasse I.</p>
+        <div class="formula">U<sub>E</sub> = I · R<sub>E</sub></div>
+        <p>Die Außenleiter L1, L2, L3 und alle anderen Leitungen von außen bleiben dagegen auf dem Potenzial der fernen Erde. Zwischen ihnen und den geerdeten Teilen liegt die volle Spannung U<sub>E</sub> – oft viele Kilovolt. Es kommt zu unkontrollierten Überschlägen dort, wo das Isolationsvermögen am geringsten ist.</p>
+      </div>
+      <div class="card">
+        <h2>Schutz am Gebäudeeintritt</h2>
+        <ul>
+          <li><strong>Blitzstrom-Ableiter Typ 1</strong> so nah wie möglich am Einspeisepunkt – im Zählerschrank oder Hauptverteiler, nicht im Hausanschlusskasten.</li>
+          <li>Dasselbe gilt für <strong>alle</strong> Leitungen, die ins Gebäude führen: auch Telefon-, DSL- und Netzwerkleitungen brauchen passende Ableiter.</li>
+          <li>Metallene Rohre und Leitungsschirme werden über den <strong>Blitzschutz-Potenzialausgleich</strong> direkt mit der HES verbunden.</li>
+        </ul>
+        <p class="note">Ein Ableiter Typ 1 begrenzt auf seinen Schutzpegel, etwa U<sub>p</sub> ≤ 4 kV. Für empfindliche Geräte ist das zu viel – sehen Sie dazu die Simulation <a href="schutzstufen.html">Schutzstufen</a>.</p>
+      </div>
+      <div class="card">
+        <h2>Annahmen im Modell</h2>
+        <ul>
+          <li>Wie im Arbeitsblatt fließt der gesamte Blitzstrom über den Erdungswiderstand ab. In Wirklichkeit fließt ein großer Teil über die Leitungen nach außen weiter – der Spannungsfall ist dann kleiner, aber immer noch gefährlich.</li>
+          <li>Die Spannungsfestigkeit der Geräte entspricht der Überspannungskategorie nach DIN VDE 0100-443: IV 6 kV, III 4 kV, II 2,5 kV, I 1,5 kV.</li>
+          <li>Ein gezündeter Ableiter oder eine direkte Verbindung zur HES hebt die Leitung mit an – die Spannung dazwischen bleibt klein.</li>
+        </ul>
+      </div>
+    </div>
+  </main>
+
+  <footer id="foot"><p><a href="../../../../impressum.html">Impressum</a> · <a href="../../../../datenschutz.html">Datenschutz</a></p></footer>
+</body>
+</html>

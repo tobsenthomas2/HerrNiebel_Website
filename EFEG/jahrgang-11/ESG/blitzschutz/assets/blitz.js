@@ -1,5 +1,5 @@
 /* =========================================================================
-   Äußerer Blitzschutz – gemeinsame Daten und Helfer für alle Simulationen
+   Blitzschutz – gemeinsame Daten und Helfer für alle Simulationen
    Kennwerte nach DIN EN 62305-3 (VDE 0185-305-3), Schutzwinkel nach Bild 1
    (Tabellenwerte des VDE-Ausschusses Blitzschutz und Blitzforschung).
    ========================================================================= */
@@ -78,7 +78,7 @@
   BS.segmented = function (parent, label, options, value, onChange, cls) {
     var wrap = document.createElement("div");
     wrap.className = "ctl";
-    wrap.innerHTML = (label ? '<span class="ctl__label">' + label + "</span>" : "") + '<div class="seg ' + (cls || "") + '" role="group" aria-label="' + (label || "Auswahl") + '"></div>';
+    wrap.innerHTML = (label ? '<span class="ctl__label"><span>' + label + "</span></span>" : "") + '<div class="seg ' + (cls || "") + '" role="group" aria-label="' + (label || "Auswahl") + '"></div>';
     var seg = BS.$(".seg", wrap);
     options.forEach(function (op) {
       var b = document.createElement("button");
@@ -140,22 +140,29 @@
     { href: "index.html", label: "Übersicht" },
     { href: "blitzkugel.html", label: "Blitzkugel" },
     { href: "schutzwinkel.html", label: "Schutzwinkel" },
-    { href: "maschen.html", label: "Maschen" }
+    { href: "maschen.html", label: "Maschen" },
+    { href: "trennungsabstand.html", label: "Trennungsabstand" },
+    { href: "potenzial.html", label: "Potenzialanhebung" },
+    { href: "schutzstufen.html", label: "Schutzstufen" },
+    { href: "pruefstrom.html", label: "Prüfströme" },
+    { href: "quiz/index.html", label: "Quiz" }
   ];
   var LOGO = '<svg viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="7" fill="#16253b"/><path d="M17 4 L9 17 h6 l-2 9 L22 12 h-6 z" fill="#f5b301"/></svg>';
   function chrome() {
     var cur = (location.pathname.split("/").pop() || "index.html").toLowerCase() || "index.html";
     var top = document.getElementById("top-bar");
     if (top) {
-      top.innerHTML = '<div class="container top__bar"><a class="brand" href="index.html">' + LOGO + '<span>Äußerer Blitzschutz<small>Fangeinrichtungen nach DIN EN 62305-3</small></span></a>' +
+      top.innerHTML = '<div class="container top__bar"><a class="brand" href="index.html">' + LOGO + '<span>Blitzschutz<small>Planung nach DIN EN 62305</small></span></a>' +
         '<nav class="nav" aria-label="Simulationen">' + PAGES.map(function (p) {
           return '<a href="' + p.href + '"' + (p.href === cur ? ' aria-current="page"' : "") + ">" + p.label + "</a>";
         }).join("") + "</nav></div>";
     }
+    var curA = top && top.querySelector('.nav a[aria-current="page"]');
+    if (curA && curA.parentNode.scrollWidth > curA.parentNode.clientWidth) curA.parentNode.scrollLeft = Math.max(0, curA.offsetLeft - 16);
     var foot = document.getElementById("foot");
     if (foot) {
       foot.className = "foot";
-      foot.innerHTML = '<div class="container"><p>© ' + new Date().getFullYear() + " Tobias Niebel. KI-generierte Inhalte, Website ausschließlich für Lehrzwecke. Werte zur Orientierung – maßgeblich ist DIN EN 62305-3.</p>" +
+      foot.innerHTML = '<div class="container"><p>© ' + new Date().getFullYear() + " Tobias Niebel. KI-generierte Inhalte, Website ausschließlich für Lehrzwecke. Werte zur Orientierung – maßgeblich sind DIN EN 62305 und die Herstellerangaben.</p>" +
         '<p><a href="../../../../impressum.html">Impressum</a> · <a href="../../../../datenschutz.html">Datenschutz</a> · Kontakt und Feedback: <a href="mailto:kontakt@herrniebel.de">kontakt@herrniebel.de</a></p></div>';
     }
   }
