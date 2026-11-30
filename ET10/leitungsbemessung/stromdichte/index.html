@@ -239,7 +239,7 @@ footer{color:var(--muted);font-size:14px}
             <tr><td>C</td><td>5 … 10 · I<sub>n</sub></td><td>Motoren, Trafos, viele LED-Treiber</td></tr>
             <tr><td>D</td><td>10 … 20 · I<sub>n</sub></td><td>große Motoren und Trafos mit hohem Einschaltstrom</td></tr></table>
           <p><b>Untere Grenze:</b> Darunter löst der Schalter sicher <i>nicht</i> schnell aus. Der Anlaufstrom muss darunter bleiben, sonst fällt er schon beim Einschalten.</p>
-          <p><b>Obere Grenze:</b> Ab hier löst er sicher in Sekundenbruchteilen aus. Der Kurzschlussstrom muss sie erreichen, damit im Fehlerfall schnell abgeschaltet wird: <span class="eq">Z<sub>S</sub> ≤ U<sub>0</sub> / I<sub>a</sub></span>. Beispiel 16 A: B → 230 V / 80 A ≈ 2,9 Ω, C → 1,4 Ω, D → 0,72 Ω. Je höher der Typ, desto kleiner muss die Schleifenimpedanz sein.</p>
+          <p><b>Obere Grenze:</b> Ab hier löst er sicher in Sekundenbruchteilen aus. Der Kurzschlussstrom muss sie erreichen, damit im Fehlerfall schnell abgeschaltet wird: <span class="eq">Z<sub>S</sub> ≤ U<sub>0</sub> / I<sub>a</sub></span>. Beispiel 16 A: B → 230 V / 80 A = 2,875 Ω, also höchstens 2,87 Ω; C → 1,43 Ω; D → 0,71 Ω (Höchstwerte immer abrunden). Je höher der Typ, desto kleiner muss die Schleifenimpedanz sein.</p>
         </div></details>
         <details class="more"><summary><span>Welcher Spannungsfall ist erlaubt?</span></summary><div>
           <table><tr><th>Bereich</th><th>Δu</th></tr>
