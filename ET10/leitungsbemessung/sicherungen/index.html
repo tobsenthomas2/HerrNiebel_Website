@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sicherungen und LS-Schalter</title>
+<meta name="description" content="Simulationen, Spiele und Quiz zu Schmelzsicherungen und LS-Schaltern: Sicherung brennt durch, Kennlinien-Detektiv, Kennfarben-Memory und Schutzorgan-Werkstatt.">
+<link rel="stylesheet" href="../../../vendor/fonts/barlow.css">
+<link rel="stylesheet" href="../../../vendor/fonts/barlow-semi-condensed.css">
+<style>
+/* Gleiche Gestaltung wie die Stromdichte-Seite: Kupfer auf hellem/dunklem Grund */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#15110e);--ink:light-dark(#1d1a17,#f3ece6);--muted:light-dark(#655c55,#b5aaa1);--line:light-dark(#e7ded7,#3b322c);--panel:light-dark(#fbf6f2,#1e1814);--cu:light-dark(#b0502a,#e28a5c);--cu2:light-dark(#f5e2d6,#3b2519);--cool:light-dark(#2e6c8c,#82b9d6);--hot:light-dark(#cf2a1e,#ff6d5e);--ok:light-dark(#2d7a33,#73cf78);--okbg:light-dark(#e3f2e4,#1d3320);--badbg:light-dark(#fbe3e0,#3d1d1a);--band:light-dark(rgba(207,42,30,.22),rgba(255,109,94,.28));--grid:light-dark(#ece4de,#2f2722)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Semi Condensed",Barlow,sans-serif;font-weight:600;line-height:1.08;letter-spacing:-.01em;margin:0}
+h1{font-size:clamp(34px,5vw,50px)}h2{font-size:clamp(25px,3.2vw,34px)}h3{font-size:19px}
+p{margin:.4em 0}
+.band{padding-block:clamp(24px,3.5vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+.top{border-bottom:1px solid var(--line);padding-block:clamp(20px,3vw,36px) 18px}
+.top .row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 32px}
+.lead{color:var(--muted);max-width:64ch;font-size:17px}
+nav{display:flex;flex-wrap:wrap;gap:4px 18px}
+nav a{color:var(--cu);font-weight:600;text-decoration:none;white-space:nowrap}
+nav a:hover{text-decoration:underline}
+.alt{background:var(--panel);border-block:1px solid var(--line)}
+.sub{color:var(--muted);max-width:72ch}
+.two{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:28px;margin-top:16px;align-items:start}
+.fig{position:relative;border-radius:14px;background:var(--panel);border:1px solid var(--line);overflow:hidden}
+.alt .fig{background:var(--bg)}
+.fig svg{display:block;width:100%;height:auto}
+.ctrls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px 20px;margin-top:14px}
+.ctrl label{display:flex;justify-content:space-between;gap:10px;font-weight:600;font-size:15px}
+.ctrl label b{font-family:"Barlow Semi Condensed",Barlow,system-ui,sans-serif;font-size:18px;color:var(--cu);white-space:nowrap}
+input[type=range]{width:100%;height:36px;accent-color:var(--cu);cursor:pointer}
+select{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid color-mix(in srgb,var(--ink) 28%,transparent);border-radius:8px;padding:8px 10px;width:100%}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:10px;margin-top:14px}
+.k{border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:var(--bg)}
+.k span{display:block;color:var(--muted);font-size:14px}
+.k b{font-family:"Barlow Semi Condensed",Barlow,system-ui,sans-serif;font-size:clamp(21px,2.6vw,27px);font-weight:600}
+.k.warn b{color:var(--hot)}.k.good b{color:var(--ok)}
+.note{margin-top:14px;padding:12px 16px;border-left:4px solid var(--cu);background:var(--cu2);border-radius:0 10px 10px 0}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+button{font:inherit;font-weight:600;font-size:15px;min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid var(--cu);background:var(--bg);color:var(--cu);cursor:pointer}
+button:hover{background:var(--cu2)}button.on,button.pri{background:var(--cu);color:var(--bg)}
+button:disabled{opacity:.5;cursor:default}
+.opts button:disabled{opacity:1}.opts button:disabled:not(.right):not(.wrong){opacity:.6}
+button:focus-visible,summary:focus-visible{outline:3px solid color-mix(in srgb,var(--cu) 45%,transparent);outline-offset:2px}
+.game{margin-top:18px;border:1px solid var(--line);border-radius:14px;background:var(--bg);padding:16px 18px}
+.game .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 16px}
+.score{font-family:"Barlow Semi Condensed",Barlow,system-ui,sans-serif;font-size:20px;font-weight:600;color:var(--cu)}
+.qtext{font-size:18px;font-weight:600;margin:10px 0}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:8px}
+.opts button{border-radius:12px;text-align:left;justify-content:flex-start;color:var(--ink);border-color:var(--line);font-weight:500}
+.opts button.right{background:var(--okbg);border-color:var(--ok);color:var(--ink)}
+.opts button.wrong{background:var(--badbg);border-color:var(--hot);color:var(--ink)}
+.fb{margin-top:10px;padding:10px 14px;border-radius:10px;background:var(--panel);display:none}
+.fb.show{display:block}
+.fb b.r{color:var(--ok)}.fb b.f{color:var(--hot)}
+.case{border-left:4px solid var(--cu);padding:4px 0 4px 14px;margin:6px 0 10px}
+.case .dev{font-family:"Barlow Semi Condensed",Barlow,system-ui,sans-serif;font-size:22px;font-weight:600}
+.steps{display:flex;gap:6px;margin:10px 0 2px;flex-wrap:wrap}
+.steps span{font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--panel);color:var(--muted);border:1px solid var(--line)}
+.steps span.cur{background:var(--cu);color:var(--bg);border-color:var(--cu)}
+.steps span.done{color:var(--ok);border-color:var(--ok)}
+.memo{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:12px;max-width:640px}
+.card{aspect-ratio:1/1;min-height:0;padding:0;border-radius:14px;border:1px solid var(--line);background:var(--panel);color:var(--ink);display:grid;place-items:center;position:relative;font-family:"Barlow Semi Condensed",Barlow,system-ui,sans-serif}
+.card .back{font-size:28px;color:var(--cu)}
+.card .face{display:none;text-align:center;line-height:1.1}
+.card.open .face,.card.done .face{display:grid;gap:6px;justify-items:center}
+.card.open .back,.card.done .back{display:none}
+.card.open{background:var(--bg);border-color:var(--cu)}
+.card.done{background:var(--okbg);border-color:var(--ok);cursor:default}
+.card .amp{font-size:clamp(22px,4.6vw,30px);font-weight:600}
+.dot{width:clamp(34px,7vw,52px);aspect-ratio:1/1;border-radius:50%;border:2px solid rgba(0,0,0,.35);box-shadow:inset 0 -4px 8px rgba(0,0,0,.18)}
+.card small{font-size:13px;color:var(--muted)}
+details.more{border:1px solid var(--line);border-radius:12px;background:var(--bg);margin-top:10px;max-width:860px}
+details.more>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;min-height:44px;padding:8px 14px;font-weight:600;color:var(--cu)}
+details.more>summary::-webkit-details-marker{display:none}
+details.more>summary::before{content:"+";flex:none;display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;border:2px solid var(--cu);font:700 15px/1 "Barlow Semi Condensed",Barlow,system-ui,sans-serif}
+details.more[open]>summary::before{content:"−";background:var(--cu);color:var(--bg)}
+details.more>div{padding:0 16px 14px}
+details.more ul{margin:.4em 0;padding-left:1.2em;display:grid;gap:6px}
+table.t{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0}
+table.t th,table.t td{text-align:left;padding:5px 10px 5px 0;border-bottom:1px solid var(--line);vertical-align:top}
+table.t th{color:var(--muted);font-size:14px;font-weight:600}
+.small{font-size:14px;color:var(--muted)}
+footer{color:var(--muted);font-size:14px}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){.memo{gap:6px}.card{border-radius:10px}}
+@media print{.hn-legal{display:none!important}nav,.btns,.game{display:none}}
+</style>
+</head>
+<body>
+<header class="band top"><div class="wrap row">
+  <div><p style="margin:0 0 10px;font-size:14px"><a href="../../../index.html#/et10/leitungsbemessung" style="color:var(--cu);font-weight:600;text-decoration:none">← Leitungsbemessung</a></p>
+  <h1>Sicherungen und LS-Schalter</h1>
+  <p class="lead">Wie eine Schmelzsicherung auslöst, wie man Kennlinien liest und welches Schutzorgan zu welcher Leitung passt – mit Simulationen, Spielen und einem Quiz.</p></div>
+  <nav aria-label="Abschnitte"><a href="#sicherung">Sicherung</a><a href="#kennlinien">Kennlinien</a><a href="#memory">Memory</a><a href="#werkstatt">Werkstatt</a><a href="#quiz">Quiz</a><a href="#mehr">Mehr wissen</a></nav>
+</div></header>
+
+<!-- ============================== 1 Sicherung brennt durch -->
+<section class="band" id="sicherung"><div class="wrap">
+  <h2>Sicherung brennt durch</h2>
+  <p class="sub">Sicherung wählen, Strom einstellen, einschalten. Der Punkt im Diagramm zeigt, wie viel Zeit schon vergangen ist. Erreicht er die Kennlinie dieser Sicherung, schmilzt der Schmelzleiter an seinen Engstellen.</p>
+  <div class="two">
+    <div>
+      <div class="fig"><svg id="fuse" viewBox="0 0 330 410" role="img" aria-label="Schnitt durch eine Schmelzsicherung"></svg></div>
+    </div>
+    <div>
+      <div class="fig"><svg id="ch1" viewBox="0 0 600 430" role="img" aria-label="Strom-Zeit-Kennlinie der gewählten gG-Sicherung"></svg></div>
+      <div class="ctrls">
+        <div class="ctrl"><label for="in1">Sicherung (gG)</label><select id="in1"></select></div>
+        <div class="ctrl"><label for="i1">Strom I <b id="i1v"></b></label><input type="range" id="i1" min="0" max="1000" step="1" value="560"></div>
+      </div>
+      <div class="btns"><button class="pri" id="go1">Einschalten</button><button id="new1">Neue Sicherung einsetzen</button></div>
+      <div class="figs" id="f1"></div>
+      <p class="note" id="n1"></p>
+    </div>
+  </div>
+</div></section>
+
+<!-- ============================== 2 Kennlinien-Detektiv -->
+<section class="band alt" id="kennlinien"><div class="wrap">
+  <h2>Kennlinien-Detektiv</h2>
+  <p class="sub">Schutzorgan und Strom einstellen. Das farbige Band ist der Toleranzbereich: Links davon löst es nicht aus, im Band kann es auslösen, rechts davon löst es sicher aus.</p>
+  <div class="two">
+    <div>
+      <div class="ctrls" style="margin-top:0">
+        <div class="ctrl"><label for="dev2">Schutzorgan</label><select id="dev2"><option value="gG">Schmelzsicherung gG</option><option value="B">LS-Schalter B</option><option value="C">LS-Schalter C</option><option value="D">LS-Schalter D</option></select></div>
+        <div class="ctrl"><label for="in2"><span>Bemessungsstrom I<sub>n</sub></span></label><select id="in2"></select></div>
+        <div class="ctrl" style="grid-column:1/-1"><label for="i2">Strom I <b id="i2v"></b></label><input type="range" id="i2" min="0" max="1000" step="1" value="520"></div>
+      </div>
+      <div class="figs" id="f2"></div>
+      <p class="note" id="n2"></p>
+    </div>
+    <div><div class="fig"><svg id="ch2" viewBox="0 0 600 430" role="img" aria-label="Strom-Zeit-Kennlinie mit Toleranzband"></svg></div></div>
+  </div>
+  <div class="game" id="g2">
+    <div class="head"><h3>Detektiv-Runde: 6 Fälle</h3><span class="score" id="g2s"></span></div>
+    <div id="g2b"><p class="sub">Sechs Fragen zum Ablesen. Nach jeder Antwort springt das Diagramm auf den Fall – so siehst du, wo die Lösung liegt.</p><div class="btns"><button class="pri" id="g2go">Runde starten</button></div></div>
+  </div>
+</div></section>
+
+<!-- ============================== 3 Kennfarben-Memory -->
+<section class="band" id="memory"><div class="wrap">
+  <h2>Kennfarben-Memory</h2>
+  <p class="sub">Jede Bemessungsstromstärke hat eine eigene Farbe am Kennmelder (und am Passeinsatz). Finde die Paare aus Farbe und Stromstärke.</p>
+  <div class="game">
+    <div class="head"><span class="score" id="m3s">Züge: 0 · Paare: 0 / 8</span><button id="m3new">Neues Spiel</button></div>
+    <div class="memo" id="m3"></div>
+    <p class="small" id="m3t" aria-live="polite"></p>
+  </div>
+</div></section>
+
+<!-- ============================== 4 Schutzorgan-Werkstatt -->
+<section class="band alt" id="werkstatt"><div class="wrap">
+  <h2>Schutzorgan-Werkstatt</h2>
+  <p class="sub">Ein Gerät soll angeschlossen werden. In vier Schritten: Bemessungsstrom I<sub>B</sub>, Sicherung I<sub>n</sub>, Charakteristik und Querschnitt. Tabellenwerte wie im Tabellenbuch (Kupfer, PVC, Umgebung 25 °C, keine Häufung).</p>
+  <div class="game">
+    <div class="head"><h3 id="w4h">Auftrag</h3><span class="score" id="w4s"></span></div>
+    <div id="w4"></div>
+  </div>
+</div></section>
+
+<!-- ============================== 5 Quiz -->
+<section class="band" id="quiz"><div class="wrap">
+  <h2>Quiz</h2>
+  <p class="sub">Zehn Fragen, jedes Mal neu gemischt. Zu jeder Antwort gibt es eine kurze Erklärung.</p>
+  <div class="game">
+    <div class="head"><h3 id="q5h">Frage</h3><span class="score" id="q5s"></span></div>
+    <div id="q5"></div>
+  </div>
+</div></section>
+
+<!-- ============================== 6 Mehr wissen -->
+<section class="band alt" id="mehr"><div class="wrap">
+  <h2>Mehr wissen</h2>
+  <details class="more"><summary>Wie ist eine Schmelzsicherung aufgebaut?</summary><div>
+    <ul><li><b>Schmelzleiter</b> mit Engstellen: Dort ist die Stromdichte am größten, dort schmilzt er zuerst (siehe <a href="../stromdichte/index.html" style="color:var(--cu)">Stromdichte</a>).</li>
+      <li><b>Quarzsand</b> umgibt den Schmelzleiter. Er kühlt den Lichtbogen, nimmt seine Energie auf und löscht ihn – das Gehäuse bleibt geschlossen.</li>
+      <li><b>Haltedraht</b> und <b>Druckfeder</b>: Der dünne Haltedraht brennt mit durch, die Feder wirft den <b>Kennmelder</b> ab. So sieht man von außen, welche Sicherung ausgelöst hat.</li>
+      <li>Der <b>Passeinsatz</b> im Sockel lässt nur Schmelzeinsätze bis zur zulässigen Stromstärke zu.</li></ul>
+  </div></details>
+  <details class="more"><summary>Warum stehen im Tabellenbuch manchmal zwei Sicherungswerte (z. B. 20/16)?</summary><div>
+    <p>Das Schutzorgan muss bei Überlast rechtzeitig auslösen: <b>I<sub>2</sub> ≤ 1,45 · I<sub>z</sub></b>. I<sub>2</sub> ist der Strom, bei dem es sicher (innerhalb der Prüfzeit) auslöst.</p>
+    <ul><li>LS-Schalter: I<sub>2</sub> = 1,45 · I<sub>n</sub> – mit I<sub>n</sub> ≤ I<sub>z</sub> automatisch erfüllt.</li>
+      <li>Schmelzsicherung gG: I<sub>2</sub> = 1,6 · I<sub>n</sub> – deshalb ist für gG manchmal nur die nächstkleinere Sicherung erlaubt. Das Tabellenbuch schreibt dann „LS/gG“.</li></ul>
+  </div></details>
+  <details class="more"><summary>Selektivität: Warum löst die richtige Sicherung aus?</summary><div>
+    <p>Bei einem Fehler soll nur das Schutzorgan direkt vor der Fehlerstelle auslösen, nicht die Hauptsicherung. Das heißt <b>Selektivität</b>.</p>
+    <ul><li>Schmelzsicherungen gG hintereinander sind selektiv, wenn die vordere mindestens die <b>1,6-fache</b> Bemessungsstromstärke hat (z. B. 63 A vor 35 A).</li>
+      <li>Im Zählerschrank sorgt dafür oft ein <b>selektiver Hauptleitungsschutzschalter (SLS)</b>: Er wartet kurz, bis der LS-Schalter im Stromkreis abgeschaltet hat.</li></ul>
+  </div></details>
+  <details class="more"><summary>Abschaltbedingung und Schleifenimpedanz</summary><div>
+    <p>Beim Körperschluss muss der Fehlerstrom so groß sein, dass das Schutzorgan <b>schnell</b> abschaltet (in Endstromkreisen bis 32 A innerhalb von 0,4 s). Dafür muss der Strom die obere Schwelle der Schnellauslösung erreichen:</p>
+    <table class="t"><tr><th>LS-Schalter 16 A</th><th>sichere Schnellauslösung I<sub>a</sub></th><th>höchstens Z<sub>S</sub> = 230 V / I<sub>a</sub></th></tr>
+      <tr><td>B 16</td><td>5 · 16 A = 80 A</td><td>2,9 Ω</td></tr><tr><td>C 16</td><td>10 · 16 A = 160 A</td><td>1,4 Ω</td></tr><tr><td>D 16</td><td>20 · 16 A = 320 A</td><td>0,72 Ω</td></tr></table>
+    <p>Je höher die Charakteristik, desto kleiner muss die Schleifenimpedanz sein. Deshalb ist B der Normalfall und D die Ausnahme.</p>
+  </div></details>
+  <details class="more"><summary>Brandschutzschalter (AFDD) – was ist das?</summary><div>
+    <p>Ein <b>Fehlerlichtbogen-Schutzschalter</b> (Arc Fault Detection Device) erkennt Lichtbögen an beschädigten Leitungen oder lockeren Klemmen am typischen Stromverlauf. Solche Lichtbögen können Brände auslösen, ohne dass Sicherung oder RCD reagieren, weil der Strom dabei gar nicht zu groß ist. Nach DIN VDE 0100-420 werden AFDD für bestimmte Räume gefordert bzw. empfohlen, z. B. Schlafräume in Heimen.</p>
+  </div></details>
+  <details class="more"><summary>Wie genau ist das Modell auf dieser Seite?</summary><div>
+    <p>Die Bänder sind an die Kennlinien im Skript angelehnt und für alle Stromstärken gleich skaliert. Echte Sicherungen und LS-Schalter haben je nach Hersteller und Baugröße etwas andere Kurven. <b>Für Aufgaben gilt immer das Diagramm im Skript oder im Tabellenbuch.</b></p>
+  </div></details>
+</div></section>
+
+<footer class="band"><div class="wrap"><p>Diese Seite enthält mit KI erstellte Inhalte. Trotz sorgfältiger Prüfung können Fehler enthalten sein – Hinweise bitte gern per E-Mail an <a href="mailto:kontakt@herrniebel.de?subject=Fehler%20melden%3A%20Sicherungen" style="color:var(--cu)">kontakt@herrniebel.de</a>.</p>Kennlinien: vereinfachtes Modell, angelehnt an DIN VDE 0636 (gG) und DIN EN 60898-1 (LS-Schalter). Strombelastbarkeit nach DIN VDE 0298-4 wie im Tabellenbuch (Kupfer, PVC, 25 °C). Maßgebend sind Tabellenbuch, Normen und Herstellerangaben.</div></footer>
+
+<!-- Impressum und Datenschutz: müssen von jeder Seite aus erreichbar sein -->
+<p class="hn-legal" style="margin:0;padding:10px 12px;text-align:center;font:12px/1.4 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;opacity:.8;position:relative;z-index:1;clear:both"><a href="../../../impressum.html" style="color:inherit;text-decoration:underline">Impressum</a> · <a href="../../../datenschutz.html" style="color:inherit;text-decoration:underline">Datenschutz</a></p>
+<script>
+{
+const $ = id => document.getElementById(id);
+const fmt = (x, d = 1) => x.toLocaleString('de-DE', { minimumFractionDigits: d, maximumFractionDigits: d });
+const fA = x => { for (let d = 0; d < 3; d++) if (Math.abs(x * 10 ** d - Math.round(x * 10 ** d)) < 1e-6) return fmt(x, d); return fmt(x, 3); };
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+/* ---------- Kennlinien-Modell (x = I / In) ---------- */
+// gG: an die Bänder im Skript-Diagramm angepasst; LS: thermischer Bereich nach den Prüfströmen 1,13/1,45/2,55 · In (DIN EN 60898-1)
+const MAG = { B: [3, 5], C: [5, 10], D: [10, 20] };
+const curve = (A, x02, n) => ({ t: x => x * x > x02 ? A / (x * x - x02) ** n : Infinity, x: t => Math.sqrt(x02 + (A / t) ** (1 / n)) });
+const GG = { min: curve(119.7, 1.786, 2.18), max: curve(3007, 2.365, 2.22) };
+const LS = { min: curve(5.227, 1.2754, 1), max: curve(1162, 1.534, 2) };   // min: 1 h bei 1,13 · In, 1 s bei 2,55 · In; max: 1 h bei 1,45 · In, 47 s bei 2,55 · In
+const TFLOOR = 0.004, TTOP = 10000;
+function times(dev, In, I) {            // frühestens / spätestens (s)
+  const x = I / In;
+  if (dev === 'gG') return { lo: Math.max(TFLOOR, GG.min.t(x)), hi: Math.max(TFLOOR, GG.max.t(x)) };
+  const [m1, m2] = MAG[dev];
+  return { lo: x >= m1 ? TFLOOR : LS.min.t(x), hi: x >= m2 ? Math.min(0.1, LS.max.t(x)) : LS.max.t(x) };
+}
+function bandPts(dev, In) {             // Polygon des Toleranzbandes in (I, t)
+  const L = [], R = [], N = 60, lt = k => 10 ** (Math.log10(TTOP) - k * (Math.log10(TTOP) - Math.log10(TFLOOR)) / N);
+  for (let k = 0; k <= N; k++) {
+    const t = lt(k);
+    if (dev === 'gG') { L.push([GG.min.x(t) * In, t]); R.push([GG.max.x(t) * In, t]); }
+    else {
+      const [m1, m2] = MAG[dev];
+      L.push([Math.min(LS.min.x(t), m1) * In, t]);
+      R.push([Math.min(LS.max.x(t), m2) * In, t]);
+    }
+  }
+  return L.concat(R.reverse());
+}
+const ftime = t => !isFinite(t) ? 'nie' : t < 0.01 ? 'unter 0,01 s' : t < 1 ? fmt(t, 2) + ' s' : t < 10 ? fmt(t, 1) + ' s' : t < 120 ? fmt(t, 0) + ' s' : t < 7200 ? fmt(t / 60, 0) + ' min' : t < 172800 ? fmt(t / 3600, 0) + ' h' : 'nie';
+const fcur = I => I < 10 ? fmt(I, 1) + ' A' : fmt(Math.round(I), 0) + ' A';
+const sliderI = v => 10 ** (v / 1000 * Math.log10(2000));          // 1 … 2000 A
+const ISlider = I => Math.round(Math.log10(I) / Math.log10(2000) * 1000);
+
+/* ---------- Diagramm (SVG, log-log) ---------- */
+let CW = 600, CH = 430, SMALL = false; const PL = 64, PR = 14, PT = 16, PB = 44, IMIN = 1, IMAX = 2000;
+const X = I => PL + (Math.log10(I) - Math.log10(IMIN)) / (Math.log10(IMAX) - Math.log10(IMIN)) * (CW - PL - PR);
+const Y = t => PT + (Math.log10(TTOP) - Math.log10(Math.min(TTOP, Math.max(TFLOOR, t)))) / (Math.log10(TTOP) - Math.log10(TFLOOR)) * (CH - PT - PB);
+function axes() {
+  let g = '';
+  for (let d = 0; d <= 3; d++) for (const m of [1, 2, 3, 4, 5, 6, 7, 8, 9]) { const I = m * 10 ** d; if (I < IMIN || I > IMAX) continue;
+    g += `<line x1="${X(I)}" x2="${X(I)}" y1="${PT}" y2="${CH - PB}" stroke="var(--grid)" stroke-width="${m === 1 ? 1.6 : 1}"/>`;
+    if (m === 1 || (!SMALL && (m === 2 || m === 5))) g += `<text x="${X(I)}" y="${CH - PB + 18}" text-anchor="middle" font-size="${SMALL ? 15 : 13}" fill="var(--muted)">${fA(I)}</text>`; }
+  for (let d = -3; d <= 4; d++) for (const m of [1, 2, 3, 4, 5, 6, 7, 8, 9]) { const t = m * 10 ** d; if (t < TFLOOR || t > TTOP) continue;
+    g += `<line x1="${PL}" x2="${CW - PR}" y1="${Y(t)}" y2="${Y(t)}" stroke="var(--grid)" stroke-width="${m === 1 ? 1.6 : 1}"/>`;
+    if (m === 1) g += `<text x="${PL - 6}" y="${Y(t) + 4}" text-anchor="end" font-size="${SMALL ? 15 : 13}" fill="var(--muted)">${t >= 1 ? fmt(t, 0) : fmt(t, -d)}</text>`; }
+  const fs = SMALL ? 15 : 13;
+  g += `<text x="${CW - PR}" y="${CH - 6}" text-anchor="end" font-size="${fs}" font-weight="600" fill="var(--ink)">Strom I in A</text>`;
+  g += `<text x="16" y="${PT + 4}" font-size="${fs}" font-weight="600" fill="var(--ink)" transform="rotate(-90 16 ${PT + 4})" text-anchor="end">Zeit t in s</text>`;
+  g += `<text x="${PL - 6}" y="${Y(3600) + 4}" text-anchor="end" font-size="11" fill="var(--muted)">1 h</text>`;
+  return g;
+}
+const AXC = {};
+function chart(svg, dev, In, extra = '') {
+  SMALL = (svg.clientWidth || 600) < 480; CW = SMALL ? 420 : 600; CH = SMALL ? 390 : 430;
+  svg.setAttribute('viewBox', `0 0 ${CW} ${CH}`);
+  const AXES = AXC[SMALL] || (AXC[SMALL] = axes());
+  const pts = bandPts(dev, In).filter(p => isFinite(p[0]));
+  const poly = pts.map(([I, t]) => `${X(Math.min(IMAX * 2, Math.max(IMIN / 2, I))).toFixed(1)},${Y(t).toFixed(1)}`).join(' ');
+  svg.innerHTML = `<defs><clipPath id="cl${svg.id}"><rect x="${PL}" y="${PT}" width="${CW - PL - PR}" height="${CH - PT - PB}"/></clipPath></defs>${AXES}
+    <g clip-path="url(#cl${svg.id})"><polygon points="${poly}" fill="var(--band)" stroke="var(--hot)" stroke-width="2" stroke-linejoin="round"/>${extra}</g>
+    <rect x="${PL}" y="${PT}" width="${CW - PL - PR}" height="${CH - PT - PB}" fill="none" stroke="var(--muted)" stroke-opacity=".5"/>
+    <text x="${CW - PR - 8}" y="${PT + 20}" text-anchor="end" font-size="${SMALL ? 17 : 15}" font-weight="600" fill="var(--cu)">${dev === 'gG' ? 'gG ' + In + ' A' : dev + ' ' + In}</text>`;
+}
+
+/* ---------- 1  Sicherung brennt durch ---------- */
+const FUSES = [[6, 'grün', '#2e8b3a'], [10, 'rot', '#d0302a'], [16, 'grau', '#8c8c8c'], [20, 'blau', '#2a62c9'], [25, 'gelb', '#f2c500'], [35, 'schwarz', '#1b1b1b'], [50, 'weiß', '#f7f7f7'], [63, 'kupfer', '#b87333']];
+$('in1').innerHTML = FUSES.map(([a, c]) => `<option value="${a}" ${a === 20 ? 'selected' : ''}>${a} A (Kennmelder ${c})</option>`).join('');
+const mix = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * t));
+const heatCol = t => { t = Math.max(0, Math.min(1, t)); const c0 = [184, 108, 64], c1 = [214, 60, 30], c2 = [255, 170, 60], c3 = [255, 246, 214];
+  const c = t < 0.45 ? mix(c0, c1, t / 0.45) : t < 0.8 ? mix(c1, c2, (t - 0.45) / 0.35) : mix(c2, c3, (t - 0.8) / 0.2); return `rgb(${c})`; };
+let S1 = { u: 0.5, run: false, t: 0, tm: Infinity, melted: false, start: 0, fac: 1 };
+const st1 = () => ({ In: +$('in1').value, I: sliderI(+$('i1').value) });
+function meltTime(In, I) { const { lo, hi } = times('gG', In, I);
+  if (!isFinite(lo)) return Infinity;
+  if (!isFinite(hi)) return lo * 4;                     // zwischen den Asymptoten: irgendwann, aber nicht sicher
+  return Math.exp(Math.log(lo) + S1.u * (Math.log(hi) - Math.log(lo))); }
+function drawFuse(heat, melted, flash) {
+  const In = +$('in1').value, col = FUSES.find(f => f[0] === In)[2];
+  const notch = [128, 190, 252], cx = 108;
+  let lead = '';
+  const lbl = [['Kennmelder', 34], ['Kopfkontakt', 58], ['Druckfeder', 82], ['Haltedraht', 150], ['Schmelzleiter', 210], ['Quarzsand', 272], ['Fußkontakt', 378]];
+  const ax = { Kennmelder: [cx + 14, 34], Kopfkontakt: [150, 56], Druckfeder: [cx + 8, 70], Haltedraht: [cx + 15, 150], Schmelzleiter: [cx + 4, 210], Quarzsand: [138, 272], Fußkontakt: [122, 378] };
+  for (const [n, y] of lbl) { const [x0, y0] = ax[n]; lead += `<line x1="${x0}" y1="${y0}" x2="214" y2="${y}" stroke="var(--muted)" stroke-width="1"/><text x="220" y="${y + 5}" font-size="15" fill="var(--ink)">${n}</text>`; }
+  // Schmelzleiter mit drei Engstellen
+  const w = 6, wn = 1.6; let path = `M${cx - w} 70`;
+  for (const y of notch) path += ` L${cx - w} ${y - 10} L${cx - wn} ${y} L${cx - w} ${y + 10}`;
+  path += ` L${cx - w} 340 L${cx + w} 340`;
+  for (const y of notch.slice().reverse()) path += ` L${cx + w} ${y + 10} L${cx + wn} ${y} L${cx + w} ${y - 10}`;
+  path += ` L${cx + w} 70 Z`;
+  const gaps = melted ? notch.map(y => `<rect x="${cx - 9}" y="${y - 7}" width="18" height="14" fill="#cfc7a8"/><ellipse cx="${cx}" cy="${y}" rx="13" ry="16" fill="#6f6a5c" opacity=".55"/>`).join('') : '';
+  const glow = flash > 0 ? notch.map(y => `<circle cx="${cx}" cy="${y}" r="${16 + 22 * flash}" fill="url(#arc)" opacity="${flash}"/>`).join('') : '';
+  const lift = melted ? -14 : 0;
+  const spring = melted ? 'M100 48 L116 52 L100 56 L116 60 L100 64 L116 68' : 'M100 56 L116 59 L100 62 L116 65 L100 68';
+  $('fuse').innerHTML = `<defs><pattern id="sand" width="7" height="7" patternUnits="userSpaceOnUse"><rect width="7" height="7" fill="#efe4bd"/><circle cx="2" cy="2" r="1" fill="#c9b67e"/><circle cx="5.5" cy="5" r=".8" fill="#d8c897"/></pattern>
+      <radialGradient id="arc"><stop offset="0" stop-color="#fffbe8"/><stop offset=".35" stop-color="#ffd36b"/><stop offset="1" stop-color="#ff7a1a" stop-opacity="0"/></radialGradient>
+      <linearGradient id="met" x1="0" x2="1"><stop offset="0" stop-color="#8f8f8f"/><stop offset=".5" stop-color="#e2e2e2"/><stop offset="1" stop-color="#8f8f8f"/></linearGradient></defs>
+    <path d="M52 62 H164 V292 L132 352 V360 H84 V352 L52 292 Z" fill="#f4f1ea" stroke="#8a847a" stroke-width="2"/>
+    <path d="M52 62 H164 V292 L132 352 V360 H84 V352 L52 292 Z" fill="none" stroke="#8a847a" stroke-width="10" stroke-opacity=".18"/>
+    <path d="M66 70 H150 V288 L122 340 H94 L66 288 Z" fill="url(#sand)" stroke="#b5aa86"/>
+    <rect x="62" y="40" width="92" height="24" rx="5" fill="url(#met)" stroke="#6f6f6f"/>
+    <rect x="86" y="358" width="44" height="34" rx="4" fill="url(#met)" stroke="#6f6f6f"/>
+    <path d="${spring}" fill="none" stroke="#555" stroke-width="2"/>
+    <g transform="translate(0 ${lift})"><ellipse cx="${cx}" cy="40" rx="16" ry="6" fill="${col}" stroke="#333"/></g>
+    <path d="${path}" fill="${heatCol(heat)}" stroke="#6b3a1e" stroke-width="1"/>
+    <line x1="${cx + 15}" y1="70" x2="${cx + 15}" y2="${melted ? 180 : 340}" stroke="#7a2a12" stroke-width="1.4"/>${melted ? `<line x1="${cx + 15}" y1="200" x2="${cx + 15}" y2="340" stroke="#7a2a12" stroke-width="1.4"/>` : ''}
+    ${gaps}${glow}${lead}
+    <text x="12" y="402" font-size="14" font-weight="600" fill="${melted ? 'var(--hot)' : 'var(--muted)'}">${melted ? 'Ausgelöst: Stromkreis unterbrochen' : S1.run ? 'Strom fließt …' : 'Stromkreis aus'}</text>`;
+}
+function ui1(tNow) {
+  const { In, I } = st1(), { lo, hi } = times('gG', In, I), x = I / In;
+  $('i1v').textContent = fcur(I) + ' = ' + fmt(x, x < 10 ? 1 : 0) + ' · In';
+  const t = tNow ?? S1.t;
+  // Erwärmung: bei Dauerbetrieb Beharrung, sonst Fortschritt bis zum Schmelzen
+  const steady = Math.min(0.42, 0.42 * (x / 1.34) ** 2);
+  const heat = S1.melted ? 0.15 : !S1.run ? 0 : isFinite(S1.tm) ? Math.min(1, 0.1 + 0.9 * (t / S1.tm) ** 0.6) : steady * Math.min(1, t / 600 + 0.3);
+  const pt = S1.run || S1.melted ? `<line x1="${X(I)}" x2="${X(I)}" y1="${CH - PB}" y2="${Y(Math.max(TFLOOR, t))}" stroke="var(--cool)" stroke-width="3"/><circle cx="${X(I)}" cy="${Y(Math.max(TFLOOR, t))}" r="7" fill="${S1.melted ? 'var(--hot)' : 'var(--cool)'}" stroke="var(--bg)" stroke-width="2"/>` : `<line x1="${X(I)}" x2="${X(I)}" y1="${PT}" y2="${CH - PB}" stroke="var(--cool)" stroke-width="2" stroke-dasharray="5 5"/>`;
+  chart($('ch1'), 'gG', In, pt);
+  drawFuse(heat, S1.melted, S1.flash || 0);
+  const state = x < 1 ? 'Normalbetrieb' : x < 6 ? 'Überlast' : 'Kurzschluss';
+  $('f1').innerHTML = [['Zustand', state, x < 1 ? 'good' : 'warn'], ['frühestens', ftime(lo), ''], ['spätestens', isFinite(hi) ? ftime(hi) : 'nicht sicher', ''],
+    ['Laufzeit', S1.run || S1.melted ? ftime(t).replace('unter 0,01 s', '< 0,01 s') : '–', S1.melted ? 'warn' : '']]
+    .map(([l, v, c]) => `<div class="k ${c}"><span>${l}</span><b>${v}</b></div>`).join('');
+  $('n1').innerHTML = S1.melted ? `Ausgelöst nach <b>${ftime(S1.tm)}</b>. Diese Sicherung liegt im Toleranzband ${S1.u < 0.4 ? 'eher links (schnell)' : S1.u > 0.6 ? 'eher rechts (langsam)' : 'in der Mitte'}. Eine andere Sicherung gleicher Größe kann irgendwo im Band auslösen – deshalb zählt für „sicher“ immer die rechte Grenze.`
+    : !isFinite(lo) ? `Bei ${fmt(x, 2)} · I<sub>n</sub> schmilzt die Sicherung nicht – das darf sie dauerhaft führen. Den Strom über etwa 1,3 · I<sub>n</sub> stellen.`
+    : S1.run ? `${S1.fac > 1.5 ? `Zeitraffer: 1 Sekunde hier ≈ ${ftime(S1.fac)} echte Zeit.` : S1.fac < 0.7 ? `Zeitlupe: 1 Sekunde hier ≈ ${ftime(S1.fac)} echte Zeit.` : 'Echtzeit.'} Der Punkt steigt im Diagramm nach oben, bis er die Kennlinie dieser Sicherung erreicht.`
+    : `Bei ${fcur(I)} kann die ${In}-A-Sicherung frühestens nach ${ftime(lo)} schmelzen und schmilzt spätestens nach ${isFinite(hi) ? ftime(hi) : '– (nicht sicher)'}.`;
+}
+let raf1 = 0;
+function loop1(ts) {
+  if (!S1.run) return;
+  const real = (ts - S1.start) / 1000, t = real * S1.fac;
+  if (isFinite(S1.tm) && t >= S1.tm) { S1.melted = true; S1.run = false; S1.t = S1.tm; flash1(); $('go1').textContent = 'Einschalten'; $('go1').disabled = true; return; }
+  if (!isFinite(S1.tm) && t >= 7200) { S1.t = 7200; S1.run = false; ui1(); $('n1').innerHTML = 'Zwei Stunden Dauerbetrieb – die Sicherung bleibt ganz. So soll es bei Betriebsströmen unter etwa 1,3 · I<sub>n</sub> sein.'; $('go1').textContent = 'Einschalten'; return; }
+  S1.t = t; ui1(t); raf1 = requestAnimationFrame(loop1);
+}
+function flash1() { const t0 = performance.now(); const f = ts => { const k = 1 - (ts - t0) / 700; S1.flash = Math.max(0, k); ui1(S1.tm); if (k > 0) requestAnimationFrame(f); }; requestAnimationFrame(f); }
+$('go1').addEventListener('click', () => {
+  if (S1.run) { S1.run = false; cancelAnimationFrame(raf1); $('go1').textContent = 'Einschalten'; ui1(); return; }
+  const { In, I } = st1(); S1.tm = meltTime(In, I); S1.melted = false; S1.t = 0; S1.flash = 0;
+  const dur = isFinite(S1.tm) ? Math.min(6, Math.max(1.6, 1.6 + Math.log10(Math.max(1, S1.tm)))) : 5;
+  S1.fac = isFinite(S1.tm) ? S1.tm / dur : 7200 / dur;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { S1.t = isFinite(S1.tm) ? S1.tm : 7200; S1.melted = isFinite(S1.tm); ui1(); if (S1.melted) $('go1').disabled = true; return; }
+  S1.run = true; S1.start = performance.now(); $('go1').textContent = 'Ausschalten'; raf1 = requestAnimationFrame(loop1);
+});
+function reset1() { S1.run = false; cancelAnimationFrame(raf1); S1.melted = false; S1.t = 0; S1.flash = 0; $('go1').disabled = false; $('go1').textContent = 'Einschalten'; ui1(); }
+$('new1').addEventListener('click', () => { S1.u = 0.15 + 0.7 * Math.random(); reset1(); });
+['in1', 'i1'].forEach(id => $(id).addEventListener('input', reset1));
+
+/* ---------- 2  Kennlinien-Detektiv ---------- */
+const INS = [6, 10, 16, 20, 25, 32, 40, 50, 63];
+$('in2').innerHTML = INS.map(a => `<option value="${a}" ${a === 10 ? 'selected' : ''}>${a} A</option>`).join('');
+let mark2 = '';
+function ui2() {
+  const dev = $('dev2').value, In = +$('in2').value, I = sliderI(+$('i2').value), x = I / In, { lo, hi } = times(dev, In, I);
+  $('i2v').textContent = fcur(I) + ' = ' + fmt(x, x < 10 ? 1 : 0) + ' · In';
+  const ln = `<line x1="${X(I)}" x2="${X(I)}" y1="${PT}" y2="${CH - PB}" stroke="var(--cool)" stroke-width="2.5"/>` +
+    (isFinite(lo) ? `<circle cx="${X(I)}" cy="${Y(lo)}" r="6" fill="var(--ok)" stroke="var(--bg)" stroke-width="2"/>` : '') +
+    (isFinite(hi) ? `<circle cx="${X(I)}" cy="${Y(hi)}" r="6" fill="var(--hot)" stroke="var(--bg)" stroke-width="2"/>` : '');
+  chart($('ch2'), dev, In, ln + mark2);
+  const verdict = !isFinite(lo) ? ['löst nicht aus', 'good'] : !isFinite(hi) ? ['kann auslösen, aber nicht sicher', ''] : hi <= 0.1 ? ['löst sicher sofort aus', 'warn'] : ['löst sicher aus', 'warn'];
+  $('f2').innerHTML = [['Ergebnis', verdict[0], verdict[1]], ['frühestens (grün)', ftime(lo), ''], ['spätestens (rot)', isFinite(hi) ? ftime(hi) : '–', '']]
+    .map(([l, v, c]) => `<div class="k ${c}"><span>${l}</span><b>${v}</b></div>`).join('');
+  let n = '';
+  if (dev !== 'gG') { const [m1, m2] = MAG[dev];
+    n = `Typ ${dev}: Schnellauslösung zwischen ${m1} · I<sub>n</sub> = ${m1 * In} A (kann) und ${m2} · I<sub>n</sub> = ${m2 * In} A (sicher, höchstens 0,1 s). Darunter arbeitet nur der Bimetall-Auslöser – je größer der Überstrom, desto schneller.`;
+    if (x >= m1 && x < m2) n += ' <b>Hier liegt der Strom im Unsicherheitsbereich:</b> Der Magnetauslöser kann sofort auslösen – oder erst das Bimetall nach einiger Zeit.';
+  } else n = 'gG-Sicherung: Unter etwa 1,3 · I<sub>n</sub> schmilzt sie nie. Je größer der Strom, desto schneller – bei Kurzschluss in Millisekunden.';
+  $('n2').innerHTML = n;
+}
+['dev2', 'in2', 'i2'].forEach(id => $(id).addEventListener('input', () => { mark2 = ''; ui2(); }));
+function set2(dev, In, I, mk = '') { $('dev2').value = dev; $('in2').value = In; $('i2').value = ISlider(I); mark2 = mk; ui2(); }
+const niceT = t => { const e = Math.floor(Math.log10(t)), m = t / 10 ** e, n = m < 1.5 ? 1 : m < 3.5 ? 2 : m < 7.5 ? 5 : 10; return n * 10 ** e; };
+const niceI = I => I < 20 ? Math.round(I) : I < 100 ? Math.round(I / 5) * 5 : Math.round(I / 10) * 10;
+function qGen() {
+  const kind = pick(['tmax', 'tmax', 'tmin', 'mag', 'mag', 'motor']);
+  if (kind === 'tmax' || kind === 'tmin') {
+    const In = pick([10, 20, 32, 40, 63]), x = pick([2.5, 3, 4, 6]), I = niceI(In * x), { lo, hi } = times('gG', In, I);
+    const right = kind === 'tmax' ? hi : lo, wrong = kind === 'tmax' ? lo : hi;
+    const vals = [right, wrong, right * 10, right / 10].map(niceT);
+    const opts = [...new Set(vals.map(v => ftime(v)))];
+    while (opts.length < 4) opts.push(ftime(niceT(right * (opts.length + 2) * 3)));
+    return { q: `Eine Schmelzsicherung gG ${In} A führt ${I} A. Nach welcher Zeit hat sie <b>${kind === 'tmax' ? 'spätestens (sicher)' : 'frühestens'}</b> ausgelöst?`,
+      opts: shuffle(opts.slice(0, 4)), right: ftime(niceT(right)),
+      ex: `Senkrecht bei ${I} A bis zur ${kind === 'tmax' ? 'rechten (oberen)' : 'linken (unteren)'} Grenze des ${In}-A-Bandes: etwa ${ftime(right)}, gerundet ${ftime(niceT(right))}. ${kind === 'tmax' ? 'Die linke Grenze wäre nur „frühestens“.' : 'Die rechte Grenze wäre „spätestens“.'}`,
+      show: () => set2('gG', In, I) };
+  }
+  if (kind === 'mag') {
+    const dev = pick(['B', 'C', 'D']), In = pick([6, 10, 20, 32, 40]), [m1, m2] = MAG[dev], sure = Math.random() < 0.6;
+    const right = (sure ? m2 : m1) * In, all = [...new Set([3, 5, 10, 20].map(k => k * In).concat([2 * In]))];
+    const opts = shuffle([right, ...shuffle(all.filter(v => v !== right)).slice(0, 3)]).map(v => v + ' A');
+    return { q: `Ab welchem Strom löst ein LS-Schalter <b>${dev} ${In}</b> ${sure ? '<b>sicher</b> sofort (in höchstens 0,1 s)' : '<b>frühestens</b> sofort (Magnetauslöser)'} aus?`,
+      opts, right: right + ' A', ex: `Typ ${dev}: Schnellauslösung zwischen ${m1} · I<sub>n</sub> und ${m2} · I<sub>n</sub>. ${sure ? 'Sicher' : 'Frühestens'}: ${sure ? m2 : m1} · ${In} A = ${right} A.`,
+      show: () => set2(dev, In, right) };
+  }
+  const In = pick([10, 16, 20, 25]), k = pick([4, 6, 7, 8]), IB = Math.round(In * pick([0.6, 0.7, 0.8]) * 10) / 10, IA = IB * k;
+  const ch = ['B', 'C', 'D'].find(d => IA < MAG[d][0] * In) || 'keiner';
+  return { q: `Ein Motor hat I<sub>B</sub> = ${fmt(IB, 1)} A und beim Anlauf das ${k}-Fache. Abgesichert wird mit ${In} A. Welche Charakteristik ist die <b>kleinste</b>, bei der der LS-Schalter beim Anlauf nicht auslöst?`,
+    opts: ['B', 'C', 'D', 'keiner (Sanftanlauf nötig)'], right: ch === 'keiner' ? 'keiner (Sanftanlauf nötig)' : ch,
+    ex: `Anlaufstrom ${fmt(IB, 1)} A · ${k} = ${fmt(IA, 0)} A. Er muss unter der unteren Schwelle bleiben: B ${3 * In} A, C ${5 * In} A, D ${10 * In} A → ${ch === 'keiner' ? 'keiner reicht' : ch}.`,
+    show: () => set2(ch === 'keiner' ? 'D' : ch, In, IA) };
+}
+let G2 = null;
+function g2render() {
+  const b = $('g2b');
+  if (G2.i >= G2.qs.length) { $('g2s').textContent = `${G2.pts} / ${G2.qs.length} Punkte`;
+    b.innerHTML = `<p class="qtext">${G2.pts === G2.qs.length ? 'Meisterdetektiv! Alles richtig.' : G2.pts >= 4 ? 'Gut ermittelt!' : 'Noch einmal versuchen – die Erklärungen helfen.'}</p><div class="btns"><button class="pri" id="g2go">Neue Runde</button></div>`;
+    $('g2go').addEventListener('click', g2start); return; }
+  const q = G2.qs[G2.i];
+  $('g2s').textContent = `Fall ${G2.i + 1} / ${G2.qs.length} · ${G2.pts} Punkte`;
+  b.innerHTML = `<p class="qtext">${q.q}</p><div class="opts">${q.opts.map(o => `<button data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div><div class="fb" id="g2fb"></div>`;
+  b.querySelectorAll('.opts button').forEach(btn => btn.addEventListener('click', () => {
+    if (G2.done) return; G2.done = true; const ok = btn.dataset.o === q.right; if (ok) G2.pts++;
+    b.querySelectorAll('.opts button').forEach(x => { x.disabled = true; if (x.dataset.o === q.right) x.classList.add('right'); else if (x === btn) x.classList.add('wrong'); });
+    const fb = $('g2fb'); fb.innerHTML = `<b class="${ok ? 'r' : 'f'}">${ok ? 'Richtig.' : 'Nicht ganz.'}</b> ${q.ex} <div class="btns"><button class="pri" id="g2next">${G2.i + 1 < G2.qs.length ? 'Nächster Fall' : 'Auswertung'}</button></div>`; fb.classList.add('show');
+    q.show(); $('g2next').addEventListener('click', () => { G2.i++; G2.done = false; g2render(); }); $('g2next').focus();
+  }));
+}
+function g2start() { const qs = []; while (qs.length < 6) { const q = qGen(); if (!qs.some(o => o.q === q.q) && q.opts.includes(q.right)) qs.push(q); } G2 = { qs, i: 0, pts: 0, done: false }; g2render(); }
+$('g2go').addEventListener('click', g2start);
+
+/* ---------- 3  Kennfarben-Memory ---------- */
+const KF = [[2, 'rosa', '#f4a6c4'], [4, 'braun', '#7b4a24'], [6, 'grün', '#2e8b3a'], [10, 'rot', '#d0302a'], [13, 'schwarz', '#1b1b1b'], [16, 'grau', '#8c8c8c'], [20, 'blau', '#2a62c9'],
+  [25, 'gelb', '#f2c500'], [32, 'violett', '#7b3fa0'], [35, 'schwarz', '#1b1b1b'], [50, 'weiß', '#f7f7f7'], [63, 'kupfer', '#b87333'], [80, 'silber', 'linear-gradient(135deg,#eee,#9a9a9a 55%,#ddd)'], [100, 'rot', '#d0302a']];
+let M = null;
+function m3new() {
+  const pool = shuffle(KF), chosen = [];
+  for (const k of pool) if (chosen.length < 8 && !chosen.some(c => c[1] === k[1])) chosen.push(k);
+  const cards = shuffle(chosen.flatMap(([a, n, c]) => [{ id: a, kind: 'c', n, c }, { id: a, kind: 'a' }]));
+  M = { cards, open: [], moves: 0, pairs: 0, t0: 0, lock: false };
+  $('m3').innerHTML = cards.map((c, i) => `<button class="card" data-i="${i}" aria-label="verdeckte Karte"><span class="back" aria-hidden="true">?</span><span class="face">${c.kind === 'c' ? `<span class="dot" style="background:${c.c}"></span><small>${c.n}</small>` : `<span class="amp">${c.id} A</span><small>Bemessungsstrom</small>`}</span></button>`).join('');
+  $('m3').querySelectorAll('.card').forEach(b => b.addEventListener('click', () => m3flip(+b.dataset.i)));
+  m3stat(); $('m3t').textContent = '';
+}
+function m3stat() { $('m3s').textContent = `Züge: ${M.moves} · Paare: ${M.pairs} / 8`; }
+function m3flip(i) {
+  const el = $('m3').children[i], c = M.cards[i];
+  if (M.lock || el.classList.contains('open') || el.classList.contains('done')) return;
+  if (!M.t0) M.t0 = performance.now();
+  el.classList.add('open'); el.setAttribute('aria-label', c.kind === 'c' ? 'Farbe ' + c.n : c.id + ' Ampere'); M.open.push(i);
+  if (M.open.length < 2) return;
+  M.moves++; const [a, b] = M.open, ca = M.cards[a], cb = M.cards[b], els = $('m3').children;
+  if (ca.id === cb.id && ca.kind !== cb.kind) {
+    [a, b].forEach(k => { els[k].classList.remove('open'); els[k].classList.add('done'); }); M.open = []; M.pairs++;
+    const col = (ca.kind === 'c' ? ca : cb).n;
+    $('m3t').textContent = `Richtig: ${ca.id} A – ${col}.`;
+    if (M.pairs === 8) $('m3t').textContent = `Geschafft in ${M.moves} Zügen und ${fmt((performance.now() - M.t0) / 1000, 0)} s! Unter 14 Zügen ist richtig stark.`;
+  } else {
+    M.lock = true; setTimeout(() => { [a, b].forEach(k => { els[k].classList.remove('open'); els[k].setAttribute('aria-label', 'verdeckte Karte'); }); M.open = []; M.lock = false; }, 900);
+  }
+  m3stat();
+}
+$('m3new').addEventListener('click', m3new);
+
+/* ---------- 4  Schutzorgan-Werkstatt ---------- */
+const AS = [1.5, 2.5, 4, 6, 10, 16];
+const IR = { // Tabellenbuch (DIN VDE 0298-4), Cu, PVC, 25 °C: [2 belastete], [3 belastete]
+  A1: [[16.5, 21, 28, 36, 49, 65], [14.5, 19, 25, 33, 45, 59]], A2: [[16.5, 19.5, 27, 34, 46, 60], [14, 18.5, 24, 31, 41, 55]],
+  B1: [[18.5, 25, 34, 43, 60, 81], [16.5, 22, 30, 38, 53, 72]], B2: [[17.5, 24, 32, 40, 55, 73], [16, 21, 29, 36, 49, 66]],
+  C: [[21, 29, 38, 49, 67, 90], [18.5, 25, 34, 43, 60, 81]], E: [[23, 32, 42, 54, 74, 100], [19.5, 27, 36, 46, 64, 85]] };
+const VL = { A2: 'A2 – Mantelleitung im Rohr in wärmegedämmter Wand', B2: 'B2 – Mantelleitung im Kanal auf der Wand', C: 'C – Mantelleitung im/unter Putz' };
+const IN4 = [6, 10, 16, 20, 25, 32, 40, 50, 63];
+const CASES = [
+  { dev: 'Heizlüfter im Hobbyraum', u: 230, P: 3000, cos: 1, k: 1, v: 'B2' },
+  { dev: 'Durchlauferhitzer 18 kW', u: 400, P: 18000, cos: 1, k: 1, v: 'C' },
+  { dev: 'Elektroherd 10 kW in der gedämmten Außenwand', u: 400, P: 10000, cos: 1, k: 1, v: 'A2' },
+  { dev: 'Kompressor in der Werkstatt', u: 400, P: 4000, cos: 0.77, k: 6, v: 'B2' },
+  { dev: 'Wallbox 11 kW in der gedämmten Garagenwand', u: 400, P: 11000, cos: 1, k: 1, v: 'A2', extra: 'Für die Wallbox zusätzlich: eigener Stromkreis und RCD Typ A 30 mA mit 6-mA-DC-Erkennung (oder Typ B).' },
+  { dev: 'Tauchpumpe im Garten', u: 230, P: 1100, cos: 0.8, k: 4, v: 'C', extra: 'Im Außenbereich zusätzlich: RCD mit I<sub>ΔN</sub> ≤ 30 mA.' },
+  { dev: 'Durchlauferhitzer 24 kW in der gedämmten Wand', u: 400, P: 24000, cos: 1, k: 1, v: 'A2' },
+  { dev: 'Heizpatrone im Warmwasserspeicher 6 kW', u: 400, P: 6000, cos: 1, k: 1, v: 'B2' },
+  { dev: 'Tischkreissäge', u: 400, P: 4000, cos: 0.82, k: 8, v: 'C', extra: 'Bei D muss die Schleifenimpedanz klein genug sein (Z<sub>S</sub> ≤ 230 V / (20 · I<sub>n</sub>)) – besser wäre ein Motor mit Sanftanlauf.' },
+  { dev: 'Klimagerät im Büro', u: 230, P: 2300, cos: 0.9, k: 3, v: 'B2' }];
+function solve(c) {
+  const dc = c.u === 400, IB = dc ? c.P / (Math.sqrt(3) * 400 * c.cos) : c.P / (230 * c.cos), In = IN4.find(x => x >= IB), IA = IB * c.k;
+  const ch = c.k === 1 ? 'B' : ['B', 'C', 'D'].find(d => IA < MAG[d][0] * In), nb = dc ? 3 : 2, ai = AS.findIndex((A, i) => IR[c.v][nb - 2][i] >= In);
+  return { dc, IB, In, IA, ch, nb, A: AS[ai], Ir: IR[c.v][nb - 2][ai], Irprev: ai > 0 ? IR[c.v][nb - 2][ai - 1] : null, Aprev: ai > 0 ? AS[ai - 1] : null };
+}
+let W4 = null;
+function w4start() { W4 = { list: shuffle(CASES).slice(0, 5), i: 0, step: 0, pts: 0, max: 20 }; w4render(); }
+function w4render() {
+  const box = $('w4');
+  if (W4.i >= W4.list.length) { $('w4h').textContent = 'Feierabend'; $('w4s').textContent = `${W4.pts} / ${W4.max} Punkte`;
+    box.innerHTML = `<p class="qtext">${W4.pts >= 18 ? 'Meisterleistung – so wird geplant!' : W4.pts >= 12 ? 'Solide Arbeit.' : 'Noch einmal üben – vor allem I<sub>n</sub> ≤ I<sub>z</sub> beachten.'}</p><div class="btns"><button class="pri" id="w4again">Neue Aufträge</button></div>`;
+    $('w4again').addEventListener('click', w4start); return; }
+  const c = W4.list[W4.i], s = solve(c), st = W4.step;
+  $('w4h').textContent = `Auftrag ${W4.i + 1} von ${W4.list.length}`; $('w4s').textContent = `${W4.pts} Punkte`;
+  const desc = `<div class="case"><div class="dev">${c.dev}</div><div>${s.dc ? '3~ 400 V' : '1~ 230 V'} · P = ${fmt(c.P / 1000, c.P % 1000 ? 1 : 0)} kW · cos φ = ${fmt(c.cos, 2)}${c.k > 1 ? ` · Motor, Anlaufstrom ${c.k} · I<sub>B</sub>` : ' · kein Motor'}<br>Verlegeart ${VL[c.v]}</div></div>`;
+  const names = ['I<sub>B</sub>', 'I<sub>n</sub>', 'Typ', 'Querschnitt'];
+  const steps = `<div class="steps">${names.map((n, i) => `<span class="${i === st ? 'cur' : i < st ? 'done' : ''}">${i + 1} ${n}</span>`).join('')}</div>`;
+  let q, opts, right, ex;
+  if (st === 0) {
+    const f = s.dc ? 'I<sub>B</sub> = P / (√3 · U · cos φ)' : 'I<sub>B</sub> = P / (U · cos φ)';
+    right = fmt(s.IB, 1) + ' A';
+    const d = (s.dc ? [c.P / (400 * c.cos), c.P / (230 * c.cos), c.P / (Math.sqrt(3) * 400), s.IB * Math.sqrt(3)] : [c.P / (Math.sqrt(3) * 400 * c.cos), c.P / 400, c.P * c.cos / 230, s.IB * 2])
+      .filter(v => Math.abs(v / s.IB - 1) > 0.12);
+    opts = [...new Set([right, ...d.map(v => fmt(v, 1) + ' A')])]; while (opts.length < 4) opts.push(fmt(s.IB * (1 + opts.length * 0.37), 1) + ' A');
+    opts = shuffle(opts.slice(0, 4)); q = 'Wie groß ist der Bemessungsstrom I<sub>B</sub>?';
+    ex = `${f} = ${fmt(c.P, 0)} W / (${s.dc ? '√3 · ' : ''}${s.dc ? 400 : 230} V · ${fmt(c.cos, 2)}) = <b>${right}</b>.`;
+  } else if (st === 1) {
+    q = `I<sub>B</sub> = ${fmt(s.IB, 1)} A. Welche Sicherung I<sub>n</sub>?`; opts = IN4.map(v => v + ' A'); right = s.In + ' A';
+    ex = `Nächster Normwert über I<sub>B</sub>: I<sub>B</sub> ≤ I<sub>n</sub> → <b>${s.In} A</b>.`;
+  } else if (st === 2) {
+    q = 'Welche Auslösecharakteristik?'; opts = ['B', 'C', 'D']; right = s.ch;
+    ex = c.k === 1 ? 'Kein nennenswerter Einschaltstrom → <b>B</b> genügt.' : `Anlaufstrom ${fmt(s.IB, 1)} A · ${c.k} = ${fmt(s.IA, 0)} A. Untere Schwelle: B ${3 * s.In} A, C ${5 * s.In} A, D ${10 * s.In} A → kleinste passende ist <b>${s.ch}</b>.`;
+  } else {
+    q = `Verlegeart ${c.v}, ${s.nb} belastete Adern, I<sub>n</sub> = ${s.In} A. Welcher Querschnitt?`; opts = AS.map(a => fA(a) + ' mm²'); right = fA(s.A) + ' mm²';
+    ex = `Gesucht: I<sub>r</sub> ≥ I<sub>n</sub> = ${s.In} A. ${s.Aprev ? `${fA(s.Aprev)} mm² hat nur ${fmt(s.Irprev, 1)} A, ` : ''}<b>${fA(s.A)} mm²</b> hat ${fmt(s.Ir, 1)} A. → ${s.dc ? 'NYM-J 5' : 'NYM-J 3'} × ${fA(s.A)} mm², LS-Schalter ${s.ch} ${s.In}.${c.extra ? ' ' + c.extra : ''}`;
+  }
+  box.innerHTML = desc + steps + `<p class="qtext">${q}</p><div class="opts">${opts.map(o => `<button data-o="${esc(o)}">${o}</button>`).join('')}</div><div class="fb" id="w4fb"></div>`;
+  box.querySelectorAll('.opts button').forEach(btn => btn.addEventListener('click', () => {
+    if (box.dataset.done === '1') return; box.dataset.done = '1'; const ok = btn.dataset.o === right; if (ok) W4.pts++;
+    box.querySelectorAll('.opts button').forEach(x => { x.disabled = true; if (x.dataset.o === right) x.classList.add('right'); else if (x === btn) x.classList.add('wrong'); });
+    const fb = $('w4fb'); fb.innerHTML = `<b class="${ok ? 'r' : 'f'}">${ok ? 'Richtig.' : 'Nicht ganz.'}</b> ${ex}<div class="btns"><button class="pri" id="w4next">${st < 3 ? 'Weiter' : W4.i + 1 < W4.list.length ? 'Nächster Auftrag' : 'Auswertung'}</button></div>`; fb.classList.add('show');
+    $('w4next').addEventListener('click', () => { box.dataset.done = ''; if (st < 3) W4.step++; else { W4.i++; W4.step = 0; } w4render(); }); $('w4next').focus();
+  }));
+}
+
+/* ---------- 5  Quiz ---------- */
+const QZ = [
+  ['Welche Farbe hat der Kennmelder einer 20-A-Sicherung?', ['blau', 'gelb', 'grau', 'rot'], 'Kennfarben: 16 A grau, 20 A blau, 25 A gelb.'],
+  ['Welche Bemessungsstromstärke hat eine Sicherung mit kupferfarbenem Kennmelder?', ['63 A', '50 A', '80 A', '35 A'], '63 A kupfer, 80 A silber, 50 A weiß.'],
+  ['Was löscht den Lichtbogen in einer Schmelzsicherung?', ['der Quarzsand', 'die Druckfeder', 'die Luft im Gehäuse', 'der Kennmelder'], 'Der Quarzsand kühlt den Lichtbogen und nimmt seine Energie auf.'],
+  ['Wozu dient der Passeinsatz im Sicherungssockel?', ['Er verhindert, dass ein zu großer Schmelzeinsatz eingesetzt wird.', 'Er zeigt an, ob die Sicherung ausgelöst hat.', 'Er kühlt den Schmelzeinsatz.', 'Er löscht den Lichtbogen.'], 'Sonst könnte eine dünne Leitung mit einer zu großen Sicherung „geschützt“ werden.'],
+  ['Was bedeutet die Betriebsklasse gG?', ['Ganzbereichssicherung für Kabel und Leitungen', 'Teilbereichssicherung für Motoren', 'Ganzbereichssicherung für Halbleiter', 'Sicherung für Generatoren'], 'g = Ganzbereich (Überlast und Kurzschluss), G = allgemeiner Leitungsschutz (früher gL).'],
+  ['Wovor schützt eine aM-Sicherung?', ['nur vor Kurzschluss', 'vor Überlast und Kurzschluss', 'nur vor Überlast', 'vor Fehlerströmen gegen Erde'], 'a = Teilbereich: nur Kurzschluss. Den Überlastschutz übernimmt z. B. ein Motorschutzrelais.'],
+  ['Welcher Auslöser im LS-Schalter reagiert auf Überlast?', ['das Bimetall (thermisch)', 'die Magnetspule mit Schlaganker', 'die Löschkammer', 'der Kennmelder'], 'Das Bimetall erwärmt sich und biegt sich – verzögert, je nach Überstrom.'],
+  ['Warum bekommen Motoren oft einen C- statt eines B-LS-Schalters?', ['wegen ihres hohen Anlaufstroms', 'weil C schneller abschaltet', 'weil C billiger ist', 'weil Motoren keinen Überlastschutz brauchen'], 'C löst erst ab 5 · I<sub>n</sub> sofort aus – der Anlaufstrom führt nicht zur Fehlauslösung.'],
+  ['Wo sitzen die NH-Sicherungen in der Hausinstallation?', ['im Hausanschlusskasten', 'im Stromkreisverteiler der Wohnung', 'in der Steckdose', 'im Zähler'], 'Der Hausanschlusskasten ist die Übergabestelle vom Netzbetreiber.'],
+  ['Was braucht man zum Wechseln von NH-Sicherungen?', ['Aufsteckgriff mit Stulpe und Gesichtsschutz', 'eine normale Kombizange', 'einen Schraubendreher', 'nur trockene Hände'], 'Hohe Kurzschlussströme – Lichtbogengefahr. Nur Elektrofachkräfte mit Schutzausrüstung.'],
+  ['Bei welcher Verlegeart wird eine Leitung am besten gekühlt?', ['E – frei in Luft', 'A1 – in wärmegedämmter Wand', 'B2 – im Kanal', 'C – im Putz'], 'Frei in Luft kann die Wärme rundherum abgegeben werden.'],
+  ['Welche Verlegeart ist „Mantelleitung im Rohr in einer wärmegedämmten Wand“?', ['A2', 'A1', 'B2', 'C'], 'A = wärmegedämmte Wand, 2 = mehradrige Leitung.'],
+  ['Was bedeutet die Zahl 6000 auf einem LS-Schalter?', ['Er kann Kurzschlussströme bis 6000 A sicher abschalten.', 'Er hält 6000 Schaltspiele aus.', 'Er löst bei 6000 mA Fehlerstrom aus.', 'Er ist für 6000 W zugelassen.'], 'Das ist das Bemessungsschaltvermögen (6 kA) – im Stromkreisverteiler gefordert.'],
+  ['Was bedeutet Energiebegrenzungsklasse 3?', ['kürzeste Abschaltzeit, größte Strombegrenzung', 'drei Auslöser im Schalter', 'für drei Außenleiter geeignet', 'drittbeste Qualität'], 'Klasse 3 begrenzt den Kurzschlussstrom am stärksten – in Deutschland Pflicht.'],
+  ['Warum schalten Leistungsschalter immer allpolig ab?', ['damit Drehstrommotoren nicht auf zwei Phasen weiterlaufen', 'damit der N-Leiter geschützt ist', 'weil es billiger ist', 'damit der RCD nicht auslöst'], 'Im Zweiphasenlauf ziehen die übrigen Wicklungen zu viel Strom – der Motor überhitzt.'],
+  ['Welche Bedingung muss für den Leitungsschutz gelten?', ['I<sub>B</sub> ≤ I<sub>n</sub> ≤ I<sub>z</sub>', 'I<sub>z</sub> ≤ I<sub>n</sub> ≤ I<sub>B</sub>', 'I<sub>n</sub> ≤ I<sub>B</sub> ≤ I<sub>z</sub>', 'I<sub>B</sub> = I<sub>z</sub>'], 'Die Sicherung muss den Betriebsstrom aushalten und die Leitung schützen.'],
+  ['Eine Leitung liegt nur teilweise in Wärmedämmung. Welche Stelle bestimmt den Querschnitt?', ['die ungünstigste Stelle (Dämmung)', 'die längste Teilstrecke', 'die günstigste Stelle', 'der Anfang der Leitung'], 'Dort wird die Leitung am wärmsten – das begrenzt die Strombelastbarkeit.'],
+  ['Wodurch unterscheidet sich NEOZED von DIAZED?', ['NEOZED ist kleiner und für 400 V ausgelegt.', 'NEOZED hat andere Kennfarben.', 'NEOZED ist eine Teilbereichssicherung.', 'NEOZED hat keinen Kennmelder.'], 'NEOZED (D0) ist das platzsparende System; DIAZED (D) ist größer und für 500 V.'],
+  ['Ab welchem Strom löst ein LS-Schalter C 20 sicher sofort aus?', ['200 A', '100 A', '60 A', '400 A'], 'C: Schnellauslösung sicher ab 10 · I<sub>n</sub> = 200 A.'],
+  ['Was passiert mit dem Kennmelder, wenn die Sicherung auslöst?', ['Er wird von der Feder herausgedrückt.', 'Er verfärbt sich schwarz.', 'Er schmilzt.', 'Er leuchtet auf.'], 'Der Haltedraht brennt durch, die Druckfeder wirft den Kennmelder ab.']];
+let Q5 = null;
+function q5start() { Q5 = { qs: shuffle(QZ).slice(0, 10).map(([q, o, e]) => ({ q, right: o[0], opts: shuffle(o), ex: e })), i: 0, pts: 0 }; q5render(); }
+function q5render() {
+  const box = $('q5');
+  if (Q5.i >= Q5.qs.length) { $('q5h').textContent = 'Auswertung'; $('q5s').textContent = `${Q5.pts} / 10`;
+    box.innerHTML = `<p class="qtext">${Q5.pts >= 9 ? 'Ausgezeichnet!' : Q5.pts >= 6 ? 'Gut gemacht.' : 'Die Abschnitte oben helfen beim Wiederholen.'} ${Q5.pts} von 10 richtig.</p><div class="btns"><button class="pri" id="q5again">Neues Quiz</button></div>`;
+    $('q5again').addEventListener('click', q5start); return; }
+  const q = Q5.qs[Q5.i]; $('q5h').textContent = `Frage ${Q5.i + 1} von 10`; $('q5s').textContent = `${Q5.pts} richtig`;
+  box.innerHTML = `<p class="qtext">${q.q}</p><div class="opts">${q.opts.map((o, k) => `<button data-k="${k}">${o}</button>`).join('')}</div><div class="fb" id="q5fb"></div>`;
+  box.querySelectorAll('.opts button').forEach(btn => btn.addEventListener('click', () => {
+    if (box.dataset.done === '1') return; box.dataset.done = '1'; const ok = q.opts[+btn.dataset.k] === q.right; if (ok) Q5.pts++;
+    box.querySelectorAll('.opts button').forEach(x => { x.disabled = true; if (q.opts[+x.dataset.k] === q.right) x.classList.add('right'); else if (x === btn) x.classList.add('wrong'); });
+    const fb = $('q5fb'); fb.innerHTML = `<b class="${ok ? 'r' : 'f'}">${ok ? 'Richtig.' : 'Nicht ganz.'}</b> ${q.ex}<div class="btns"><button class="pri" id="q5next">${Q5.i < 9 ? 'Nächste Frage' : 'Auswertung'}</button></div>`; fb.classList.add('show');
+    $('q5next').addEventListener('click', () => { box.dataset.done = ''; Q5.i++; q5render(); }); $('q5next').focus();
+  }));
+}
+
+ui1(); ui2(); m3new(); w4start(); q5start();
+let rz = 0; new ResizeObserver(() => { cancelAnimationFrame(rz); rz = requestAnimationFrame(() => { if (!S1.run) ui1(); ui2(); }); }).observe($('ch2'));
+}
+</script>
+</body>
+</html>

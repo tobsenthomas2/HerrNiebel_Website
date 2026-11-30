@@ -133,6 +133,19 @@
                 "Simulation"
               ],
               "badge": "Neu"
+            },
+            {
+              "id": "sicherungen",
+              "title": "Sicherungen und LS-Schalter",
+              "description": "Sicherung brennt durch, Kennlinien-Detektiv, Kennfarben-Memory, Schutzorgan-Werkstatt und Quiz.",
+              "icon": "🔌",
+              "folder": "sicherungen",
+              "tags": [
+                "Simulation",
+                "Übung",
+                "Test"
+              ],
+              "badge": "Neu"
             }
           ]
         }
