@@ -19,21 +19,24 @@
     mast: { name: "Antennenmast", hO: 6, d: 0.1 },
     kamin: { name: "Schornstein", hO: 2.5, d: 0.6 }
   };
+  // Eigene Beispiele (bewusst andere Werte als die Aufgaben im Arbeitsblatt). Geladen werden nur die
+  // Vorgaben – Abstand und Höhe der Fangstange stellen die Lernenden selbst ein.
   var PRESETS = {
-    a8: { label: "Aufgabe 8", cls: "III", kc: 1, km: 1, l: 20, obj: "haube", hO: 1.5, d: 1.0, a: 0.8, h: 2.5,
-      info: "Aufgabe 8: Dachhaube aus Metall (Durchmesser 1 m, Höhe 1,5 m), Schutzklasse III, Induktionsschleife 20 m. Stangenhöhe geschätzt: 2,5 m." },
-    a9: { label: "Aufgabe 9", cls: "II", kc: 1, km: 1, l: 15, obj: "mast", hO: 8, d: 0.1, a: 0.9, h: 9,
-      info: "Aufgabe 9: Antennenmast (Höhe 8 m, Durchmesser 10 cm), Schutzklasse II, Induktionsschleife 15 m. Stangenhöhe geschätzt: 9 m." },
-    a10: { label: "Aufgabe 10", cls: "II", kc: 1, km: 1, l: 10, obj: "kamin", hO: 3, d: 0.5, a: 0.6, h: 4,
-      info: "Aufgabe 10: Schornstein aus Metall (Höhe 3 m, Radius 25 cm), Schutzklasse II, Induktionsschleife 10 m, Blitzschutzstange 4 m." }
+    b1: { label: "Beispiel 1", cls: "II", kc: 1, km: 1, l: 14, obj: "haube", hO: 1.2, d: 0.8, a: 0.3, h: 1.5,
+      info: "Beispiel 1: Lüftungshaube aus Metall (Höhe 1,2 m, Durchmesser 0,8 m), Blitzschutzklasse II, Induktionsschleife 14 m. Stellen Sie Abstand und Höhe der Fangstange selbst ein." },
+    b2: { label: "Beispiel 2", cls: "III", kc: 1, km: 1, l: 18, obj: "mast", hO: 6, d: 0.1, a: 0.3, h: 6.5,
+      info: "Beispiel 2: Antennenmast (Höhe 6 m, Durchmesser 10 cm), Blitzschutzklasse III, Induktionsschleife 18 m. Stellen Sie Abstand und Höhe der Fangstange selbst ein." },
+    b3: { label: "Beispiel 3", cls: "I", kc: 1, km: 1, l: 8, obj: "kamin", hO: 2, d: 0.6, a: 0.3, h: 2.5,
+      info: "Beispiel 3: Schornstein aus Metall (Höhe 2 m, Durchmesser 60 cm), Blitzschutzklasse I, Induktionsschleife 8 m. Stellen Sie Abstand und Höhe der Fangstange selbst ein." }
   };
+
   var st = { cls: "I", kc: 1, km: 1, l: 12, obj: "haube", hO: 1.0, d: 0.6, a: 0.5, h: 1.5, steps: false };
 
   var stage = BS.$(".sim__stage", host), panel = BS.$(".sim__panel", host);
 
   /* ---------- Bedienfeld ---------- */
   var pre = document.createElement("div"); pre.className = "ctl";
-  pre.innerHTML = '<span class="ctl__label">Beispiel aus dem Arbeitsblatt laden</span><div class="btn-row"></div>';
+  pre.innerHTML = '<span class="ctl__label">Beispiel laden</span><div class="btn-row"></div>';
   var preRow = BS.$(".btn-row", pre);
   Object.keys(PRESETS).forEach(function (k) {
     var b = document.createElement("button");
@@ -74,11 +77,14 @@
   var svg = S("svg", { role: "img" });
   stage.insertBefore(svg, BS.$(".legend", stage));
 
+  function fmtA(a) { return BS.num(a, Math.abs(a - Math.round(a)) < 0.05 ? 0 : 1) + "°"; }
+
   /* ---------- Rechnung ---------- */
   function calc() {
     var c = { ki: KI[st.cls] };
     c.s = c.ki * st.kc / st.km * st.l;
     c.alpha = BS.alpha(st.cls, st.h);
+    if (c.alpha !== null) c.alpha = Math.round(c.alpha * 10) / 10;   // so gerechnet, wie angezeigt
     c.tan = c.alpha === null ? 0 : Math.tan(c.alpha * Math.PI / 180);
     c.b = st.a + st.d;
     c.dh = st.h - st.hO;
@@ -133,9 +139,12 @@
       var pts = [X(rx) + "," + Y(st.h), X(rx - coneR) + "," + Y(0), X(rx + coneR) + "," + Y(0)].join(" ");
       S("polygon", { points: pts, fill: "rgba(21,138,69,.18)", stroke: "#158a45", "stroke-width": 1.6 }, svg);
     }
-    // Trennungsabstand als Sperrzone um das Objekt (abgerundetes Rechteck mit Abstand s)
-    var sz = c.s;
-    S("rect", { x: X(-sz), y: Y(st.hO + sz), width: (st.d + 2 * sz) * s, height: (st.hO + sz) * s, rx: sz * s, ry: sz * s, fill: "url(#ta-hatch)", stroke: "#c8372d", "stroke-width": 1.2, "stroke-dasharray": "5 4" }, svg);
+    // Trennungsabstand als Sperrzone um das Objekt: Abstand s zu jedem Punkt des Objekts.
+    // Seiten senkrecht bis aufs Dach, nur die oberen Ecken sind Viertelkreise mit Radius s.
+    var sz = c.s, rr = sz * s;
+    S("path", { d: "M" + X(-sz) + " " + Y(0) + " L" + X(-sz) + " " + Y(st.hO) + " A" + rr + " " + rr + " 0 0 1 " + X(0) + " " + Y(st.hO + sz) +
+      " L" + X(st.d) + " " + Y(st.hO + sz) + " A" + rr + " " + rr + " 0 0 1 " + X(st.d + sz) + " " + Y(st.hO) + " L" + X(st.d + sz) + " " + Y(0) + " Z",
+      fill: "url(#ta-hatch)", stroke: "#c8372d", "stroke-width": 1.2, "stroke-dasharray": "5 4" }, svg);
     // Objekt
     var col = c.okS && c.okCone ? ["#8fd1a8", "#0c5a2c"] : ["#f2a59e", "#8d241c"];
     S("rect", { x: X(0), y: Y(st.hO), width: Math.max(2, st.d * s), height: st.hO * s, fill: col[0], stroke: col[1], "stroke-width": 1.6 }, svg);
@@ -191,7 +200,7 @@
     readout.innerHTML =
       "<div><dt>k<sub>i</sub> · k<sub>c</sub> / k<sub>m</sub></dt><dd>" + BS.num(c.ki, 2) + " · " + BS.num(st.kc, 1) + " / " + BS.num(st.km, 1) + "</dd></div>" +
       "<div><dt>Trennungsabstand s</dt><dd>" + BS.num(c.s, 2) + " m</dd></div>" +
-      "<div><dt>Schutzwinkel α bei h = " + BS.num(st.h, 2) + " m</dt><dd>" + (c.alpha === null ? "–" : BS.num(c.alpha, 0) + "°") + "</dd></div>" +
+      "<div><dt>Schutzwinkel α bei h = " + BS.num(st.h, 2) + " m</dt><dd>" + (c.alpha === null ? "–" : fmtA(c.alpha)) + "</dd></div>" +
       "<div><dt>b = a + d</dt><dd>" + BS.num(c.b, 2) + " m</dd></div>" +
       '<div class="wide"><dt>Reichweite des Kegels auf Höhe der Objektoberkante (Δh · tan α)</dt><dd>' + (c.alpha === null ? "–" : BS.num(c.reach, 2) + " m") + "</dd></div>";
     if (c.alpha === null) BS.status(status, "warn", "Schutzwinkelverfahren nicht anwendbar", "Für Klasse " + cls.id + " gilt das Verfahren nur bis h = " + cls.hmax + " m.");
@@ -204,9 +213,9 @@
     if (st.steps) {
       steps.innerHTML =
         "<li>s = k<sub>i</sub> · k<sub>c</sub> / k<sub>m</sub> · l = " + BS.num(c.ki, 2) + " · " + BS.num(st.kc, 1) + " / " + BS.num(st.km, 1) + " · " + BS.num(st.l, 1) + " m = <b>" + BS.num(c.s, 2) + " m</b></li>" +
-        "<li>Schutzwinkel für h = " + BS.num(st.h, 2) + " m, Klasse " + st.cls + ": α ≈ <b>" + (c.alpha === null ? "–" : BS.num(c.alpha, 0) + "°") + "</b></li>" +
+        "<li>Schutzwinkel für h = " + BS.num(st.h, 2) + " m, Klasse " + st.cls + ": α ≈ <b>" + (c.alpha === null ? "–" : fmtA(c.alpha)) + "</b></li>" +
         "<li>b = a + d = " + BS.num(st.a, 2) + " m + " + BS.num(st.d, 2) + " m = <b>" + BS.num(c.b, 2) + " m</b></li>" +
-        "<li>tan α = b / Δh ⇒ Δh = b / tan α = " + BS.num(c.b, 2) + " m / tan " + (c.alpha === null ? "–" : BS.num(c.alpha, 0) + "°") + " = <b>" + (isFinite(c.dhNeed) ? BS.num(c.dhNeed, 2) + " m" : "–") + "</b></li>" +
+        "<li>tan α = b / Δh ⇒ Δh = b / tan α = " + BS.num(c.b, 2) + " m / tan " + (c.alpha === null ? "–" : fmtA(c.alpha)) + " = <b>" + (isFinite(c.dhNeed) ? BS.num(c.dhNeed, 2) + " m" : "–") + "</b></li>" +
         "<li>h = h<sub>O</sub> + Δh = " + BS.num(st.hO, 2) + " m + " + (isFinite(c.dhNeed) ? BS.num(c.dhNeed, 2) : "–") + " m = <b>" + (isFinite(c.dhNeed) ? BS.num(st.hO + c.dhNeed, 2) + " m" : "–") + "</b></li>" +
         '<li class="muted">Weil α von der Höhe abhängt, ist das eine Abschätzung. Kleinste Höhe, die mit dem passenden Winkel genau reicht: ' + (c.hMin === null ? "–" : BS.num(c.hMin, 2) + " m") + ".</li>";
     }
@@ -226,7 +235,7 @@
   svg.addEventListener("pointermove", function (e) { if (drag) fromPointer(e); });
   svg.addEventListener("pointerup", function () { drag = false; });
 
-  BS.$(".sim__hint", host).textContent = "Eigenes Beispiel – oder oben eine Aufgabe aus dem Arbeitsblatt laden.";
+  BS.$(".sim__hint", host).textContent = "Eigene Werte einstellen oder ein Beispiel laden. Die Aufgaben im Arbeitsblatt rechnen Sie zuerst selbst und prüfen dann hier.";
   BS.onResize(stage, function () { update(); });
   update();
 })();

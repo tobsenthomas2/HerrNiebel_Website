@@ -36,7 +36,6 @@
   var row = document.createElement("div"); row.className = "btn-row"; panel.appendChild(row);
   var bStrike = mkBtn("⚡ Blitz einschlagen lassen", "btn");
   var bReset = mkBtn("Zurücksetzen", "btn btn--ghost");
-  var bA13 = mkBtn("Werte aus Aufgabe 13", "btn btn--ghost");
   var readout = document.createElement("dl"); readout.className = "readout"; panel.appendChild(readout);
   var status = document.createElement("div"); panel.appendChild(status);
   var table = document.createElement("div"); table.className = "table-wrap pa-table"; stage.appendChild(table);
@@ -44,7 +43,6 @@
 
   bStrike.addEventListener("click", function () { st.struck = true; flash(); update(); });
   bReset.addEventListener("click", function () { st.struck = false; update(); });
-  bA13.addEventListener("click", function () { st.I = 100; st.R = 1.5; iSl.set(100); rSl.set(1.5); update(); });
 
   var svg = S("svg", { role: "img" });
   stage.insertBefore(svg, BS.$(".legend", stage));
@@ -115,7 +113,7 @@
     if (!narrow) {
       lab(10, yT - 6, "Telefon/DSL", { fill: "#7a5800" });
       lab(10, yW - 8, "Wasserleitung (Metall)", { fill: "#1d4fa3" });
-      lab(10, yP - 7, "Stromversorgung (L1, L2, L3, PEN)");
+      lab(10, yP - 7, "Stromversorgung: Außenleiter L1, L2, L3");
     }
     lab(X0 + 10, VH - 10, "← ferne Erde: 0 kV", { "font-size": F(12), fill: "#46546a" });
 

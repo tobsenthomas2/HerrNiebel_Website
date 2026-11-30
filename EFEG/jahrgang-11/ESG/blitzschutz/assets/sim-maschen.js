@@ -3,8 +3,9 @@
    Maschenweite und typischer Ableitungsabstand nach DIN EN 62305-3.
    Fangleitungen: alle Dachkanten plus Zwischenleitungen, sodass keine Masche
    größer als die zulässige Maschenweite wird.
-   Ableitungen: Anzahl = Umfang / typischer Abstand (aufgerundet, mindestens 2),
-   gleichmäßig um den Umfang verteilt, beginnend an einer Ecke.
+   Ableitungen: Anzahl = Umfang / typischer Abstand (aufgerundet, mindestens 2).
+   Zuerst werden die Gebäudeecken belegt, weitere Ableitungen kommen jeweils auf
+   die Seite mit dem längsten Abschnitt und teilen sie gleichmäßig.
    ========================================================================= */
 (function () {
   "use strict";
@@ -41,15 +42,25 @@
     r.nA = Math.max(2, Math.ceil(r.U / c.down - 1e-9));
     r.dA = r.U / r.nA;
     r.LA = r.nA * st.H;
-    // Lage der Ableitungen auf dem Umfang (Start: Ecke links vorne, gegen den Uhrzeigersinn)
+    // Lage der Ableitungen: zuerst die Ecken, dann die längsten Abschnitte gleichmäßig teilen
+    var corner = [[0, 0], [st.a, 0], [st.a, st.b], [0, st.b]], len = [st.a, st.b, st.a, st.b], k = [0, 0, 0, 0];
     r.down = [];
-    for (var i = 0; i < r.nA; i++) {
-      var u = i * r.dA, p;
-      if (u <= st.a) p = [u, 0];
-      else if (u <= st.a + st.b) p = [st.a, u - st.a];
-      else if (u <= 2 * st.a + st.b) p = [st.a - (u - st.a - st.b), st.b];
-      else p = [0, st.b - (u - 2 * st.a - st.b)];
-      r.down.push(p);
+    if (r.nA < 4) {
+      (r.nA === 2 ? [0, 2] : [0, 1, 2]).forEach(function (i) { r.down.push(corner[i]); });
+      r.dMax = st.a + st.b;
+    } else {
+      for (var e = 0; e < r.nA - 4; e++) {
+        var best = 0;
+        for (var j = 1; j < 4; j++) if (len[j] / (k[j] + 1) > len[best] / (k[best] + 1) + 1e-9) best = j;
+        k[best]++;
+      }
+      r.dMax = 0;
+      for (var i = 0; i < 4; i++) {
+        var c0 = corner[i], c1 = corner[(i + 1) % 4];
+        r.down.push(c0);
+        for (var q = 1; q <= k[i]; q++) r.down.push([c0[0] + (c1[0] - c0[0]) * q / (k[i] + 1), c0[1] + (c1[1] - c0[1]) * q / (k[i] + 1)]);
+        r.dMax = Math.max(r.dMax, len[i] / (k[i] + 1));
+      }
     }
     return r;
   }
@@ -126,7 +137,8 @@
       "<div><dt>Umfang U</dt><dd>" + BS.num(r.U, 0) + " m</dd></div>" +
       "<div><dt>Typ. Ableitungsabstand</dt><dd>" + c.down + " m</dd></div>" +
       "<div><dt>Ableitungen n = U / Abstand</dt><dd>" + r.nA + " Stück</dd></div>" +
-      "<div><dt>Abstand tatsächlich</dt><dd>" + BS.num(r.dA, 2) + " m</dd></div>" +
+      "<div><dt>Abstand im Mittel U / n</dt><dd>" + BS.num(r.dA, 2) + " m</dd></div>" +
+      '<div class="wide"><dt>Größter Abstand (Ecken zuerst)</dt>' + "<dd>" + BS.num(r.dMax, 2) + " m</dd></div>" +
       '<div class="wide"><dt>Leitungslänge Ableitungen n · H</dt><dd>' + BS.num(r.LA, 1) + " m</dd></div>";
     if (!r.ok) BS.status(status, "bad", "Maschen zu groß", "Mindestens eine Seite der Masche ist größer als " + c.mesh + " m. Für Klasse " + c.id + " sind mindestens " + r.nxMin + " × " + r.nyMin + " Maschen nötig.");
     else if (st.manual && (r.nx > r.nxMin || r.ny > r.nyMin)) BS.status(status, "warn", "Zulässig, aber mehr Leitung als nötig", "Mit " + r.nxMin + " × " + r.nyMin + " Maschen wäre die Klasse " + c.id + " bereits erfüllt.");

@@ -2,12 +2,20 @@
    Überspannungsschutz in drei Stufen – Blitzschutzzonen LPZ 0 … 3
    Stark vereinfachtes Lehrmodell (siehe Kasten „Annahmen“ auf der Seite):
    – Jeder Ableiter spricht nur an, wenn die Spannung seinen Schutzpegel U_p
-     übersteigt, und begrenzt dann auf U_p.
+     übersteigt. Am Gerät wirkt dann der wirksame Schutzpegel
+     U_p,f = U_p + ΔU (Spannungsfall auf den Anschlussleitungen, ca. 1 kV/m):
+     Typ 1 und Typ 2 mit rund 0,5 m Anschlussleitung (+0,5 kV), Typ 3 sitzt in
+     Steckdose oder Gerät (+0,1 kV). Deshalb reicht ein Typ 2 (≈ 2 kV) nicht
+     für Geräte der Kategorie I (1,5 kV) – dafür braucht es den Typ 3.
    – Er hält nur eine bestimmte Energie aus: Typ 1 Blitzteilströme (10/350 µs),
      Typ 2 Stoßströme (8/20 µs), Typ 3 nur noch kleine Reste hinter einem Typ 2.
      Ist die Energie zu groß, wird er zerstört und begrenzt nichts mehr.
    – Auf der 20 m langen Leitung zum PC kann sich die Spannung durch
      Schwingungen bis zum Doppelten aufschaukeln (Grund für Typ 3 am Gerät).
+   – Direkteinschlag: Die Haupterdungsschiene (HES) wird angehoben (vgl.
+     Simulation Potenzialanhebung). Die Überspannung entsteht also am HV, der
+     Typ 1 leitet den Blitzteilstrom über die Außenleiter ins Netz ab. Der
+     Hausanschlusskasten liegt direkt davor und sieht dieselbe Spannung.
    ========================================================================= */
 (function () {
   "use strict";
@@ -17,13 +25,13 @@
 
   var SPD = {
     0: null,
-    1: { name: "Typ 1", up: 4, cap: 3, color: "#c8372d" },
-    2: { name: "Typ 2", up: 1.5, cap: 2, color: "#e08a00" },
-    3: { name: "Typ 3", up: 1.25, cap: 1, color: "#158a45" }
+    1: { name: "Typ 1", up: 4, dl: 0.5, cap: 3, color: "#c8372d" },
+    2: { name: "Typ 2", up: 1.5, dl: 0.5, cap: 2, color: "#e08a00" },
+    3: { name: "Typ 3", up: 1.25, dl: 0.1, cap: 1, color: "#158a45" }
   };
   var E_TXT = { 3: "Blitzteilstrom 10/350 µs", 2: "Stoßstrom 8/20 µs", 1: "kleiner Rest", 0: "–" };
   var EVENTS = {
-    direct: { label: "Direkteinschlag", long: "Direkter Blitzeinschlag ins Gebäude", node: 0, u: 150, e: 3 },
+    direct: { label: "Direkteinschlag", long: "Direkter Blitzeinschlag ins Gebäude", node: 1, u: 150, e: 3, back: true },
     remote: { label: "Ferneinschlag", long: "Blitzeinschlag in die Freileitung (indirekt)", node: 0, u: 4, e: 2 },
     switch: { label: "Schalthandlung", long: "Schalthandlung im Gebäude (Motor wird geschaltet)", node: 2, u: 3, e: 2 }
   };
@@ -34,6 +42,7 @@
     { id: "pc", name: "Endgerät (PC)", at: "am Endgerät" }
   ];
   var DEVS = [
+    { id: "hak", node: 0, name: "Hausanschlusskasten", cat: "IV", uw: 6 },
     { id: "hv", node: 1, name: "Zählerschrank/HV", cat: "IV", uw: 6 },
     { id: "uv", node: 2, name: "Unterverteiler", cat: "III", uw: 4 },
     { id: "wm", node: 2, name: "Waschmaschine", cat: "II", uw: 2.5 },
@@ -54,12 +63,14 @@
         if (t) {
           if (v <= t.up + 1e-9) s = "idle";
           else if (e > t.cap) s = "broken";
-          else { s = "fired"; v = t.up; e = t.cap - 1; }
+          else { s = "fired"; v = Math.min(v, t.up + t.dl); e = t.cap - 1; }
         }
         info.v = v; info.e = e; r.spd[n] = s;
       } else r.spd[n] = st.slot[n] ? "off" : "none";
       r.nodes[n] = info;
     }
+    // Direkteinschlag: Der HAK liegt direkt vor dem HV und sieht dieselbe Spannung wie dort
+    if (ev.back) for (var b = 0; b < ev.node; b++) { r.nodes[b] = { vin: ev.u, v: r.nodes[ev.node].v, e: 0 }; r.spd[b] = "none"; }
     DEVS.forEach(function (d) {
       var vv = r.nodes[d.node].v;
       r.devs[d.id] = { v: vv, bad: vv !== null && vv > d.uw + 1e-9 };
@@ -118,18 +129,26 @@
 
     // Zonen
     var z = st.zones;
-    S("rect", { x: 170, y: 70, width: 810, height: GY - 70, fill: z ? "#f3f6fa" : "#f6f8fb", stroke: "#2b3a4f", "stroke-width": 3 }, svg);
+    S("rect", { x: 170, y: 70, width: 810, height: GY - 70, fill: "#f6f8fb", stroke: "#2b3a4f", "stroke-width": 3 }, svg);
     S("rect", { x: 160, y: 58, width: 830, height: 13, fill: "#aab6c4", stroke: "#2b3a4f", "stroke-width": 2 }, svg);
     S("line", { x1: 700, y1: 58, x2: 700, y2: 18, stroke: "#c8372d", "stroke-width": 5, "stroke-linecap": "round" }, svg);
     S("polyline", { points: "700,56 990,56 990," + GY, fill: "none", stroke: "#e08a00", "stroke-width": 3.5 }, svg);
-    if (z) {
-      S("rect", { x: 440, y: 92, width: 530, height: 352, fill: "#e4ebf5", stroke: "#2f6fdb", "stroke-width": 2, "stroke-dasharray": "8 5" }, svg);
-      S("rect", { x: 790, y: 132, width: 168, height: 150, fill: "#d3dff0", stroke: "#2f6fdb", "stroke-width": 2, "stroke-dasharray": "4 4" }, svg);
+    if (z) {   // Zonengrenzen laufen genau durch die Einbauorte der Ableiter
+      S("rect", { x: 335, y: 80, width: 638, height: 362, fill: "#edf2f9", stroke: "#2f6fdb", "stroke-width": 2, "stroke-dasharray": "10 5" }, svg);
+      S("rect", { x: 510, y: 98, width: 456, height: 334, fill: "#e1e9f5", stroke: "#2f6fdb", "stroke-width": 2, "stroke-dasharray": "8 5" }, svg);
+      S("rect", { x: 820, y: 136, width: 138, height: 142, fill: "#d3dff0", stroke: "#2f6fdb", "stroke-width": 2, "stroke-dasharray": "4 4" }, svg);
       lab(12, 30, "LPZ 0", { "font-size": F(14), fill: "#1d4fa3" });
-      lab(180, 94, "LPZ 1", { "font-size": F(14), fill: "#1d4fa3" });
-      lab(450, 116, "LPZ 2", { "font-size": F(14), fill: "#1d4fa3" });
-      lab(798, 154, "LPZ 3", { "font-size": F(13), fill: "#1d4fa3" });
+      lab(180, 96, "LPZ 0", { "font-size": F(13), fill: "#1d4fa3" });
+      lab(345, 100, "LPZ 1", { "font-size": F(14), fill: "#1d4fa3" });
+      lab(520, 118, "LPZ 2", { "font-size": F(14), fill: "#1d4fa3" });
+      lab(828, 156, "LPZ 3", { "font-size": F(13), fill: "#1d4fa3" });
     }
+    // Erdungsanlage: HES und Fundamenterder
+    var hesHot = st.ev === "direct";
+    S("line", { x1: 176, x2: 990, y1: GY + 18, y2: GY + 18, stroke: "#e08a00", "stroke-width": 3, "stroke-dasharray": "12 7" }, svg);
+    S("line", { x1: 420, x2: 420, y1: 460, y2: GY + 18, stroke: "#158a45", "stroke-width": 4 }, svg);
+    S("rect", { x: 196, y: 452, width: 334, height: 9, rx: 2, fill: hesHot ? "#c8372d" : "#5a6b80", stroke: "#142032", "stroke-width": 1.2 }, svg);
+    lab(545, 461, hesHot ? "HES: 150 kV angehoben" : "HES", { "font-size": F(11), fill: hesHot ? "#8d241c" : "#142032" });
 
     // Netz: Mast und Freileitung
     S("line", { x1: 60, y1: 150, x2: 60, y2: GY, stroke: "#6b5537", "stroke-width": 8 }, svg);
@@ -140,6 +159,10 @@
     var n0 = r.nodes;
     function seg(points, v) { S("polyline", { points: points, fill: "none", stroke: vColor(v), "stroke-width": 5, "stroke-linejoin": "round", "stroke-linecap": "round" }, svg); }
     seg("60,162 120,250 170,345 190,345", ev.node === 0 ? ev.u : null);
+    if (st.ev === "direct" && r.spd[1] === "fired" && !narrow) {
+      lab(8, 404, "← Blitzteilstrom", { "font-size": F(11), fill: "#8d241c" });
+      lab(8, 420, "über Typ 1 ins Netz", { "font-size": F(11), fill: "#8d241c" });
+    }
     seg("250,345 290,345", n0[0].v);
     seg("380,345 470,345", n0[1].v);
     seg("510,300 510,200 870,200", n0[2].v);
@@ -155,7 +178,7 @@
     }
 
     // Geräte und Verteiler
-    box(190, 330, 60, 60, "HAK", null);
+    box(190, 330, 60, 60, "HAK", "hak");
     box(290, 300, 90, 90, "HV", "hv");
     box(470, 300, 80, 90, "UV", "uv");
     box(600, 362, 80, 56, "WM", "wm");
@@ -168,7 +191,7 @@
     slot(3, 820, 200, 820, 214);
 
     // Spannungen
-    vLab(220, 320, n0[0].v, ev.node === 0);
+    vLab(220, 320, n0[0].v, ev.node === 0 || ev.back);
     vLab(335, 290, n0[1].v, ev.node <= 1);
     vLab(470, 290, n0[2].v, true, "start");
     vLab(640, 352, r.devs.wm.v, true);
@@ -198,8 +221,11 @@
       S("rect", { x: sx - w / 2, y: sy, width: w, height: w, rx: 6, fill: fill, stroke: s === "fired" ? "#f5b301" : "#142032", "stroke-width": s === "fired" ? 4 : 1.8, "stroke-dasharray": t ? null : "4 3" }, g);
       BS.text(g, sx, sy + w / 2 + F(11) * 0.36, t ? (s === "broken" ? "✗" : "T" + st.slot[n]) : "+", { "font-size": t ? F(11) : F(14), "font-weight": 800, "text-anchor": "middle", fill: t ? "#fff" : "#6b7a90" });
       var ey = sy + w;
-      S("line", { x1: sx, y1: ey, x2: sx, y2: ey + 8, stroke: "#142032", "stroke-width": 2 }, g);
-      [14, 9, 4].forEach(function (hw, i) { S("line", { x1: sx - hw, x2: sx + hw, y1: ey + 8 + i * 4, y2: ey + 8 + i * 4, stroke: "#142032", "stroke-width": 2 }, g); });
+      if (n < 3) S("line", { x1: sx, y1: ey, x2: sx, y2: 452, stroke: "#158a45", "stroke-width": 2.5 }, g);   // zur HES
+      else {
+        S("line", { x1: sx, y1: ey, x2: sx, y2: ey + 8, stroke: "#142032", "stroke-width": 2 }, g);
+        [14, 9, 4].forEach(function (hw, i) { S("line", { x1: sx - hw, x2: sx + hw, y1: ey + 8 + i * 4, y2: ey + 8 + i * 4, stroke: "#142032", "stroke-width": 2 }, g); });
+      }
       S("rect", { x: sx - w / 2 - 6, y: sy - 6, width: w + 12, height: w + 26, fill: "transparent" }, g);
       if (s === "broken") spark(sx + w / 2, sy, 0.6);
       function next() { setSlot(n, (st.slot[n] + 1) % 4); }
@@ -224,7 +250,10 @@
       if (r.spd[n] === "idle" && st.slot[n] === 1) why.push("Der Ableiter Typ 1 " + NODES[n].at + " spricht nicht an – die Überspannung übersteigt seinen Schutzpegel von 4 kV nicht.");
       if (r.spd[n] === "off" && st.slot[n]) why.push("Der Ableiter " + NODES[n].at + " bleibt unbeteiligt: Die Überspannung entsteht erst dahinter.");
     });
-    if (r.devs.pc.bad && st.slot[3] === 0 && r.nodes[2].v <= 1.5) why.push("Auf der 20 m langen Leitung schaukelt sich die Spannung bis zum Doppelten auf – direkt am Gerät fehlt ein Ableiter.");
+    if (r.devs.pc.bad && st.slot[3] === 0 && r.spd[2] === "fired") why.push("Auf der 20 m langen Leitung schaukelt sich die Spannung bis zum Doppelten auf – direkt am Gerät fehlt ein Ableiter.");
+    if (r.devs.pc.bad && st.slot[3] === 2 && r.spd[3] === "fired") why.push("Der Typ 2 am Endgerät begrenzt mit seinen Anschlussleitungen nur auf etwa 2 kV – zu viel für Geräte der Kategorie I (1,5 kV). Direkt am Gerät gehört ein Feinschutz Typ 3.");
+    if (r.spd[1] === "fired" && !st.slot[2] && (r.devs.uv.bad || r.devs.wm.bad)) why.push("Hinter dem Typ 1 stehen mit Anschlussleitungen noch rund 4,5 kV an – zu viel für Unterverteiler und Geräte. In der Verteilung fehlt ein Typ 2.");
+    if (evKey === "direct" && !st.slot[1] && r.devs.hak.bad) why.push("Die HES ist auf 150 kV angehoben, die Außenleiter liegen auf dem Potenzial der fernen Erde – schon im Hausanschlusskasten schlägt es über.");
     return why;
   }
 

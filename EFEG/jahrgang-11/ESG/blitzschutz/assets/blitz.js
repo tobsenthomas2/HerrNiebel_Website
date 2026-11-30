@@ -159,6 +159,9 @@
     }
     var curA = top && top.querySelector('.nav a[aria-current="page"]');
     if (curA && curA.parentNode.scrollWidth > curA.parentNode.clientWidth) curA.parentNode.scrollLeft = Math.max(0, curA.offsetLeft - 16);
+    // Rücklink zur Lernlandschaft (Fach ESG, Jahrgang 11) in der Brotkrume
+    var crumbs = document.querySelector(".hero .crumbs");
+    if (crumbs) crumbs.insertAdjacentHTML("afterbegin", '<a href="../../../../index.html#/efeg/jg11/esg">← EFEG 11 · ESG</a> / ');
     var foot = document.getElementById("foot");
     if (foot) {
       foot.className = "foot";

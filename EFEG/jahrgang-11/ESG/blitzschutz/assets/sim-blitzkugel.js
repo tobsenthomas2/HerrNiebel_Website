@@ -49,7 +49,7 @@
     }
   };
 
-  var st = { scene: "turm", cls: "I", pos: 0.38, rods: false, rodH: 4, d: 12, path: true, expo: true, prot: true };
+  var st = { scene: "turm", cls: "I", pos: 0.38, rods: false, rodH: 4, d: 12, path: true, expo: true, prot: true, mesh: false };
 
   /* ---------- Bedienfeld ---------- */
   var stage = BS.$(".sim__stage", host), panel = BS.$(".sim__panel", host);
@@ -62,6 +62,7 @@
   var rodBox = document.createElement("div"); rodBox.className = "ctl"; panel.appendChild(rodBox);
   var rodToggle = BS.toggle(rodBox, "Fangstange setzen", st.rods, function (v) { st.rods = v; rodSl.el.style.display = v ? "" : "none"; compute(); draw(); });
   var rodSl = BS.slider(rodBox, { label: "Höhe der Fangstange", min: 0.5, max: 10, step: 0.5, value: st.rodH, format: function (v) { return BS.num(v, 1) + " m"; }, onInput: function (v) { st.rodH = v; compute(); draw(); } });
+  var meshToggle = BS.toggle(rodBox, "Fangleitungen auf Dachflächen, First und Dachkanten", st.mesh, function (v) { st.mesh = v; compute(); draw(); });
   var dSl = BS.slider(panel, { label: "Abstand der Fangstangen d", min: 6, max: 30, step: 0.5, value: st.d, format: function (v) { return BS.num(v, 1) + " m"; }, onInput: function (v) { st.d = v; compute(); draw(); } });
   var viewBox = document.createElement("div"); viewBox.className = "ctl"; panel.appendChild(viewBox);
   BS.toggle(viewBox, "Einschlaggefährdete Stellen markieren", st.expo, function (v) { st.expo = v; draw(); });
@@ -87,7 +88,9 @@
           if (vertical && (k === 0 || k === n)) continue;
           var x = a[0] + (b[0] - a[0]) * k / n, y = a[1] + (b[1] - a[1]) * k / n;
           if (y < 0.05) continue;
-          pts.push({ x: x, y: y, label: p.labels[i], kind: "bau", edge: pi + ":" + i, wall: vertical });
+          // Mit Fangleitungen belegte Dachflächen fangen den Blitz selbst ab (Maschen nach der Klasse)
+          var meshed = st.mesh && sc.rodOpt && !vertical && p.labels[i] !== "Schornstein";
+          pts.push({ x: x, y: y, label: p.labels[i], kind: meshed ? "mesh" : "bau", edge: pi + ":" + i, wall: vertical });
         }
       }
     });
@@ -219,6 +222,14 @@
     sc.polys.forEach(function (p) {
       S("polygon", { points: p.pts.map(function (q) { return X(q[0]) + "," + Y(q[1]); }).join(" "), fill: "#aab6c4", stroke: "#2b3a4f", "stroke-width": 1.6, "stroke-linejoin": "round" }, svg);
     });
+    // Fangleitungen auf den Dachflächen
+    if (st.mesh && sc.rodOpt) sc.polys.forEach(function (p) {
+      for (var q = 0; q < p.pts.length - 1; q++) {
+        var a = p.pts[q], b = p.pts[q + 1];
+        if (Math.abs(b[0] - a[0]) < 1e-9 || p.labels[q] === "Schornstein") continue;
+        S("line", { x1: X(a[0]), y1: Y(a[1]), x2: X(b[0]), y2: Y(b[1]), stroke: "#e08a00", "stroke-width": 4, "stroke-linecap": "round" }, svg);
+      }
+    });
     // Fangstangen
     M.rods.forEach(function (r) {
       S("line", { x1: X(r.x), y1: Y(r.y0), x2: X(r.x), y2: Y(r.y0 + r.h), stroke: "#c8372d", "stroke-width": 3.5, "stroke-linecap": "round" }, svg);
@@ -227,7 +238,7 @@
     if (st.expo) {
       var runs = {}, k;
       for (k = 0; k < M.pts.length; k++) {
-        if (!M.touched[k] || M.pts[k].kind === "rod") continue;
+        if (!M.touched[k] || M.pts[k].kind === "rod" || M.pts[k].kind === "mesh") continue;
         (runs[M.pts[k].edge] = runs[M.pts[k].edge] || []).push(M.pts[k]);
       }
       Object.keys(runs).forEach(function (e) {
@@ -312,7 +323,7 @@
       var side = M.pts.some(function (q, i) { return M.touched[i] && q.label === "Fassade" && q.y > 1; });
       BS.status(status, side ? "bad" : "ok", side ? "Seiteneinschlag möglich" : "Kein Seiteneinschlag", side ? "Oberhalb der Höhe R berührt die Kugel die Fassade. Hier kann der Blitz seitlich einschlagen. Bei hohen Gebäuden sieht die Norm deshalb Fangeinrichtungen im oberen Fassadenbereich vor, besonders an Kanten und Ecken." : "Die Kugel berührt nur Dach und Dachkanten.");
     } else if (bad.length) {
-      BS.status(status, "bad", "Einschlaggefährdet: " + bad.join(", "), "An den rot markierten Stellen berührt die Kugel das Gebäude. Dort ist eine Fangeinrichtung nötig.");
+      BS.status(status, "bad", "Einschlaggefährdet: " + bad.join(", "), "An den rot markierten Stellen berührt die Kugel das Gebäude. Dort ist eine Fangeinrichtung nötig – zum Beispiel " + (st.mesh ? "eine Fangstange." : "Fangleitungen auf den Dachflächen oder eine Fangstange."));
     } else {
       BS.status(status, "ok", "Alle Gebäudeteile geschützt", "Die Kugel berührt nur Fangeinrichtungen und den Erdboden.");
     }
@@ -327,6 +338,7 @@
     rodSl.el.style.display = (sc.rodOpt && st.rods) || sc.twoRods ? "" : "none";
     if (sc.twoRods) { rodBox.style.display = ""; rodToggle.style.display = "none"; rodSl.el.style.display = ""; }
     else rodToggle.style.display = "";
+    meshToggle.style.display = sc.rodOpt ? "" : "none";
     dSl.el.style.display = sc.twoRods ? "" : "none";
     BS.$(".sim__hint", host).textContent = sc.info;
     compute(); draw();
