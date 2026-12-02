@@ -17,6 +17,11 @@
     .rig-img { display: block; width: 100%; max-width: 560px; height: auto; margin-inline: auto; }
     .rig-parts { columns: 2 220px; column-gap: 28px; padding-left: 1.2rem; }
     .rig-parts li { break-inside: avoid; margin-bottom: .3rem; }
+    .rig-link { position: relative; display: block; width: fit-content; max-width: 100%; margin-inline: auto; }
+    .rig-zoom { position: absolute; top: 6px; left: 6px; display: inline-flex; align-items: center; gap: 6px; padding: 8px 13px; border-radius: 999px; background: var(--orange); color: #fff; font: 700 .82rem/1 var(--f-mono); letter-spacing: .04em; box-shadow: 0 6px 16px -6px rgba(29, 37, 32, .55); pointer-events: none; animation: rig-blink 1.4s ease-in-out infinite; }
+    .rig-zoom svg { width: 16px; height: 16px; flex: none; }
+    .rig-link:hover .rig-zoom, .rig-link:focus-visible .rig-zoom { animation: none; background: var(--orange-ink); }
+    @keyframes rig-blink { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .35; transform: scale(.94); } }
   </style>
 </head>
 <body>
@@ -44,7 +49,7 @@
 
       <figure class="figure">
         <div class="figure__frame">
-          <a href="assets/img/pruefstand-explosion-stueckliste.png" target="_blank" rel="noopener"><img class="rig-img" src="assets/img/pruefstand-explosion.png" width="870" height="1220" alt="Exploded view of the crank test rig: base plate with column, 200 mm disc on two ball bearings, crank handle, dynamo in a printed holder" loading="lazy"></a>
+          <a class="rig-link" href="assets/img/pruefstand-explosion-stueckliste.png" target="_blank" rel="noopener"><span class="rig-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M10.5 7.5v6M7.5 10.5h6"/></svg><span data-lang="en">Click me</span><span data-lang="de">Klick mich</span></span><img class="rig-img" src="assets/img/pruefstand-explosion.png" width="870" height="1220" alt="Exploded view of the crank test rig: base plate with column, 200 mm disc on two ball bearings, crank handle, dynamo in a printed holder" loading="lazy"></a>
         </div>
         <figcaption><span data-lang="en">Exploded view – tap for the full drawing with parts list (labels in German).</span><span data-lang="de">Explosionszeichnung – antippen für die ganze Zeichnung mit Stückliste.</span></figcaption>
       </figure>
