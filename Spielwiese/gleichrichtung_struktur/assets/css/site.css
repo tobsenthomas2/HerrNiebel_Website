@@ -424,3 +424,8 @@ img.comment__avatar { object-fit: cover; }
 .why[aria-expanded="true"] { background: var(--ink); }
 .why__text[hidden] { display: none !important; }
 .why__text { margin: .6rem 0 0 !important; padding: 8px 12px; border-radius: 8px; background: rgba(255, 255, 255, .7); font-size: .92rem; }
+[data-why-text][hidden] { display: none !important; }
+.why-pill { display: inline-flex; align-items: center; gap: 2px; min-height: 40px; padding: 4px 12px 4px 4px; border: 1.5px solid var(--line); border-radius: 999px; background: var(--card); color: var(--ink); font: 700 .9rem/1 var(--f-head); cursor: pointer; }
+.why-pill .why { pointer-events: none; margin-left: 2px; }
+.why-pill[aria-expanded="true"] { border-color: var(--bad); }
+.why-pill[aria-expanded="true"] .why { background: var(--ink); }
