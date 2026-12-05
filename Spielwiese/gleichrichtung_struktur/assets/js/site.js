@@ -338,4 +338,13 @@
   buildToc();
   buildDock();
   document.dispatchEvent(new CustomEvent("siteready"));
+
+  /* ---------- Kleines „!“ zum Antippen: Begründung ein- und ausblenden ---------- */
+  document.addEventListener("click", function (ev) {
+    var b = ev.target.closest && ev.target.closest(".why[data-why]");
+    if (!b) return;
+    var id = b.getAttribute("data-why"), open = b.getAttribute("aria-expanded") !== "true";
+    document.querySelectorAll('.why[data-why="' + id + '"]').forEach(function (x) { x.setAttribute("aria-expanded", String(open)); });
+    document.querySelectorAll('[data-why-text="' + id + '"]').forEach(function (t) { t.hidden = !open; });
+  });
 })();

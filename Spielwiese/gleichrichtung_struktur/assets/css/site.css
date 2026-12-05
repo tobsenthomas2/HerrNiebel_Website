@@ -417,3 +417,10 @@ img.comment__avatar { object-fit: cover; }
 .figure__frame img.photo { display: block; width: 100%; height: auto; }
 .post-card__art--photo { background: #fbf8f1; }
 .post-card__art--photo img { width: 100%; height: 100%; object-fit: contain; display: block; padding: 6px; }
+
+/* ---------- „!“ zum Antippen (Begründung) ---------- */
+.why { display: inline-grid; place-items: center; width: 22px; height: 22px; margin: 0 3px 0 5px; padding: 0; border: 0; border-radius: 50%; background: var(--orange); color: #fff; font: 800 .8rem/1 var(--f-head); cursor: pointer; vertical-align: 1px; position: relative; }
+.why::after { content: ""; position: absolute; inset: -10px; }
+.why[aria-expanded="true"] { background: var(--ink); }
+.why__text[hidden] { display: none !important; }
+.why__text { margin: .6rem 0 0 !important; padding: 8px 12px; border-radius: 8px; background: rgba(255, 255, 255, .7); font-size: .92rem; }
