@@ -31,7 +31,6 @@
     { href: "index.html", en: "Blog", de: "Blog" },
     { href: "basics.html", en: "How it works", de: "So funktioniert’s" },
     { href: "parts.html", en: "Parts corner", de: "Bauteil-Ecke" },
-    { href: "small-wind.html", en: "Advanced", de: "Für Fortgeschrittene", week: 2 },
     { href: "about.html", en: "About me", de: "Über mich" }
   ];
 

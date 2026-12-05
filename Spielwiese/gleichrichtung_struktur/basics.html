@@ -16,6 +16,7 @@
   <script defer src="assets/js/site.js"></script>
   <script defer src="assets/js/scope.js"></script>
   <script defer src="assets/js/sim-rectifier.js"></script>
+  <script defer src="assets/js/sim-bridge-builder.js"></script>
 </head>
 <body>
   <div id="site-nav"></div>
@@ -73,21 +74,20 @@
       <p data-lang="de" data-week-max="1">Probier’s im Simulator unten aus: Spiel ihn in Zeitlupe ab und schau, wo der Strom fließt.</p>
 
       <div data-week="2">
-        <h2 id="bridge"><span data-lang="en">Bridge rectifier (B2U)</span><span data-lang="de">Brückengleichrichter (B2U)</span></h2>
-        <p data-lang="en">Four diodes in a diamond – the so-called Graetz bridge. The AC goes in at two corners, the DC comes out at the other two. In each half-wave <strong>two diodes</strong> conduct, and the current always flows through the load in the <strong>same direction</strong>. The negative half-wave is “folded up”.</p>
-        <p data-lang="de">Vier Dioden als Raute – die sogenannte Graetz-Brücke. Die Wechselspannung geht an zwei Ecken rein, die Gleichspannung kommt an den anderen zwei raus. In jeder Halbwelle leiten <strong>zwei Dioden</strong>, und der Strom fließt immer in <strong>derselben Richtung</strong> durch den Verbraucher. Die negative Halbwelle wird „hochgeklappt“.</p>
-        <ul data-lang="en">
-          <li>Two pulses per period instead of one – the pulse frequency is 2·f.</li>
-          <li>The current always passes <strong>two</strong> diodes: that costs 2·U<sub>F</sub>.</li>
-        </ul>
-        <ul data-lang="de">
-          <li>Zwei Pulse pro Periode statt einem – die Pulsfrequenz ist 2·f.</li>
-          <li>Der Strom geht immer durch <strong>zwei</strong> Dioden: Das kostet 2·U<sub>F</sub>.</li>
-        </ul>
+        <h2 id="bridge"><span data-lang="en">Using both half-waves – build it yourself</span><span data-lang="de">Beide Halbwellen nutzen – bau es selbst</span></h2>
+        <p data-lang="en">The half-wave rectifier throws the negative half-wave away – the lamp stays dark half of the time. So the question is: how do you get the negative half-wave through the LED as well – in the <strong>same direction</strong>? The LED only lets current through from top to bottom.</p>
+        <p data-lang="de">Der Einweggleichrichter wirft die negative Halbwelle weg – die Lampe bleibt die halbe Zeit dunkel. Die Frage ist also: Wie bekommt man auch die negative Halbwelle durch die LED – und zwar in <strong>derselben Richtung</strong>? Die LED lässt Strom nur von oben nach unten durch.</p>
+        <p data-lang="en">Try it: there are four fields in the diamond. Tap a field to fit a diode, a reversed diode or a wire. The scope shows what arrives at the LED.</p>
+        <p data-lang="de">Probier’s aus: In der Raute sind vier Felder. Tippe ein Feld an, um eine Diode, eine Diode andersherum oder einen Draht einzusetzen. Das Oszi zeigt, was an der LED ankommt.</p>
+      </div>
+
+      <div data-week="2" data-sim="bridge-builder" data-title-en="Use both half-waves" data-title-de="Beide Halbwellen nutzen" data-hint-en="Four fields, one LED. Find a circuit that lights the LED in both half-waves – without a short circuit." data-hint-de="Vier Felder, eine LED. Finde eine Schaltung, bei der die LED in beiden Halbwellen leuchtet – ohne Kurzschluss."><noscript><p class="noscript">JavaScript needed.</p></noscript></div>
+
+      <div data-week="2">
         <h3><span data-lang="en">The mean value U<sub>d</sub></span><span data-lang="de">Der Mittelwert U<sub>d</sub></span></h3>
         <p data-lang="en">A multimeter on DC shows the arithmetic mean U<sub>d</sub> of the pulsating voltage. With ideal diodes (U = effective value of the AC):</p>
         <p data-lang="de">Ein Multimeter auf DC zeigt den arithmetischen Mittelwert U<sub>d</sub> der pulsierenden Spannung. Mit idealen Dioden gilt (U = Effektivwert der Wechselspannung):</p>
-        <div class="formula"><span data-lang="en">E1U: U<sub>d</sub> ≈ 0.45 · U<br>B2U: U<sub>d</sub> ≈ 0.9 · U</span><span data-lang="de">E1U: U<sub>d</sub> ≈ 0,45 · U<br>B2U: U<sub>d</sub> ≈ 0,9 · U</span></div>
+        <div class="formula"><span data-lang="en">one half-wave (E1U): U<sub>d</sub> ≈ 0.45 · U<br>both half-waves: U<sub>d</sub> ≈ 0.9 · U</span><span data-lang="de">eine Halbwelle (E1U): U<sub>d</sub> ≈ 0,45 · U<br>beide Halbwellen: U<sub>d</sub> ≈ 0,9 · U</span></div>
         <p data-lang="en">Real diodes take their share: the smaller the voltage, the more the diode losses matter.</p>
         <p data-lang="de">Echte Dioden zweigen ihren Anteil ab: Je kleiner die Spannung, desto mehr fallen die Diodenverluste ins Gewicht.</p>
 

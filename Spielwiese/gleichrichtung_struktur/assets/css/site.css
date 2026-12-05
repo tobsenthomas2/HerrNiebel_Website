@@ -386,3 +386,12 @@ html[lang="de"] .comment--author .comment__meta strong::after { content: "AUTORI
 .portrait { display: block; width: 100%; height: auto; }
 img.comment__avatar { object-fit: cover; }
 .support-dialog__avatar { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; border: 2px solid var(--lamp); flex: none; }
+
+/* ---------- Brücke selbst bauen (sim-bridge-builder.js) ---------- */
+.builder__bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
+.builder__hint { margin: 0; flex: 1 1 260px; font-size: .92rem; color: var(--ink-2); }
+.circuit .slot { cursor: pointer; outline: none; }
+.circuit .slot:hover .slot__ring, .circuit .slot:focus-visible .slot__ring { fill: #fde3d6; stroke-dasharray: none; }
+.circuit .slot:focus-visible line { stroke-opacity: .12; stroke: var(--orange); }
+.circuit .cseg.short .w { stroke: var(--bad); stroke-width: 3.4; }
+.circuit .cseg.short .body { fill: #fbe1de; }

@@ -1,7 +1,8 @@
 /* =========================================================================
    Simulation „Gleichrichter-Strompfade“  ·  <div data-sim="rectifier">
    Woche 1: nur Trafo 12 V~ / 50 Hz und Einweggleichrichter (E1U)
-   ab Woche 2: zusätzlich Brückengleichrichter (B2U) und Generator mit Drehzahlregler
+   ab Woche 2: zusätzlich Generator mit Drehzahlregler. Die Brücke steht hier bewusst NICHT –
+   die bauen die Schüler selbst in sim-bridge-builder.js (Struktur-Spielwiese, 05.12.2026).
    (bewusst ohne Schottky-Dioden und ohne Kondensator)
    Modell (Näherung): Diode U_F ≈ 0,7 V, LED-Schwelle 2,75 V + 0,6 Ω,
    Trafo mit Vorwiderstand 33 Ω; Generator: û ~ f (0,8 V/Hz), Innenwiderstand 6 Ω + Induktivität 0,16 H.
@@ -42,10 +43,6 @@
         { id: "trafo", en: "Transformer 12 V~ · 50 Hz", de: "Trafo 12 V~ · 50 Hz" },
         { id: "gen", en: "Generator", de: "Generator" }
       ], st.src, function (id) { st.src = id; speed.el.hidden = id !== "gen"; drawCircuit(); update(); }).el);
-      controls.appendChild(SIM.seg({ en: "Rectifier", de: "Gleichrichter" }, [
-        { id: "e1u", en: "Half-wave (E1U)", de: "Einweg (E1U)" },
-        { id: "b2u", en: "Bridge (B2U)", de: "Brücke (B2U)" }
-      ], st.rect, function (id) { st.rect = id; drawCircuit(); update(); }).el);
       speed = SIM.slider({ en: "Speed:", de: "Drehzahl:" }, 0, 100, 1, st.speed, function (v) {
         return SITE.t(v < 20 ? { en: "very slow", de: "sehr langsam" } : v < 45 ? { en: "slow", de: "langsam" } : v < 75 ? { en: "medium", de: "mittel" } : { en: "fast", de: "schnell" });
       }, function (v) { st.speed = v; update(); });

@@ -4,6 +4,13 @@
 > (Einstiege, Reiter, wo die Brücke erklärt wird, 1N5817 raus, Widersprüche zu den Unterlagen).
 > Erst nach Freigabe ins Original übernehmen; bis dahin gilt für den Unterricht das Original. Alle Seiten tragen `noindex`.
 > Pfade sind auf zwei Ebenen angepasst (`../../vendor`, `../../EGS/…`).
+>
+> **Änderungen gegenüber dem Original (Stand 05.12.2026):**
+> - *So funktioniert’s:* Die fertige Brücke steht nicht mehr da. Neu ist die Simulation **„Beide Halbwellen nutzen“** (`assets/js/sim-bridge-builder.js`, ab Woche 2): vier Felder in der Raute, antippen → Diode / Diode andersherum / Draht / leer; Rückmeldung je Halbwelle (Licht, kein Strom, Kurzschluss, LED in Sperrrichtung); erst bei der richtigen Lösung fällt der Name Brückengleichrichter (B2U). Der Strompfad-Simulator zeigt nur noch E1U (+ Generator).
+> - *Startseite:* kein Knopf mehr direkt zur Brücke; oben nur „Zum neuesten Beitrag“ und „So funktioniert’s“.
+> - *Windrad:* kein Reiter mehr, sondern normaler Beitrag (LOG #9, ab Woche 2, „für Fortgeschrittene“) in der Beitragsliste.
+> - *1N5817 raus* (Bauteil-Ecke, Dioden-Duell inkl. Simulation und Kommentar, Windrad-Tabelle): Es gibt nur die Dioden, die wirklich in den Tüten liegen – 1N4007 und 1N5819.
+> - *Bauteil-Ecke:* LED ohne „braucht Kühlung“ und ohne Wärmeleitkleber-Tipp. *LED-Beitrag:* kein Hinweis mehr auf einen zweiten Kanal.
 
 ---
 

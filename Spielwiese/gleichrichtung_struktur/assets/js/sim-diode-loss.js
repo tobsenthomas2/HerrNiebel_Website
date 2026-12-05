@@ -1,12 +1,12 @@
 /* =========================================================================
    Simulation „Dioden-Duell: Was kostet die Diode?“  ·  <div data-sim="diode-loss">
-   Durchlasskennlinien 1N4007 / 1N5817 / 1N5819 (Modell aus scope.js, passend zur Bauteil-Ecke),
+   Durchlasskennlinien 1N4007 / 1N5819 (Modell aus scope.js, passend zur Bauteil-Ecke),
    Arbeitspunkt bei gewähltem Strom, Spannungs-„Budget“ der Quelle.
    U_F steht immer da (Datenblattwert), der prozentuale Verlust nur mit messwerteAnzeigen.
    ========================================================================= */
 (function () {
   "use strict";
-  var TYPES = ["1N4007", "1N5817", "1N5819"];
+  var TYPES = ["1N4007", "1N5819"];
   var COLORS = { "1N4007": "#1d2520", "1N5817": "#e2552b", "1N5819": "#2f5d4c" };
 
   function init(host) {
