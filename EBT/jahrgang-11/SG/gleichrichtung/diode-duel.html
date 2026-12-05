@@ -45,11 +45,11 @@
       <p data-lang="en">But there’s no free lunch. Typical for Schottky diodes:</p>
       <p data-lang="de">Aber geschenkt gibt’s nichts. Typisch für Schottky-Dioden:</p>
       <ul data-lang="en">
-        <li>a <strong>lower maximum reverse voltage</strong> U<sub>RRM</sub> than silicon rectifiers,</li>
+        <li>a <strong>lower maximum reverse voltage</strong> U<sub>R</sub> than silicon rectifiers,</li>
         <li>a <strong>higher reverse current</strong> I<sub>R</sub>, which rises strongly with temperature.</li>
       </ul>
       <ul data-lang="de">
-        <li>eine <strong>kleinere maximale Sperrspannung</strong> U<sub>RRM</sub> als Silizium-Gleichrichter,</li>
+        <li>eine <strong>kleinere maximale Sperrspannung</strong> U<sub>R</sub> als Silizium-Gleichrichter,</li>
         <li>ein <strong>höherer Sperrstrom</strong> I<sub>R</sub>, der mit der Temperatur stark steigt.</li>
       </ul>
 
@@ -58,7 +58,7 @@
       <h2 id="my-choice"><span data-lang="en">My choice – and why</span><span data-lang="de">Meine Wahl – und warum</span></h2>
       <p data-lang="en">I switched to a <strong>1N5817</strong>. Before that, I checked the reverse voltage – my rule:</p>
       <p data-lang="de">Ich hab auf eine <strong>1N5817</strong> gewechselt. Vorher hab ich die Sperrspannung geprüft – meine Regel:</p>
-      <div class="box"><p data-lang="en"><strong>U<sub>RRM</sub> of the diode &gt; the highest reverse voltage the diode can <em>ever</em> see</strong> – not just in normal operation, but also in the worst case. Plus a safety margin.</p><p data-lang="de"><strong>U<sub>RRM</sub> der Diode &gt; die höchste Sperrspannung, die an der Diode <em>jemals</em> auftreten kann</strong> – nicht nur im Normalbetrieb, sondern auch im ungünstigsten Fall. Plus Sicherheitsreserve.</p></div>
+      <div class="box"><p data-lang="en"><strong>U<sub>R</sub> of the diode &gt; the highest reverse voltage the diode can <em>ever</em> see</strong> – not just in normal operation, but also in the worst case. Plus a safety margin.</p><p data-lang="de"><strong>U<sub>R</sub> der Diode &gt; die höchste Sperrspannung, die an der Diode <em>jemals</em> auftreten kann</strong> – nicht nur im Normalbetrieb, sondern auch im ungünstigsten Fall. Plus Sicherheitsreserve.</p></div>
       <p data-lang="en">In my case: at night the battery (max. about 5.6&nbsp;V) sits on one side of the diode, the dark panel on the other. Even with the panel unplugged the diode never sees more than about 6&nbsp;V in reverse. 20&nbsp;V is plenty. Result: almost half a volt less loss, and the battery is full again by the afternoon.</p>
       <p data-lang="de">Bei mir: Nachts hängt auf der einen Seite der Diode der Akku (max. etwa 5,6&nbsp;V), auf der anderen das dunkle Modul. Selbst mit abgestecktem Modul sieht die Diode nie mehr als etwa 6&nbsp;V in Sperrrichtung. 20&nbsp;V reichen locker. Ergebnis: fast ein halbes Volt weniger Verlust, und der Akku ist am Nachmittag wieder voll.</p>
       <div class="note"><span data-lang="en">Low voltage, every tenth of a volt counts → Schottky can be worth it. High voltage or big voltage peaks → read the reverse voltage line twice.</span><span data-lang="de">Kleine Spannung, jedes Zehntelvolt zählt → Schottky kann sich lohnen. Hohe Spannung oder große Spannungsspitzen → die Zeile mit der Sperrspannung zweimal lesen.</span></div>
