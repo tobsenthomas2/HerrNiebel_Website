@@ -411,3 +411,9 @@ img.comment__avatar { object-fit: cover; }
 .wip__kathi img { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; border: 2px solid var(--ink); flex: none; }
 .wip__kathi p { margin: 0 0 .4rem; }
 .wip .btn-row { justify-content: center; }
+
+/* ---------- Echte Fotos (Bauteil-Ecke, Prüfstand) ---------- */
+.part__pic img { display: block; width: 100%; height: auto; border-radius: 8px; }
+.figure__frame img.photo { display: block; width: 100%; height: auto; }
+.post-card__art--photo { background: #fbf8f1; }
+.post-card__art--photo img { width: 100%; height: 100%; object-fit: contain; display: block; padding: 6px; }
