@@ -14,6 +14,8 @@
   <link rel="stylesheet" href="../../vendor/fonts/fira-code.css">
   <link rel="stylesheet" href="assets/css/site.css">
   <script defer src="assets/js/site.js"></script>
+  <script defer src="assets/js/scope.js"></script>
+  <script defer src="assets/js/sim-rectifier.js"></script>
   <style>
     .rig-img { display: block; width: 100%; max-width: 560px; height: auto; margin-inline: auto; }
     .rig-parts { columns: 2 220px; column-gap: 28px; padding-left: 1.2rem; }
@@ -76,6 +78,19 @@
         <a class="btn btn--small" href="assets/stl/pruefstand-4-kurbelgriff.stl" download><i data-icon="download"></i><span data-lang="en">4 Crank handle</span><span data-lang="de">4 Kurbelgriff</span> <small>(STL)</small></a>
       </div>
 
+      <h2 id="measure"><span data-lang="en">How I measure at the rig</span><span data-lang="de">So messe ich am Prüfstand</span></h2>
+      <p data-lang="en">One probe: tip at the point you want to see, <strong>ground clip at the minus of the lamp</strong>. Inside the scope the ground clip is connected to the protective earth – a second ground clip somewhere else would short the circuit. The multimeter on DC shows the mean value, the scope shows the waveform.</p>
+      <p data-lang="de">Ein Tastkopf: Spitze an den Punkt, den du sehen willst, <strong>Masseklemme an den Minuspol der Lampe</strong>. Im Oszi hängt die Masseklemme am Schutzleiter – eine zweite Masseklemme an anderer Stelle würde die Schaltung kurzschließen. Das Multimeter auf DC zeigt den Mittelwert, das Oszi die Kurvenform.</p>
+
+      <div data-week="2">
+        <h2 id="slow"><span data-lang="en">Cranked slowly: why the lamp flickers</span><span data-lang="de">Langsam gekurbelt: Warum die Lampe flackert</span></h2>
+        <p data-lang="en">A transformer always delivers 50&nbsp;Hz. A dynamo doesn’t: its frequency depends on how fast it turns. And the faster it turns, the higher the voltage it induces.</p>
+        <p data-lang="de">Ein Trafo liefert immer 50&nbsp;Hz. Ein Dynamo nicht: Seine Frequenz hängt davon ab, wie schnell er sich dreht. Und je schneller er dreht, desto höher die Spannung, die er erzeugt.</p>
+        <p data-lang="en">Turn the speed down in the simulator and compare the lamp in slow motion with what your eye sees.</p>
+        <p data-lang="de">Dreh im Simulator die Drehzahl herunter und vergleich die Lampe in Zeitlupe mit dem, was dein Auge sieht.</p>
+      </div>
+      <div data-week="2" data-sim="rectifier" data-source="gen" data-title-en="Dynamo lamp: current paths in slow motion" data-title-de="Dynamolampe: Strompfade in Zeitlupe" data-hint-en="Orange = the path the current takes right now. Yellow strip = when the lamp gets current." data-hint-de="Orange = der Weg, den der Strom gerade nimmt. Gelber Streifen = wann die Lampe Strom bekommt."><noscript><p class="noscript">JavaScript needed.</p></noscript></div>
+
       <div class="box"><p data-lang="en"><strong>Crank or function generator?</strong> Cranking feels like the real ride. But if I want to test a circuit at one <em>exact</em> voltage, I connect the function generator instead of the dynamo – it delivers exactly the same signal every time.</p><p data-lang="de"><strong>Kurbel oder Funktionsgenerator?</strong> Kurbeln fühlt sich an wie echtes Fahren. Wenn ich eine Schaltung aber bei einer <em>ganz bestimmten</em> Spannung prüfen will, hänge ich statt des Dynamos den Funktionsgenerator dran – der liefert jedes Mal genau dasselbe Signal.</p></div>
 
       <div class="note"><strong><span data-lang="en">Before you crank</span><span data-lang="de">Bevor du kurbelst</span></strong><br>
@@ -85,7 +100,7 @@
       <hr>
       <div class="btn-row">
         <a class="btn btn--ghost" href="index.html"><i data-icon="left"></i><span data-lang="en">All posts</span><span data-lang="de">Alle Beiträge</span></a>
-        <a class="btn" href="basics.html"><span data-lang="en">How it works</span><span data-lang="de">So funktioniert’s</span><i data-icon="right"></i></a>
+        <a class="btn" href="led-on-ac.html"><span data-lang="en">Next post: LEDs on AC</span><span data-lang="de">Nächster Beitrag: LEDs an Wechselspannung</span><i data-icon="right"></i></a>
       </div>
     </div>
   </main>

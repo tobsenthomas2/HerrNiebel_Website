@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en" data-week="2" data-title-en="Terrace, part 2: half the power thrown away – Watt auf Achse" data-title-de="Terrasse, Teil 2: Die Hälfte vom Strom verschenkt – Watt auf Achse">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Terrace, part 2: half the power thrown away – Watt auf Achse</title>
+  <script>if (/[?&]lang=de(&|$)/.test(location.search)) document.documentElement.lang = "de";</script>
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/week.js"></script>
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../vendor/fonts/montserrat.css">
+  <link rel="stylesheet" href="../../vendor/fonts/inter.css">
+  <link rel="stylesheet" href="../../vendor/fonts/fira-code.css">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <script defer src="assets/js/site.js"></script>
+  <script defer src="assets/js/scope.js"></script>
+  <script defer src="assets/js/sim-bridge-builder.js"></script>
+</head>
+<body>
+  <div id="site-nav"></div>
+
+  <header class="article-head">
+    <div class="narrow">
+      <a class="backlink" href="index.html"><i data-icon="left"></i><span data-lang="en">All posts</span><span data-lang="de">Alle Beiträge</span></a>
+      <span class="post-card__meta">LOG #12 · <span data-lang="en">Nov 2026 · 4 min read</span><span data-lang="de">Nov. 2026 · 4 Min. Lesezeit</span> · #ac #halfwaves #diy</span>
+      <h1><span data-lang="en">Terrace, part 2: half the power thrown away</span><span data-lang="de">Terrasse, Teil 2: Die Hälfte vom Strom verschenkt</span></h1>
+      <p class="lead" data-lang="en">Since the protective diode, my LEDs survive. But the terrace is too dark – and I know why: half of the time I simply throw the power away.</p>
+      <p class="lead" data-lang="de">Seit der Schutzdiode überleben meine LEDs. Aber die Terrasse ist mir zu dunkel – und ich weiß auch, warum: Die halbe Zeit werfe ich den Strom einfach weg.</p>
+    </div>
+  </header>
+
+  <main class="article">
+    <div class="narrow">
+      <nav data-toc></nav>
+
+      <h2 id="problem"><span data-lang="en">What bugs me</span><span data-lang="de">Was mich stört</span></h2>
+      <p data-lang="en">Remember the garden transformer (<a href="led-on-ac.html">part 1</a>)? The diode in series saved my LEDs. But it only lets every second half-wave through. During the other half the transformer would deliver power – and I just block it. Result: the lights are dimmer than they could be, and in a phone video you can see them flicker.</p>
+      <p data-lang="de">Erinnerst du dich an den Gartentrafo (<a href="led-on-ac.html">Teil 1</a>)? Die Diode in Reihe hat meine LEDs gerettet. Aber sie lässt nur jede zweite Halbwelle durch. In der anderen Hälfte würde der Trafo Strom liefern – und ich sperre ihn einfach weg. Ergebnis: Die Lampen sind dunkler, als sie sein könnten, und im Handyvideo sieht man sie flackern.</p>
+
+      <h2 id="idea"><span data-lang="en">My idea: a switch for the current</span><span data-lang="de">Meine Idee: eine Weiche für den Strom</span></h2>
+      <p data-lang="en">The AC voltage pushes the current one way, then the other. The LED wants it the same way round every time: in at plus, out at minus. So I need something like the points on a railway: in <strong>each</strong> half-wave they have to send the current through the LED from plus to minus – and then back to the transformer.</p>
+      <p data-lang="de">Die Wechselspannung schiebt den Strom mal in die eine, mal in die andere Richtung. Die LED will ihn aber immer gleich herum: rein bei Plus, raus bei Minus. Ich brauche also so etwas wie eine Weiche bei der Bahn: In <strong>jeder</strong> Halbwelle muss sie den Strom von Plus nach Minus durch die LED schicken – und danach zurück zum Trafo.</p>
+
+      <h2 id="tips"><span data-lang="en">My tips – only if you’re stuck</span><span data-lang="de">Meine Tipps – nur, wenn du festhängst</span></h2>
+      <details class="tip"><summary><span data-lang="en">Tip 1</span><span data-lang="de">Tipp 1</span></summary>
+        <p data-lang="en">A diode is a one-way street sign. In each half-wave the current needs one way <strong>to</strong> the LED and one way <strong>back</strong>.</p>
+        <p data-lang="de">Eine Diode ist ein Einbahnstraßenschild. In jeder Halbwelle braucht der Strom einen Weg <strong>zur</strong> LED hin und einen Weg <strong>zurück</strong>.</p></details>
+      <details class="tip"><summary><span data-lang="en">Tip 2</span><span data-lang="de">Tipp 2</span></summary>
+        <p data-lang="en">Draw both half-waves separately: Where does the current leave the transformer? Where does it have to go? How does it get back?</p>
+        <p data-lang="de">Zeichne beide Halbwellen getrennt: Wo kommt der Strom aus dem Trafo raus? Wo muss er hin? Wie kommt er zurück?</p></details>
+      <details class="tip"><summary><span data-lang="en">Tip 3</span><span data-lang="de">Tipp 3</span></summary>
+        <p data-lang="en">Every path that leads past the LED is a short circuit. Then the transformer gets hot – and the LED gets nothing.</p>
+        <p data-lang="de">Jeder Weg, der an der LED vorbeiführt, ist ein Kurzschluss. Dann wird der Trafo heiß – und die LED bekommt nichts.</p></details>
+
+      <h2 id="try"><span data-lang="en">Try it yourself</span><span data-lang="de">Probier’s selbst</span></h2>
+      <p data-lang="en">I sketched my circuit with four fields. Tap a field to fit a diode, a reversed diode or a wire – the scope shows what arrives at the LED.</p>
+      <p data-lang="de">Ich hab mir meine Schaltung mit vier Feldern aufgemalt. Tippe ein Feld an, um eine Diode, eine Diode andersherum oder einen Draht einzusetzen – das Oszi zeigt, was an der LED ankommt.</p>
+      <div data-sim="bridge-builder" data-title-en="Use both half-waves" data-title-de="Beide Halbwellen nutzen" data-hint-en="Four fields, one LED. Find a circuit that lights the LED in both half-waves – without a short circuit." data-hint-de="Vier Felder, eine LED. Finde eine Schaltung, bei der die LED in beiden Halbwellen leuchtet – ohne Kurzschluss."><noscript><p class="noscript">JavaScript needed.</p></noscript></div>
+      <p><a class="btn" href="terrace-part-2-circuit.html"><i data-icon="right"></i><span data-lang="en">My finished circuit</span><span data-lang="de">Meine fertige Schaltung</span></a></p>
+
+      <h2 id="measure"><span data-lang="en">How I measure it</span><span data-lang="de">So messe ich</span></h2>
+      <p data-lang="en">One probe: tip at the plus of the LED, <strong>ground clip at the minus of the LED</strong>. The multimeter on DC shows the mean value, the scope shows the waveform.</p>
+      <p data-lang="de">Ein Tastkopf: Spitze an den Pluspol der LED, <strong>Masseklemme an den Minuspol der LED</strong>. Das Multimeter auf DC zeigt den Mittelwert, das Oszi die Kurvenform.</p>
+      <div class="box box--warn"><p data-lang="en"><strong>Earthed source = trap.</strong> Once both half-waves are routed through the LED, neither side of the LED is tied firmly to the transformer any more. If the source is earthed (e.g. a mains-powered function generator), the scope ground can short a diode through the protective earth – even with only one probe. My garden transformer and dynamos are not earthed, so it’s fine there. Never remove the protective earth!</p><p data-lang="de"><strong>Geerdete Quelle = Falle.</strong> Sobald beide Halbwellen durch die LED laufen, hängt keine Seite der LED mehr fest am Trafo. Ist die Quelle geerdet (z. B. ein Funktionsgenerator am Netz), kann die Oszi-Masse über den Schutzleiter eine Diode kurzschließen – sogar mit nur einem Tastkopf. Mein Gartentrafo und die Dynamos sind nicht geerdet, da passiert das nicht. Niemals den Schutzleiter abklemmen!</p></div>
+
+      <hr>
+      <div class="btn-row">
+        <a class="btn btn--ghost" href="index.html"><i data-icon="left"></i><span data-lang="en">All posts</span><span data-lang="de">Alle Beiträge</span></a>
+        <a class="btn" href="diode-duel.html"><span data-lang="en">Next post: diode duel</span><span data-lang="de">Nächster Beitrag: Dioden-Duell</span><i data-icon="right"></i></a>
+      </div>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+</body>
+</html>

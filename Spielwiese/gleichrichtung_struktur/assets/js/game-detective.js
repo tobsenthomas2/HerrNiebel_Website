@@ -167,7 +167,7 @@
     var rank = p === 1 ? { en: "Scope pro! Nothing gets past you.", de: "Oszi-Profi! Dir entgeht nichts." }
       : p >= 0.75 ? { en: "Troubleshooter – almost flawless.", de: "Fehlersucher – fast fehlerfrei." }
       : p >= 0.5 ? { en: "Good start – read the explanations again and play another round.", de: "Guter Anfang – lies die Erklärungen nochmal und spiel eine zweite Runde." }
-      : { en: "Back to the workbench: have a look at “How it works” and try again.", de: "Zurück an die Werkbank: Schau in „So funktioniert’s“ und versuch’s nochmal." };
+      : { en: "Back to the workbench: read my posts again and try once more.", de: "Zurück an die Werkbank: Lies meine Beiträge nochmal und versuch’s erneut." };
     scope.el.hidden = true; q.hidden = true; opts.hidden = true; status.el.hidden = true; next.hidden = true;
     bar.innerHTML = "<span>" + both({ en: "Result", de: "Auswertung" }) + "</span>";
     end.innerHTML = '<p class="quiz__score">' + st.score + " / " + n + "</p><p>" + both(rank) + "</p>" +

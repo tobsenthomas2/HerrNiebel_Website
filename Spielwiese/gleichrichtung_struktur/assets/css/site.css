@@ -395,3 +395,19 @@ img.comment__avatar { object-fit: cover; }
 .circuit .slot:focus-visible line { stroke-opacity: .12; stroke: var(--orange); }
 .circuit .cseg.short .w { stroke: var(--bad); stroke-width: 3.4; }
 .circuit .cseg.short .body { fill: #fbe1de; }
+
+/* ---------- Tipps zum Aufklappen (Beitrag „Terrasse, Teil 2“) ---------- */
+.tip { border: 1.5px solid var(--line); border-left: 5px solid var(--lamp); border-radius: 10px; background: var(--card); margin: .6rem 0; }
+.tip summary { cursor: pointer; padding: 12px 16px; min-height: 44px; font: 700 .95rem/1.3 var(--f-head); color: var(--green); list-style: none; }
+.tip summary::-webkit-details-marker { display: none; }
+.tip summary::before { content: "▸"; display: inline-block; width: 1.1em; transition: transform .15s; }
+.tip[open] summary::before { transform: rotate(90deg); }
+.tip p { padding: 0 16px; margin: 0 0 12px; }
+
+/* ---------- „Diese Seite wird gerade erstellt“ ---------- */
+.wip { text-align: center; padding-top: 1.5rem; }
+.wip__sign { width: min(320px, 80%); height: auto; display: block; margin: 0 auto 1rem; }
+.wip__kathi { display: flex; gap: 14px; align-items: flex-start; text-align: left; background: var(--lamp-soft); border-radius: 12px; padding: 14px 16px; margin: 1.2rem auto 1.4rem; max-width: 560px; }
+.wip__kathi img { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; border: 2px solid var(--ink); flex: none; }
+.wip__kathi p { margin: 0 0 .4rem; }
+.wip .btn-row { justify-content: center; }

@@ -12,7 +12,7 @@
   function init(host) {
     var S = SIM.shell(host, "scope");
     var weekBridge = SITE.open(2);
-    var st = { src: "trafo", rect: "e1u", speed: 30, playing: !SIM.reduced, tCur: 0 };
+    var st = { src: weekBridge && host.getAttribute("data-source") === "gen" ? "gen" : "trafo", rect: "e1u", speed: 30, playing: !SIM.reduced, tCur: 0 };
     var ULED = 2.75, RLED = 0.6, UD = 0.7;
 
     function model() {
@@ -53,7 +53,7 @@
       speed = SIM.slider({ en: "Speed:", de: "Drehzahl:" }, 0, 100, 1, st.speed, function (v) {
         return SITE.t(v < 20 ? { en: "very slow", de: "sehr langsam" } : v < 45 ? { en: "slow", de: "langsam" } : v < 75 ? { en: "medium", de: "mittel" } : { en: "fast", de: "schnell" });
       }, function (v) { st.speed = v; update(); });
-      speed.el.hidden = true;
+      speed.el.hidden = st.src !== "gen";
       controls.appendChild(speed.el);
     } else {
       controls.remove();
