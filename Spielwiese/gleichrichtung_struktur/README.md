@@ -11,6 +11,12 @@
 > - *Windrad:* kein Reiter mehr, sondern normaler Beitrag (LOG #9, ab Woche 2, „für Fortgeschrittene“) in der Beitragsliste.
 > - *1N5817 raus* (Bauteil-Ecke, Dioden-Duell inkl. Simulation und Kommentar, Windrad-Tabelle): Es gibt nur die Dioden, die wirklich in den Tüten liegen – 1N4007 und 1N5819.
 > - *Bauteil-Ecke:* LED ohne „braucht Kühlung“ und ohne Wärmeleitkleber-Tipp. *LED-Beitrag:* kein Hinweis mehr auf einen zweiten Kanal.
+> - *Brücke selbst bauen:* Beim ersten Antippen sitzt die Diode bewusst falsch herum (alle vier einmal antippen = LED in Sperrrichtung, nicht die Lösung). Oben zusätzlich das Oszi mit der Eingangsspannung des Trafos (bricht bei Kurzschluss zusammen).
+> - *Formeln nur noch in der Profi-Ecke:* Block „Wechselspannung: û, T und f“ (mit Bild) und Mittelwert U_d aus „So funktioniert’s“ in `experte.html` verschoben; f = p · n aus dem Generator-Text raus. Im LED-Beitrag stehen nur noch die Zahlen (12 V~ → etwa 17 V, 20 ms), keine Formel.
+> - *„Was dein Auge sieht“* (Strompfad-Simulator) neu gerechnet: mittlere Helligkeit plus Flackern, so stark wie das Auge es bei der Pulszahl sieht (voll bis 15 Pulse/s, ab 50 Pulsen/s ruhig); Anzeige höchstens 12 Pulse/s, damit der Bildschirm mitkommt. Vorher flackerte die Anzeige auch bei schneller Drehzahl (Bildschirm-Aliasing).
+> - *Beiträge in Unterrichts-Reihenfolge:* Prüfstand (S-2, LOG #10) → LED/Einweg (S-1, #11) → Dioden-Duell (Lehrprobe, #12) → Windrad/Drehstrom (S+1, #13, Dez. 2026). Liste heißt „Meine Beiträge – der Reihe nach“, Startknopf „Zu den Beiträgen“.
+> - *Bauteil-Ecke:* erst 1N4007, dann 1N5819, dann die LED.
+> - *Über mich:* „So geh ich vor“ statt Werkstatt-Regeln – Informieren, Planen, Aufbauen, Messen, Vergleichen (wie im ZfG), dazu die Sicherheitsregel.
 
 ---
 

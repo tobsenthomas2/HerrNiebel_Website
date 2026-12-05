@@ -30,7 +30,14 @@
         return SIM.clamp(drive(t) - n * 0.55, 0, ULED);
       }
       var iRef = st.src === "trafo" ? 0.42 : 0.5;
-      return { f: f, uhat: uhat, n: n, uth: uth, win: win, e: e, i: i, uLed: uLed, light: function (t) { return Math.min(1, i(t) / iRef); } };
+      var light = function (t) { return Math.min(1, i(t) / iRef); };
+      // Auge: Lichtpulse pro Sekunde (fp) und mittlere Helligkeit über eine Periode
+      var sum = 0, on = false;
+      for (var k = 0; k < 400; k++) { var lk = light(k / 400 / f); sum += lk; if (lk > 0) on = true; }
+      var fp = on ? f * n : 0;
+      // Sichtbarkeit des Flackerns: voll bis 15 Pulse/s, ab 50 Pulsen/s nicht mehr sichtbar (Faustwert)
+      var vis = fp > 0 ? SIM.clamp((50 - fp) / 35, 0, 1) : 0;
+      return { f: f, uhat: uhat, n: n, uth: uth, win: win, e: e, i: i, uLed: uLed, light: light, fp: fp, mean: sum / 400, vis: vis };
     }
 
     /* ---------- Bedienelemente ---------- */
@@ -135,7 +142,7 @@
     var glowSlow = lamps.querySelector('[data-l="slow"]'), glowEye = lamps.querySelector('[data-l="eye"]');
     function lampText() {
       lamps.querySelector(".lt-slow").innerHTML = SITE.t({ en: "Lamp in<br>slow motion", de: "Lampe in<br>Zeitlupe" });
-      lamps.querySelector(".lt-eye").innerHTML = SITE.t({ en: "What your eye<br>sees (real time)", de: "Was dein Auge<br>sieht (Echtzeit)" });
+      lamps.querySelector(".lt-eye").innerHTML = SITE.t({ en: "What your<br>eye sees", de: "Was dein<br>Auge sieht" });
     }
     lampText(); SIM.onLang(lampText);
 
@@ -148,8 +155,8 @@
     S.foot.hidden = false;
     function foot() {
       S.foot.innerHTML = "<p>" + SITE.t({
-        en: "Simplified model: U<sub>F</sub> ≈ 0.7 V per silicon diode, LED threshold ≈ 2.75 V. The yellow strip below the scope shows when the lamp gets current. Measuring point: CH1 at the LED, ground clip at the LED’s minus.",
-        de: "Vereinfachtes Modell: U<sub>F</sub> ≈ 0,7 V je Siliziumdiode, LED-Schwelle ≈ 2,75 V. Der gelbe Streifen unter dem Oszi zeigt, wann die Lampe Strom bekommt. Messpunkt: CH1 an der LED, Masseklemme am Minus der LED."
+        en: "Simplified model: U<sub>F</sub> ≈ 0.7 V per silicon diode, LED threshold ≈ 2.75 V. The yellow strip below the scope shows when the lamp gets current. “What your eye sees”: below about 50 light pulses per second you notice flicker – the fewer, the stronger. Measuring point: CH1 at the LED, ground clip at the LED’s minus.",
+        de: "Vereinfachtes Modell: U<sub>F</sub> ≈ 0,7 V je Siliziumdiode, LED-Schwelle ≈ 2,75 V. Der gelbe Streifen unter dem Oszi zeigt, wann die Lampe Strom bekommt. „Was dein Auge sieht“: Unter etwa 50 Lichtpulsen pro Sekunde sieht man Flackern – je weniger, desto stärker. Messpunkt: CH1 an der LED, Masseklemme am Minus der LED."
       }) + "</p>";
     }
     foot(); SIM.onLang(foot);
@@ -200,10 +207,13 @@
     /* ---------- Animation ---------- */
     var visible = true, last = performance.now(), tReal = 0;
     if (window.IntersectionObserver) new IntersectionObserver(function (en) { visible = en[0].isIntersecting; }).observe(host);
-    function eye(t) {                                  // Mittelwert der letzten 40 ms ≈ Trägheit des Auges
-      var s = 0, n = 32;
-      for (var k = 0; k < n; k++) s += M.light(t - 0.04 * k / n);
-      return s / n;
+    // „Was dein Auge sieht“: mittlere Helligkeit + Flackern, so stark wie das Auge es bei fp Pulsen/s sieht.
+    // Ein Bildschirm kann schnelles Flackern nicht sauber zeigen (60 Bilder/s) – deshalb läuft das sichtbare
+    // Flackern höchstens mit 12 Pulsen/s, die Form eines Pulses bleibt die echte.
+    function eye(t) {
+      if (!M.fp) return 0;
+      var fd = Math.min(M.fp, 12), ph = (t * fd) % 1;
+      return SIM.clamp(M.mean + M.vis * (M.light(ph / M.fp) - M.mean), 0, 1);
     }
     function frame(now) {
       var dt = Math.min(0.05, (now - last) / 1000); last = now;
@@ -223,11 +233,10 @@
           var led = C.svg.querySelector('[data-seg="led"]'); if (led) led.classList.toggle("lit", on);
         }
         glowSlow.style.opacity = M.light(st.tCur).toFixed(2);
-        glowEye.style.opacity = SIM.reduced ? (eyeAvg()).toFixed(2) : eye(tReal).toFixed(2);
+        glowEye.style.opacity = (SIM.reduced ? M.mean : eye(tReal)).toFixed(2);
       }
       requestAnimationFrame(frame);
     }
-    function eyeAvg() { var s = 0; for (var k = 0; k < 200; k++) s += M.light(k / 200 / M.f); return s / 200; }
 
     drawCircuit();
     update();

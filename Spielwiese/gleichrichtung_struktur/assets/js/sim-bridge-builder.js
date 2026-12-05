@@ -13,7 +13,8 @@
     var S = SIM.shell(host, "scope");
     var t = SITE.t;
     var N = { T: [175, 58], B: [175, 162], L: [122, 110], R: [228, 110] };
-    // a/b = Endpunkte; Zustand 1 = Diode mit Anode an a, 2 = Anode an b
+    // a/b = Endpunkte. Zustand 1 = Diode mit Anode an b (beim ersten Antippen bewusst die falsche Richtung),
+    // 2 = Anode an a (so leitet sie in der Brücke richtig), 3 = Draht, 0 = leer
     var SLOTS = [
       { a: "T", b: "R", lab: [214, 76], num: [207, 82] },
       { a: "B", b: "R", lab: [214, 156], num: [207, 144] },
@@ -33,7 +34,7 @@
       var s = st.s[k], sl = SLOTS[k];
       if (s === 0) return false;
       if (s === 3) return true;
-      return s === 1 ? (sl.a === x && sl.b === y) : (sl.b === x && sl.a === y);
+      return s === 2 ? (sl.a === x && sl.b === y) : (sl.b === x && sl.a === y);
     }
     function isDiode(k) { return st.s[k] === 1 || st.s[k] === 2; }
     function half(H, Lo) {                       // H = Pol mit dem höheren Potenzial
@@ -62,6 +63,12 @@
       return i > 0 ? ULED + RLED * i : SIM.clamp(m - h.n * 0.55, 0, ULED);
     }
     function light(tt) { return Math.min(1, iLed(tt) / 0.42); }
+    function uIn(tt) {                             // Trafo-Klemmen: bei Kurzschluss bricht die Spannung zusammen
+      var h = hw(tt), v = e(tt);
+      if (h.kind !== "short") return v;
+      var n = h.slots.filter(isDiode).length * UD;
+      return Math.sign(v) * Math.min(Math.abs(v), n + 0.3);
+    }
 
     /* ---------- Bedienung ---------- */
     var bar = document.createElement("div");
@@ -79,7 +86,7 @@
     var left = document.createElement("div"), right = document.createElement("div");
     left.className = "screens";
     row.appendChild(left); row.appendChild(right);
-    var sc = SIM.scope(left);
+    var scIn = SIM.scope(left), sc = SIM.scope(left);
     var circuitHost = document.createElement("div");
     right.appendChild(circuitHost);
     var C = null;
@@ -98,8 +105,8 @@
       C.wire([[325, 138], [325, 214], [95, 214], [95, 110], N.L], "minus");
       SLOTS.forEach(function (sl, k) {
         var A = N[sl.a], B = N[sl.b], s = st.s[k], seg = "s" + k;
-        if (s === 1) C.diode(A[0], A[1], B[0], B[1], seg);
-        else if (s === 2) C.diode(B[0], B[1], A[0], A[1], seg);
+        if (s === 2) C.diode(A[0], A[1], B[0], B[1], seg);
+        else if (s === 1) C.diode(B[0], B[1], A[0], A[1], seg);
         else if (s === 3) C.wire([A, B], seg);
         else {
           var g = C.g(seg);
@@ -150,6 +157,12 @@
       count.innerHTML = t({ en: "diodes used", de: "Dioden verbaut" }) + ": <b>" + nD + "</b>";
       reset.textContent = t({ en: "Clear all", de: "Alles leeren" });
       var rev = P.kind === "reverse" || Nh.kind === "reverse";
+      scIn.draw({
+        t0: 0, t1: WIN, xStep: 0.005, yMin: -20, yMax: 20, yStep: 10, ratio: 0.26, minH: 130, maxH: 180,
+        traces: [{ fn: uIn, color: "#4fd1c5", width: 2 }],
+        legend: [{ color: "#4fd1c5", text: { en: "input voltage (transformer 12 V~)", de: "Eingangsspannung (Trafo 12 V~)" } }],
+        aria: { en: "Scope: input voltage of the transformer", de: "Oszi: Eingangsspannung des Trafos" }
+      });
       sc.draw({
         t0: 0, t1: WIN, xStep: 0.005, yMin: rev ? -20 : -2, yMax: rev ? 5 : 4, yStep: rev ? 5 : 1, ratio: 0.42, minH: 190, maxH: 270,
         traces: [{ fn: uLed, color: "#ffd43b", width: 2.4 }],
@@ -188,7 +201,7 @@
       var dt = Math.min(0.05, (now - last) / 1000); last = now;
       if (visible && C) {
         if (st.playing) st.tCur = (st.tCur + dt * WIN / 5) % WIN;
-        sc.cursor(st.tCur);
+        sc.cursor(st.tCur); scIn.cursor(st.tCur);
         var pos = e(st.tCur) >= 0, h = pos ? P : Nh, segs = [];
         var srcSeg = pos ? ["src", "top", "bot"] : ["src", "bot", "top"];
         if (h.kind === "light" && iLed(st.tCur) > 0) segs = srcSeg.concat(["plus", "led", "minus"], h.slots.map(function (k) { return "s" + k; }));

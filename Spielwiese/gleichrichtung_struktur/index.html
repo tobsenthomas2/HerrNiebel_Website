@@ -28,9 +28,9 @@
         <p class="lead" data-lang="en">Hi, I’m Kathi – bike mechanic by trade, tinkerer by heart. Our hut up at 1,400&nbsp;m has no power line, so anything that lights up there, I build myself: dynamo lights, solar, a small wind turbine. Here I write down what worked – and what went up in smoke.</p>
         <p class="lead" data-lang="de">Servus, ich bin Kathi – gelernte Zweiradmechatronikerin, Bastlerin aus Leidenschaft. Unsere Hütte auf 1.400&nbsp;m hat keinen Stromanschluss, also bau ich alles, was dort leuchtet, selbst: Dynamolicht, Solar, ein kleines Windrad. Hier schreib ich auf, was funktioniert hat – und was in Rauch aufgegangen ist.</p>
         <div class="btn-row">
-          <a class="btn" href="led-on-ac.html" data-week-max="1"><i data-icon="right"></i><span data-lang="en">Read the latest post</span><span data-lang="de">Zum neuesten Beitrag</span></a>
+          <a class="btn" href="#posts" data-week-max="1"><i data-icon="right"></i><span data-lang="en">To my posts</span><span data-lang="de">Zu den Beiträgen</span></a>
           <a class="btn btn--ghost" href="basics.html" data-week-max="1"><span data-lang="en">How it works</span><span data-lang="de">So funktioniert’s</span></a>
-          <a class="btn" href="diode-duel.html" data-week="2"><i data-icon="right"></i><span data-lang="en">Read the latest post</span><span data-lang="de">Zum neuesten Beitrag</span></a>
+          <a class="btn" href="#posts" data-week="2"><i data-icon="right"></i><span data-lang="en">To my posts</span><span data-lang="de">Zu den Beiträgen</span></a>
           <a class="btn btn--ghost" href="basics.html" data-week="2"><span data-lang="en">How it works</span><span data-lang="de">So funktioniert’s</span></a>
         </div>
       </div>
@@ -39,13 +39,56 @@
   </header>
 
   <main>
-    <section class="section">
+    <section class="section" id="posts">
       <div class="container">
         <div class="section__head">
-          <h2><span data-lang="en">Latest posts</span><span data-lang="de">Neueste Beiträge</span></h2>
+          <h2><span data-lang="en">My posts – in order</span><span data-lang="de">Meine Beiträge – der Reihe nach</span></h2>
           <span class="post-card__meta"><span data-lang="en">fresh from the workbench</span><span data-lang="de">frisch von der Werkbank</span></span>
         </div>
         <div class="grid-2">
+          <a class="post-card" href="test-rig.html">
+            <div class="post-card__art">
+              <svg viewBox="0 0 320 160" aria-hidden="true">
+                <rect width="320" height="160" fill="#1f3f33"/>
+                <ellipse cx="150" cy="78" rx="92" ry="34" fill="none" stroke="#ffc633" stroke-width="7"/>
+                <g stroke="#ffc633" stroke-width="3" stroke-linecap="round"><path d="M150 78L100 56M150 78L205 60M150 78L178 108M150 78L100 102"/></g>
+                <ellipse cx="150" cy="78" rx="13" ry="6" fill="#1f3f33" stroke="#ffc633" stroke-width="4"/>
+                <rect x="206" y="64" width="12" height="30" rx="5" fill="#4fd1c5"/>
+                <rect x="258" y="70" width="26" height="46" rx="8" fill="#cfd4d2" stroke="#1d2520" stroke-width="2"/>
+                <rect x="264" y="60" width="14" height="12" rx="3" fill="#9aa3a0"/>
+                <path d="M30 128H290" stroke="#4fd1c5" stroke-width="2" stroke-dasharray="6 6"/>
+              </svg>
+            </div>
+            <div class="post-card__body">
+              <span class="post-card__meta">LOG #10 · <span data-lang="en">Sep 2026 · 2 min read</span><span data-lang="de">Sep. 2026 · 2 Min. Lesezeit</span></span>
+              <h3><span data-lang="en">My crank test rig: testing dynamos without a bike</span><span data-lang="de">Mein Kurbel-Prüfstand: Dynamo testen ohne Fahrrad</span></h3>
+              <p data-lang="en">Bike upside down and a probe in one hand? Never again. Disc, crank, dynamo – and the scope right next to it.</p>
+              <p data-lang="de">Rad auf dem Kopf und den Tastkopf in der Hand? Nie wieder. Scheibe, Kurbel, Dynamo – und das Oszi gleich daneben.</p>
+              <div class="tags"><span class="tag">#dynamo</span><span class="tag">#testrig</span><span class="tag">#3dprint</span></div>
+            </div>
+          </a>
+          <a class="post-card" href="led-on-ac.html">
+            <div class="post-card__art">
+              <svg viewBox="0 0 320 160" aria-hidden="true">
+                <rect width="320" height="160" fill="#1f3f33"/>
+                <path d="M10 80 C40 20 70 20 100 80 S160 140 190 80 250 20 280 80 310 120 320 110" fill="none" stroke="#4fd1c5" stroke-width="3"/>
+                <g transform="translate(160 80)" stroke="#ffc633" stroke-width="3" fill="#1f3f33" stroke-linejoin="round">
+                  <path d="M-14 -16v32l26 -16z"/>
+                  <path d="M-34 0H34M12 -16v32" fill="none"/>
+                  <path d="M1 -11L-4.9 -17.8M8.5 -18L2.6 -24.8" fill="none" stroke-width="2.5"/>
+                  <g fill="#ffc633" stroke="none"><path d="M-8.8 -22.4L-2.9 -19.5L-6.8 -16.1z"/><path d="M-1.3 -29.4L4.6 -26.5L0.7 -23.1z"/></g>
+                </g>
+                <g stroke="#e2552b" stroke-width="5" stroke-linecap="round"><path d="M196 34l26 26M222 34l-26 26"/></g>
+              </svg>
+            </div>
+            <div class="post-card__body">
+              <span class="post-card__meta">LOG #11 · <span data-lang="en">Oct 2026 · 6 min read</span><span data-lang="de">Okt. 2026 · 6 Min. Lesezeit</span></span>
+              <h3><span data-lang="en">My garden-transformer disaster: LEDs on AC</span><span data-lang="de">Mein Gartentrafo-Desaster: LEDs an Wechselspannung</span></h3>
+              <p data-lang="en">Halogen out, LEDs in – two evenings later, two LEDs were dead. What the datasheet had been trying to tell me all along.</p>
+              <p data-lang="de">Halogen raus, LEDs rein – zwei Abende später waren zwei LEDs tot. Was mir das Datenblatt die ganze Zeit sagen wollte.</p>
+              <div class="tags"><span class="tag">#led</span><span class="tag">#ac</span><span class="tag">#reversevoltage</span></div>
+            </div>
+          </a>
           <a class="post-card" href="diode-duel.html" data-week="2">
             <div class="post-card__art">
               <svg viewBox="0 0 320 160" aria-hidden="true">
@@ -72,49 +115,6 @@
               <div class="tags"><span class="tag">#schottky</span><span class="tag">#solar</span><span class="tag">#datasheet</span></div>
             </div>
           </a>
-          <a class="post-card" href="led-on-ac.html">
-            <div class="post-card__art">
-              <svg viewBox="0 0 320 160" aria-hidden="true">
-                <rect width="320" height="160" fill="#1f3f33"/>
-                <path d="M10 80 C40 20 70 20 100 80 S160 140 190 80 250 20 280 80 310 120 320 110" fill="none" stroke="#4fd1c5" stroke-width="3"/>
-                <g transform="translate(160 80)" stroke="#ffc633" stroke-width="3" fill="#1f3f33" stroke-linejoin="round">
-                  <path d="M-14 -16v32l26 -16z"/>
-                  <path d="M-34 0H34M12 -16v32" fill="none"/>
-                  <path d="M1 -11L-4.9 -17.8M8.5 -18L2.6 -24.8" fill="none" stroke-width="2.5"/>
-                  <g fill="#ffc633" stroke="none"><path d="M-8.8 -22.4L-2.9 -19.5L-6.8 -16.1z"/><path d="M-1.3 -29.4L4.6 -26.5L0.7 -23.1z"/></g>
-                </g>
-                <g stroke="#e2552b" stroke-width="5" stroke-linecap="round"><path d="M196 34l26 26M222 34l-26 26"/></g>
-              </svg>
-            </div>
-            <div class="post-card__body">
-              <span class="post-card__meta">LOG #11 · <span data-lang="en">Oct 2026 · 6 min read</span><span data-lang="de">Okt. 2026 · 6 Min. Lesezeit</span></span>
-              <h3><span data-lang="en">My garden-transformer disaster: LEDs on AC</span><span data-lang="de">Mein Gartentrafo-Desaster: LEDs an Wechselspannung</span></h3>
-              <p data-lang="en">Halogen out, LEDs in – two evenings later, two LEDs were dead. What the datasheet had been trying to tell me all along.</p>
-              <p data-lang="de">Halogen raus, LEDs rein – zwei Abende später waren zwei LEDs tot. Was mir das Datenblatt die ganze Zeit sagen wollte.</p>
-              <div class="tags"><span class="tag">#led</span><span class="tag">#ac</span><span class="tag">#reversevoltage</span></div>
-            </div>
-          </a>
-          <a class="post-card" href="test-rig.html">
-            <div class="post-card__art">
-              <svg viewBox="0 0 320 160" aria-hidden="true">
-                <rect width="320" height="160" fill="#1f3f33"/>
-                <ellipse cx="150" cy="78" rx="92" ry="34" fill="none" stroke="#ffc633" stroke-width="7"/>
-                <g stroke="#ffc633" stroke-width="3" stroke-linecap="round"><path d="M150 78L100 56M150 78L205 60M150 78L178 108M150 78L100 102"/></g>
-                <ellipse cx="150" cy="78" rx="13" ry="6" fill="#1f3f33" stroke="#ffc633" stroke-width="4"/>
-                <rect x="206" y="64" width="12" height="30" rx="5" fill="#4fd1c5"/>
-                <rect x="258" y="70" width="26" height="46" rx="8" fill="#cfd4d2" stroke="#1d2520" stroke-width="2"/>
-                <rect x="264" y="60" width="14" height="12" rx="3" fill="#9aa3a0"/>
-                <path d="M30 128H290" stroke="#4fd1c5" stroke-width="2" stroke-dasharray="6 6"/>
-              </svg>
-            </div>
-            <div class="post-card__body">
-              <span class="post-card__meta">LOG #10 · <span data-lang="en">Sep 2026 · 2 min read</span><span data-lang="de">Sep. 2026 · 2 Min. Lesezeit</span></span>
-              <h3><span data-lang="en">My crank test rig: testing dynamos without a bike</span><span data-lang="de">Mein Kurbel-Prüfstand: Dynamo testen ohne Fahrrad</span></h3>
-              <p data-lang="en">Bike upside down and a probe in one hand? Never again. Disc, crank, dynamo – and the scope right next to it.</p>
-              <p data-lang="de">Rad auf dem Kopf und den Tastkopf in der Hand? Nie wieder. Scheibe, Kurbel, Dynamo – und das Oszi gleich daneben.</p>
-              <div class="tags"><span class="tag">#dynamo</span><span class="tag">#testrig</span><span class="tag">#3dprint</span></div>
-            </div>
-          </a>
           <a class="post-card" href="small-wind.html" data-week="2">
             <div class="post-card__art">
               <svg viewBox="0 0 320 160" aria-hidden="true">
@@ -134,7 +134,7 @@
               </svg>
             </div>
             <div class="post-card__body">
-              <span class="post-card__meta">LOG #9 · <span data-lang="en">Aug 2026 · 5 min read · for advanced tinkerers</span><span data-lang="de">Aug. 2026 · 5 Min. Lesezeit · für Fortgeschrittene</span></span>
+              <span class="post-card__meta">LOG #13 · <span data-lang="en">Dec 2026 · 5 min read · for advanced tinkerers</span><span data-lang="de">Dez. 2026 · 5 Min. Lesezeit · für Fortgeschrittene</span></span>
               <h3><span data-lang="en">Three wires instead of two: my small wind turbine</span><span data-lang="de">Drei Kabel statt zwei: mein kleines Windrad</span></h3>
               <p data-lang="en">A flea-market wind generator for the hut, three wires coming out of it – and the question of what to do with all of them.</p>
               <p data-lang="de">Ein Windgenerator vom Flohmarkt für die Hütte, drei Kabel kommen raus – und die Frage, was man mit allen dreien anfängt.</p>

@@ -40,9 +40,31 @@
 
       <!-- ===================== Formeln ===================== -->
       <h2 id="formeln"><span data-lang="en">The toolbox: formulas</span><span data-lang="de">Werkzeugkasten: die Formeln</span></h2>
-      <p data-lang="en">Everything starts with the AC voltage at the input. You know peak value, period and frequency from the scope (U = RMS value):</p>
-      <p data-lang="de">Alles fängt mit der Wechselspannung am Eingang an. Scheitelwert, Periode und Frequenz kennst du vom Oszi (U = Effektivwert):</p>
-      <div class="formula">û = U · √2 &nbsp;·&nbsp; f = 1 / T</div>
+      <h3><span data-lang="en">Alternating voltage: û, T and f</span><span data-lang="de">Wechselspannung: û, T und f</span></h3>
+      <p data-lang="en">Everything starts with the AC voltage at the input. It swings between a positive and a negative peak value û. One full swing is a period T; the number of periods per second is the frequency f. The “12 V~” on a transformer is the effective value U (RMS).</p>
+      <p data-lang="de">Alles fängt mit der Wechselspannung am Eingang an. Sie pendelt zwischen einem positiven und einem negativen Scheitelwert û. Ein ganzer Durchgang ist eine Periode T; die Anzahl der Perioden pro Sekunde ist die Frequenz f. Die „12 V~“ auf dem Trafo sind der Effektivwert U.</p>
+      <figure class="figure">
+        <div class="figure__frame">
+          <svg viewBox="0 0 520 210" width="520" role="img" aria-label="Sine wave with peak value û and period T">
+            <g font-family="Fira Code, monospace" font-size="14" fill="#1d2520">
+              <line x1="40" y1="105" x2="500" y2="105" stroke="#1d2520" stroke-width="1.5"/>
+              <line x1="40" y1="20" x2="40" y2="190" stroke="#1d2520" stroke-width="1.5"/>
+              <path d="M40 105 C 80 -5, 120 -5, 160 105 S 240 215, 280 105 S 360 -5, 400 105 S 480 215, 500 135" fill="none" stroke="#e2552b" stroke-width="3"/>
+              <line x1="100" y1="22" x2="100" y2="105" stroke="#2f5d4c" stroke-width="2" stroke-dasharray="5 4"/>
+              <text x="108" y="62">û</text>
+              <line x1="220" y1="105" x2="220" y2="188" stroke="#2f5d4c" stroke-width="2" stroke-dasharray="5 4"/>
+              <text x="228" y="160">−û</text>
+              <path d="M40 200 H280" stroke="#1d2520" stroke-width="1.5"/>
+              <path d="M40 195v10M280 195v10" stroke="#1d2520" stroke-width="1.5"/>
+              <text x="160" y="196" text-anchor="middle">T</text>
+              <text x="505" y="100" text-anchor="end">t</text>
+              <text x="48" y="20">u</text>
+            </g>
+          </svg>
+        </div>
+      </figure>
+      <div class="formula"><span data-lang="en">û = U · √2 &nbsp;·&nbsp; f = 1 / T<br>e.g. 12 V~ → û ≈ 17 V · 50 Hz → T = 20 ms</span><span data-lang="de">û = U · √2 &nbsp;·&nbsp; f = 1 / T<br>z. B. 12 V~ → û ≈ 17 V · 50 Hz → T = 20 ms</span></div>
+      <h3><span data-lang="en">Behind the rectifier: the mean value</span><span data-lang="de">Hinter dem Gleichrichter: der Mittelwert</span></h3>
       <p data-lang="en">Behind a rectifier, a multimeter on DC shows the <strong>mean value U<sub>d</sub></strong> – the height of a rectangle with the same area as the pulses. With ideal diodes:</p>
       <p data-lang="de">Hinter dem Gleichrichter zeigt das Multimeter auf DC den <strong>Mittelwert U<sub>d</sub></strong> – die Höhe eines Rechtecks mit derselben Fläche wie die Pulse. Mit idealen Dioden:</p>
       <div class="formula"><span data-lang="en">E1U: U<sub>d</sub> = û / π ≈ 0.32 · û &nbsp;(= 0.45 · U)<br>reverse voltage at the diode: U<sub>R,max</sub> = û</span><span data-lang="de">E1U: U<sub>d</sub> = û / π ≈ 0,32 · û &nbsp;(= 0,45 · U)<br>Sperrspannung an der Diode: U<sub>R,max</sub> = û</span><span data-week="2"><br>B2U: U<sub>d</sub> = 2 · û / π ≈ <span data-lang="en">0.64 · û &nbsp;(= 0.9 · U)</span><span data-lang="de">0,64 · û &nbsp;(= 0,9 · U)</span></span></div>

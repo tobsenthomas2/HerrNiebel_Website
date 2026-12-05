@@ -34,31 +34,6 @@
     <div class="narrow">
       <nav data-toc></nav>
 
-      <h2 id="ac"><span data-lang="en">Alternating voltage: û, T and f</span><span data-lang="de">Wechselspannung: û, T und f</span></h2>
-      <p data-lang="en">An AC voltage swings between a positive and a negative peak value û. One full swing is a period T; the number of periods per second is the frequency f.</p>
-      <p data-lang="de">Eine Wechselspannung pendelt zwischen einem positiven und einem negativen Scheitelwert û. Ein ganzer Durchgang ist eine Periode T; die Anzahl der Perioden pro Sekunde ist die Frequenz f.</p>
-      <figure class="figure">
-        <div class="figure__frame">
-          <svg viewBox="0 0 520 210" width="520" role="img" aria-label="Sine wave with peak value û and period T">
-            <g font-family="Fira Code, monospace" font-size="14" fill="#1d2520">
-              <line x1="40" y1="105" x2="500" y2="105" stroke="#1d2520" stroke-width="1.5"/>
-              <line x1="40" y1="20" x2="40" y2="190" stroke="#1d2520" stroke-width="1.5"/>
-              <path d="M40 105 C 80 -5, 120 -5, 160 105 S 240 215, 280 105 S 360 -5, 400 105 S 480 215, 500 135" fill="none" stroke="#e2552b" stroke-width="3"/>
-              <line x1="100" y1="22" x2="100" y2="105" stroke="#2f5d4c" stroke-width="2" stroke-dasharray="5 4"/>
-              <text x="108" y="62">û</text>
-              <line x1="220" y1="105" x2="220" y2="188" stroke="#2f5d4c" stroke-width="2" stroke-dasharray="5 4"/>
-              <text x="228" y="160">−û</text>
-              <path d="M40 200 H280" stroke="#1d2520" stroke-width="1.5"/>
-              <path d="M40 195v10M280 195v10" stroke="#1d2520" stroke-width="1.5"/>
-              <text x="160" y="196" text-anchor="middle">T</text>
-              <text x="505" y="100" text-anchor="end">t</text>
-              <text x="48" y="20">u</text>
-            </g>
-          </svg>
-        </div>
-      </figure>
-      <div class="formula"><span data-lang="en">f = 1 / T<br>û = U<sub>eff</sub> · √2<br>e.g. 12 V~ → û ≈ 17 V</span><span data-lang="de">f = 1 / T<br>û = U<sub>eff</sub> · √2<br>z. B. 12 V~ → û ≈ 17 V</span></div>
-
       <h2 id="diode"><span data-lang="en">The diode: a one-way valve</span><span data-lang="de">Die Diode: ein Rückschlagventil für Strom</span></h2>
       <p data-lang="en">A diode lets current through from anode to cathode (forward direction) as soon as the voltage across it exceeds its forward voltage U<sub>F</sub> – about 0.7&nbsp;V for silicon. In the other direction it blocks – up to its maximum reverse voltage U<sub>RRM</sub>. Above that it breaks down.</p>
       <p data-lang="de">Eine Diode lässt Strom von der Anode zur Kathode durch (Durchlassrichtung), sobald die Spannung an ihr die Durchlassspannung U<sub>F</sub> übersteigt – bei Silizium etwa 0,7&nbsp;V. In der Gegenrichtung sperrt sie – bis zu ihrer maximalen Sperrspannung U<sub>RRM</sub>. Darüber bricht sie durch.</p>
@@ -84,18 +59,11 @@
       <div data-week="2" data-sim="bridge-builder" data-title-en="Use both half-waves" data-title-de="Beide Halbwellen nutzen" data-hint-en="Four fields, one LED. Find a circuit that lights the LED in both half-waves – without a short circuit." data-hint-de="Vier Felder, eine LED. Finde eine Schaltung, bei der die LED in beiden Halbwellen leuchtet – ohne Kurzschluss."><noscript><p class="noscript">JavaScript needed.</p></noscript></div>
 
       <div data-week="2">
-        <h3><span data-lang="en">The mean value U<sub>d</sub></span><span data-lang="de">Der Mittelwert U<sub>d</sub></span></h3>
-        <p data-lang="en">A multimeter on DC shows the arithmetic mean U<sub>d</sub> of the pulsating voltage. With ideal diodes (U = effective value of the AC):</p>
-        <p data-lang="de">Ein Multimeter auf DC zeigt den arithmetischen Mittelwert U<sub>d</sub> der pulsierenden Spannung. Mit idealen Dioden gilt (U = Effektivwert der Wechselspannung):</p>
-        <div class="formula"><span data-lang="en">one half-wave (E1U): U<sub>d</sub> ≈ 0.45 · U<br>both half-waves: U<sub>d</sub> ≈ 0.9 · U</span><span data-lang="de">eine Halbwelle (E1U): U<sub>d</sub> ≈ 0,45 · U<br>beide Halbwellen: U<sub>d</sub> ≈ 0,9 · U</span></div>
-        <p data-lang="en">Real diodes take their share: the smaller the voltage, the more the diode losses matter.</p>
-        <p data-lang="de">Echte Dioden zweigen ihren Anteil ab: Je kleiner die Spannung, desto mehr fallen die Diodenverluste ins Gewicht.</p>
-
         <h2 id="generator"><span data-lang="en">Generators: speed changes everything</span><span data-lang="de">Generatoren: Die Drehzahl ändert alles</span></h2>
-        <p data-lang="en">A transformer always delivers 50&nbsp;Hz. A generator doesn’t: its frequency depends on how fast it turns (f = p · n, with p pole pairs and speed n). And the faster it turns, the higher the voltage it induces.</p>
-        <p data-lang="de">Ein Trafo liefert immer 50&nbsp;Hz. Ein Generator nicht: Seine Frequenz hängt davon ab, wie schnell er sich dreht (f = p · n, mit p Polpaaren und Drehzahl n). Und je schneller er dreht, desto höher die induzierte Spannung.</p>
-        <p data-lang="en">In the simulator, switch the source to “Generator” and turn the speed down. Compare the lamp in slow motion with what your eye would see in real time.</p>
-        <p data-lang="de">Stell im Simulator die Quelle auf „Generator“ und dreh die Drehzahl herunter. Vergleich die Lampe in Zeitlupe mit dem, was dein Auge in Echtzeit sehen würde.</p>
+        <p data-lang="en">A transformer always delivers 50&nbsp;Hz. A generator doesn’t: its frequency depends on how fast it turns. And the faster it turns, the higher the voltage it induces.</p>
+        <p data-lang="de">Ein Trafo liefert immer 50&nbsp;Hz. Ein Generator nicht: Seine Frequenz hängt davon ab, wie schnell er sich dreht. Und je schneller er dreht, desto höher die induzierte Spannung.</p>
+        <p data-lang="en">In the simulator, switch the source to “Generator” and turn the speed down. Compare the lamp in slow motion with what your eye sees.</p>
+        <p data-lang="de">Stell im Simulator die Quelle auf „Generator“ und dreh die Drehzahl herunter. Vergleich die Lampe in Zeitlupe mit dem, was dein Auge sieht.</p>
       </div>
 
       <div data-sim="rectifier" data-title-en="Rectifier: current paths in slow motion" data-title-de="Gleichrichter: Strompfade in Zeitlupe" data-hint-en="Orange = the path the current takes right now. Yellow strip = when the lamp gets current." data-hint-de="Orange = der Weg, den der Strom gerade nimmt. Gelber Streifen = wann die Lampe Strom bekommt."><noscript><p class="noscript">JavaScript needed.</p></noscript></div>
