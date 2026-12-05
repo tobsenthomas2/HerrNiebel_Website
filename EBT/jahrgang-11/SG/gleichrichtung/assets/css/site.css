@@ -381,3 +381,8 @@ html[lang="de"] .comment--author .comment__meta strong::after { content: "AUTORI
 .quiz__next { justify-self: start; }
 .quiz__end { text-align: center; padding: 8px 0 4px; }
 .quiz__score { font: 800 2.6rem/1 var(--f-head); color: var(--green); margin: .2rem 0 .6rem; }
+
+/* ---------- Kathis Foto (Über mich, Kommentare, Chat-Dialog) ---------- */
+.portrait { display: block; width: 100%; height: auto; }
+img.comment__avatar { object-fit: cover; }
+.support-dialog__avatar { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; border: 2px solid var(--lamp); flex: none; }

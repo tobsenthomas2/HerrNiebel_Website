@@ -237,7 +237,7 @@
     dlg.id = "support-dialog";
     dlg.setAttribute("aria-labelledby", "support-title");
     dlg.innerHTML =
-      '<div class="support-dialog__head"><span class="support-dialog__badge">' + SITE.icon("wrench") + "</span>" +
+      '<div class="support-dialog__head"><img class="support-dialog__avatar" src="assets/img/kathi.jpg" width="48" height="48" alt="">' +
       '<div><span class="kicker">' + both({ en: "Ask me!", de: "Frag mich!" }) + '</span><h2 id="support-title">Schrauber-Chat</h2></div>' +
       '<button class="support-dialog__close" type="button" aria-label="Close / Schließen">' + SITE.icon("close") + "</button></div>" +
       '<div class="support-dialog__body">' +
