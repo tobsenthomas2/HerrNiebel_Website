@@ -17,6 +17,7 @@
 > - *Beiträge in Unterrichts-Reihenfolge:* Prüfstand (S-2, LOG #10) → LED/Einweg (S-1, #11) → Dioden-Duell (Lehrprobe, #12) → Windrad/Drehstrom (S+1, #13, Dez. 2026). Liste heißt „Meine Beiträge – der Reihe nach“, Startknopf „Zu den Beiträgen“.
 > - *Bauteil-Ecke:* erst 1N4007, dann 1N5819, dann die LED.
 > - *Über mich:* „So geh ich vor“ statt Werkstatt-Regeln – Informieren, Planen, Aufbauen, Messen, Vergleichen (wie im ZfG), dazu die Sicherheitsregel.
+> - **Windrad → Wasserrad** (05.12.): Kathis Drehstrom-Beitrag zeigt jetzt ein Wasserrad am Hüttenbach (`water-wheel.html`, Messwerte unverändert, „Sturm“ → „Schneeschmelze“), Startbild und Kachel angepasst – Flo hat das Windrad, Kathi ein anderes Gerät, das genauso funktioniert.
 > - **„So funktioniert’s“ gestrichen** (05.12.): nur noch *ein* Suchweg – die Beiträge (wichtig für schwache Schüler). Die Brücke steht nur im neuen Beitrag *Terrasse, Teil 2* (Tipps, Simulator, Knopf „Meine fertige Schaltung“ → „Diese Seite wird gerade erstellt“). Generator + Strompfad-Simulator stehen im Prüfstand-Beitrag (ab Woche 2), die Oszi-Regel dort und im LED-Beitrag. Reiter: Blog · Bauteil-Ecke · Über mich. Jeder Beitrag endet mit „Nächster Beitrag“.
 
 ---
@@ -30,7 +31,7 @@ Abschnitt 2b (DIY-Blog). Englisch Standard; Sprachreiter am rechten Rand über d
 Abhängigkeiten, läuft auch per Doppelklick (Schriften aus `/vendor/fonts`).
 
 Die Lernsituation (Flo, sein Rad, seine Nachricht) steht **nicht** auf dem Blog – sie liegt in OneNote.
-Kathi zeigt nur **verwandte** Projekte (Gartentrafo, Solarleuchte, Kleinwindrad), nie Flos Lösung.
+Kathi zeigt nur **verwandte** Projekte (Gartentrafo, Solarleuchte, Wasserrad am Hüttenbach), nie Flos Lösung.
 
 Die **Datenblätter** kommen vom Hersteller: Kathi kauft bei LUMIATECH (Halbleiter-Website der EGS,
 `EGS/jahrgang-11/SG/halbleiter/standardtypen.html`). Die Bauteil-Ecke verlinkt direkt auf die PDFs in
@@ -48,7 +49,7 @@ Die **Datenblätter** kommen vom Hersteller: Kathi kauft bei LUMIATECH (Halbleit
 | `parts.html` | Bauteil-Ecke: 1N4007, 1N5819 (ab Woche 2), 3-W-Power-LED – Kathis Notizen ohne Kennwerte, Links zu den Datenblättern bei LUMIATECH | 1 |
 | `about.html` | Über mich (Kathi mit Foto, „So geh ich vor“: Informieren, Planen, Aufbauen, Messen, Vergleichen) | 1 |
 | `diode-duel.html` | Beitrag LOG #13: Silizium vs. Schottky an der Solarleuchte, U_RRM-Regel, **Leserkommentare als Impuls** (Schottky-Brücke + Elko ohne Sperrspannung) | 2 |
-| `small-wind.html` | Beitrag LOG #14 (für Fortgeschrittene): Kleinwindrad, Drehstrom, Messwerte, Diodenfrage offen, B6U-Prinzip | 2 |
+| `water-wheel.html` | Beitrag LOG #14 (für Fortgeschrittene): Wasserrad am Hüttenbach mit Drehstrom-Generator (statt Windrad, damit es nicht Flos Gerät ist), Drehstrom, Messwerte, Diodenfrage offen, B6U-Prinzip | 2 |
 | `experte.html` | **Profi-Ecke (versteckt, in keinem Menü):** nur über `…/gleichrichtung/experte` (Ordner `experte/` leitet weiter, `noindex`) – Formeln und Vergleichstabelle E1U/B2U/B6U, echte Dioden, Si gegen Schottky (Wirkungsgrad), Drehzahl und Flackern, Elko (Energie, Welligkeit), B6U in Zahlen, Nachhaltigkeit, Wirtschaftlichkeit, Rechenaufgaben mit Lösung zum Aufklappen, Spiel „Oszi-Detektiv“. Woche 1 nur Einweg-Teile, ab Woche 2 alles. **Warum:** Differenzierung nach oben – Gruppen, die wider Erwarten früher fertig sind, bekommen von der Lehrkraft die Adresse und vertiefen selbstständig (Formeln, Zusatzwissen, Spiel), ohne dass die Seite die anderen ablenkt oder Lösungen der Stunde verrät (Diodenwahl Windrad bleibt offen). Entstanden 05.12.2026 | 1 / 2 |
 
 ## Ordner
@@ -73,7 +74,7 @@ assets/img/                  Logo, Favicon, Titelbild (eigene SVG)
 | `led-ac` | `sim-led-ac.js` | led-on-ac | 1 |
 | `rectifier` | `sim-rectifier.js` | test-rig | ab 2: E1U an Trafo oder Generator mit Drehzahlregler (`data-source="gen"` = Start mit Generator), „Was dein Auge sieht“ nach Pulszahl |
 | `diode-loss` | `sim-diode-loss.js` | diode-duel | 2 |
-| `three-phase` | `sim-three-phase.js` | small-wind | 2: Phasen + leitende Dioden · ab 3: + Ausgangsspannung |
+| `three-phase` | `sim-three-phase.js` | water-wheel | 2: Phasen + leitende Dioden · ab 3: + Ausgangsspannung |
 | `bridge-builder` | `sim-bridge-builder.js` | terrace-part-2 | 2: vier Felder antippen (erst falsche Richtung), Eingangsspannung + LED-Spannung |
 | `detective` | `game-detective.js` | experte | 1: 5 Runden Einweg (Schaltung, verpolt, durchlegiert, unterbrochen, U_F rechnen) · ab 2: 8 aus 12 (+ B2U, Diode offen, Schottky rechnen, Elko, langsam, Bild kopf, B6U) |
 

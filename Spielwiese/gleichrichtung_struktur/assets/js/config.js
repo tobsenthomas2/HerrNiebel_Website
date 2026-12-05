@@ -7,8 +7,8 @@
  *     1 = Vorstunde S-1   LED an Wechselspannung, Einweggleichrichter (fest 50 Hz),
  *                         Bauteil-Ecke 1N4007 + Power-LED
  *     2 = Lehrprobe        + Brückengleichrichter mit Drehzahlregler, Dioden-Duell
- *                         mit Leserkommentaren, 1N5819, Kleinwind (Experten)
- *     3 = Folgestunde S+1  vorbereitet (B6U-Ausgangsspannung im Kleinwind-Simulator)
+ *                         mit Leserkommentaren, 1N5819, Wasserrad (für Fortgeschrittene)
+ *     3 = Folgestunde S+1  vorbereitet (B6U-Ausgangsspannung im Drehstrom-Simulator (Wasserrad))
  *   Einen früheren Stand zeigt der Link-Zusatz ?w=1 (z. B. Parallelklasse) –
  *   nie mehr, als hier eingestellt ist.
  *

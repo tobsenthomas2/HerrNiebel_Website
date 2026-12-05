@@ -7,7 +7,7 @@
 (function () {
   "use strict";
   function init(host) {
-    var S = SIM.shell(host, "wind");
+    var S = SIM.shell(host, "bolt");
     var st = { mode: "3" };
     var UH = 20;                                          // Scheitelwert je Strang (Beispiel)
     var showOut = SITE.open(3);
