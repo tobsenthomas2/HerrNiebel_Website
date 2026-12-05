@@ -67,7 +67,7 @@
       <h3><span data-lang="en">Behind the rectifier: the mean value</span><span data-lang="de">Hinter dem Gleichrichter: der Mittelwert</span></h3>
       <p data-lang="en">Behind a rectifier, a multimeter on DC shows the <strong>mean value U<sub>d</sub></strong> – the height of a rectangle with the same area as the pulses. With ideal diodes:</p>
       <p data-lang="de">Hinter dem Gleichrichter zeigt das Multimeter auf DC den <strong>Mittelwert U<sub>d</sub></strong> – die Höhe eines Rechtecks mit derselben Fläche wie die Pulse. Mit idealen Dioden:</p>
-      <div class="formula"><span data-lang="en">E1U: U<sub>d</sub> = û / π ≈ 0.32 · û &nbsp;(= 0.45 · U)<br>reverse voltage at the diode: U<sub>R,max</sub> = û</span><span data-lang="de">E1U: U<sub>d</sub> = û / π ≈ 0,32 · û &nbsp;(= 0,45 · U)<br>Sperrspannung an der Diode: U<sub>R,max</sub> = û</span><span data-week="2"><br>B2U: U<sub>d</sub> = 2 · û / π ≈ <span data-lang="en">0.64 · û &nbsp;(= 0.9 · U)</span><span data-lang="de">0,64 · û &nbsp;(= 0,9 · U)</span></span></div>
+      <div class="formula"><span data-lang="en">E1U: U<sub>d</sub> = û / π ≈ 0.32 · û &nbsp;(= 0.45 · U)<br>highest reverse voltage at the diode = û (must stay below U<sub>RRM</sub>)</span><span data-lang="de">E1U: U<sub>d</sub> = û / π ≈ 0,32 · û &nbsp;(= 0,45 · U)<br>höchste Sperrspannung an der Diode = û (muss unter U<sub>RRM</sub> bleiben)</span><span data-week="2"><br>B2U: U<sub>d</sub> = 2 · û / π ≈ <span data-lang="en">0.64 · û &nbsp;(= 0.9 · U)</span><span data-lang="de">0,64 · û &nbsp;(= 0,9 · U)</span></span></div>
 
       <div data-week="2">
         <h3><span data-lang="en">The three rectifiers side by side</span><span data-lang="de">Die drei Gleichrichter im Vergleich</span></h3>
@@ -94,8 +94,8 @@
           <p data-lang="de">Gartentrafo 12 V~, Einweggleichrichter mit idealer Diode, ein Lastwiderstand. Wie groß sind û, der Mittelwert U<sub>d</sub> und die höchste Sperrspannung an der Diode?</p></div>
         <details><summary><span data-lang="en">Show solution</span><span data-lang="de">Lösung zeigen</span></summary>
           <div class="task__a">
-            <p data-lang="en">û = 12 V · 1.41 ≈ 17.0 V · U<sub>d</sub> = 17.0 V / π ≈ 5.4 V (check: 0.45 · 12 V = 5.4 V) · U<sub>R,max</sub> = û ≈ 17 V – a 1N4007 (1000 V) just laughs at that.</p>
-            <p data-lang="de">û = 12 V · 1,41 ≈ 17,0 V · U<sub>d</sub> = 17,0 V / π ≈ 5,4 V (Probe: 0,45 · 12 V = 5,4 V) · U<sub>R,max</sub> = û ≈ 17 V – darüber lacht eine 1N4007 (1000 V) nur.</p>
+            <p data-lang="en">û = 12 V · 1.41 ≈ 17.0 V · U<sub>d</sub> = 17.0 V / π ≈ 5.4 V (check: 0.45 · 12 V = 5.4 V) · highest reverse voltage = û ≈ 17 V – a 1N4007 (1000 V) just laughs at that.</p>
+            <p data-lang="de">û = 12 V · 1,41 ≈ 17,0 V · U<sub>d</sub> = 17,0 V / π ≈ 5,4 V (Probe: 0,45 · 12 V = 5,4 V) · höchste Sperrspannung = û ≈ 17 V – darüber lacht eine 1N4007 (1000 V) nur.</p>
           </div></details>
       </div>
 
@@ -207,7 +207,7 @@
         <h2 id="drehstrom"><span data-lang="en">Three phases: the B6U in numbers</span><span data-lang="de">Drei Phasen: die B6U in Zahlen</span></h2>
         <p data-lang="en">With three wires, the six diodes always pick the most positive and the most negative wire. That gives six pulses per period – and they overlap so much that hardly any ripple is left.</p>
         <p data-lang="de">Bei drei Kabeln greifen die sechs Dioden immer das positivste und das negativste Kabel ab. Das ergibt sechs Pulse pro Periode – und die überlappen so stark, dass kaum Welligkeit übrig bleibt.</p>
-        <div class="formula"><span data-lang="en">f<sub>p</sub> = 6 · f<br>U<sub>d</sub> ≈ 0.95 · û<sub>L</sub> &nbsp;(= 1.35 · U<sub>L</sub>)<br>reverse voltage per diode: U<sub>R,max</sub> = û<sub>L</sub></span><span data-lang="de">f<sub>p</sub> = 6 · f<br>U<sub>d</sub> ≈ 0,95 · û<sub>L</sub> &nbsp;(= 1,35 · U<sub>L</sub>)<br>Sperrspannung je Diode: U<sub>R,max</sub> = û<sub>L</sub></span></div>
+        <div class="formula"><span data-lang="en">f<sub>p</sub> = 6 · f<br>U<sub>d</sub> ≈ 0.95 · û<sub>L</sub> &nbsp;(= 1.35 · U<sub>L</sub>)<br>highest reverse voltage per diode = û<sub>L</sub></span><span data-lang="de">f<sub>p</sub> = 6 · f<br>U<sub>d</sub> ≈ 0,95 · û<sub>L</sub> &nbsp;(= 1,35 · U<sub>L</sub>)<br>höchste Sperrspannung je Diode = û<sub>L</sub></span></div>
         <p data-lang="en">For the diode choice the worst case counts: with no load and during the snowmelt, û<sub>L</sub> climbs higher than in my table on the <a href="water-wheel.html">water wheel page</a>.</p>
         <p data-lang="de">Für die Diodenwahl zählt der ungünstigste Fall: Ohne Last und bei der Schneeschmelze steigt û<sub>L</sub> höher als in meiner Tabelle auf der <a href="water-wheel.html">Wasserrad-Seite</a>.</p>
         <div class="task">
