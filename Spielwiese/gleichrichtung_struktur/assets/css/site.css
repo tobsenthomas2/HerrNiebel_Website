@@ -429,3 +429,9 @@ img.comment__avatar { object-fit: cover; }
 .why-pill .why { pointer-events: none; margin-left: 2px; }
 .why-pill[aria-expanded="true"] { border-color: var(--bad); }
 .why-pill[aria-expanded="true"] .why { background: var(--ink); }
+.nowrap { white-space: nowrap; }
+/* Seitenreiter (Englisch, Schrauber-Chat) stehen ab 641 px am rechten Rand: Platz lassen, damit sie keinen Text verdecken (iPad hochkant) */
+@media (min-width: 641px) {
+  .narrow { width: min(100% - 112px, 760px); }
+  .container { width: min(100% - 112px, var(--w)); }
+}
