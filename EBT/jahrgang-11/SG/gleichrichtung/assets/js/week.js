@@ -9,9 +9,28 @@
      NAV-Eintrag in site.js: week: 2
 
    Link-Zusatz ?w=1 zeigt einen früheren Stand, nie einen späteren als config.js.
+
+   Abkürzung zur Profi-Ecke: an jede Adresse des Blogs #profi anhängen
+   (oder ?profi bzw. #experte) → Weiterleitung auf experte.html.
    ========================================================================= */
 (function () {
   "use strict";
+  function zurProfiEcke() {
+    var h = location.hash.toLowerCase(), sp = new URLSearchParams(location.search);
+    if (!/(profi|experte)$/.test(h) && !sp.has("profi") && !sp.has("experte")) return false;
+    if (/experte\.html$/i.test(location.pathname)) {          // schon da: nur den Zusatz entfernen
+      sp.delete("profi"); sp.delete("experte");
+      history.replaceState(null, "", location.pathname + (sp.toString() ? "?" + sp : ""));
+      return false;
+    }
+    var q = [];
+    if (sp.get("w")) q.push("w=" + encodeURIComponent(sp.get("w")));    // Woche und Sprache behalten
+    if (sp.get("lang") === "de") q.push("lang=de");
+    location.replace("experte.html" + (q.length ? "?" + q.join("&") : ""));
+    return true;
+  }
+  window.addEventListener("hashchange", zurProfiEcke);   // #profi nachträglich eingetippt (ohne Neuladen)
+  if (zurProfiEcke()) return;
   var CFG = window.WAA_CONFIG || {};
   var MAX = 6;                                            // so viele Wochen kennt die Seite höchstens
   var cfgW = Math.min(MAX, Math.max(1, parseInt(CFG.week, 10) || 1));
