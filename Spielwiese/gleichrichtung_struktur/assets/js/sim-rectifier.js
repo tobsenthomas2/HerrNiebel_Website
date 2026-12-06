@@ -215,7 +215,7 @@
     // „Was dein Auge sieht“: mittlere Helligkeit + Flackern, so stark wie das Auge es bei fp Pulsen/s sieht.
     // Ein Bildschirm kann schnelles Flackern nicht sauber zeigen (60 Bilder/s) – deshalb läuft das sichtbare
     // Flackern höchstens mit 12 Pulsen/s, die Form eines Pulses bleibt die echte.
-    function bright(v) { return Math.sqrt(SIM.clamp(2 * v, 0, 1)); }            // Anzeige: Auge empfindet halbe Leuchtdichte deutlich heller als halb
+    function bright(v) { return Math.sqrt(SIM.clamp(3.6 * v, 0, 1)); }            // Anzeige: Auge empfindet halbe Leuchtdichte deutlich heller als halb
     function eye(t) {
       if (!M.fp) return 0;
       var fd = Math.min(M.fp, 12), ph = (t * fd) % 1;

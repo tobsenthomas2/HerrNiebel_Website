@@ -208,7 +208,7 @@
     /* ---------- Animation ---------- */
     var visible = true, last = performance.now(), tReal = 0;
     if (window.IntersectionObserver) new IntersectionObserver(function (en) { visible = en[0].isIntersecting; }).observe(host);
-    function bright(v) { return Math.sqrt(SIM.clamp(2 * v, 0, 1)); }            // Anzeige: Auge empfindet halbe Leuchtdichte deutlich heller als halb
+    function bright(v) { return Math.sqrt(SIM.clamp(3.6 * v, 0, 1)); }            // Anzeige: Auge empfindet halbe Leuchtdichte deutlich heller als halb
     function eye(t) {                                  // Mittelwert der letzten 40 ms ≈ Trägheit des Auges
       var s = 0, n = 32;
       for (var k = 0; k < n; k++) s += M.light(t - 0.04 * k / n);
