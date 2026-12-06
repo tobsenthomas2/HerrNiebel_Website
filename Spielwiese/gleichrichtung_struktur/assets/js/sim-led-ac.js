@@ -1,7 +1,7 @@
 /* =========================================================================
    Simulation „LED an Wechselspannung“  ·  <div data-sim="led-ac">
    Gartentrafo (50 Hz) + Vorwiderstand 33 Ω + weiße LED; Schutz: keiner / Diode in Reihe / Diode antiparallel.
-   Zeigt Quellenspannung (CH2), Spannung an der LED (CH1) und die zulässige Sperrspannung U_R = 5 V.
+   Zeigt Quellenspannung, Spannung an der LED (CH1) und die zulässige Sperrspannung U_R = 5 V.
    Näherung: Im Sperrfall übernimmt die Schutzdiode in Reihe die gesamte Sperrspannung.
    ========================================================================= */
 (function () {
@@ -122,7 +122,7 @@
         t0: 0, t1: 0.04, xStep: 0.005, yMin: -ymax, yMax: ymax, yStep: 5, ratio: 0.55, minH: 230, maxH: 320,
         traces: [{ fn: M.e, color: "#4fd1c5", width: 1.8, dash: "5 4", opacity: 0.9 }, { fn: M.uLed, color: "#ffd43b", width: 2.6 }],
         hlines: [{ v: -UR, color: "#ff6b5b", label: { en: "−5 V: max. reverse voltage (LED)", de: "−5 V: max. Sperrspannung (LED)" }, below: true }],
-        legend: [{ color: "#4fd1c5", text: { en: "CH2 transformer", de: "CH2 Trafo" } }, { color: "#ffd43b", text: { en: "CH1 LED", de: "CH1 LED" } }],
+        legend: [{ color: "#4fd1c5", text: { en: "transformer", de: "Trafo" } }, { color: "#ffd43b", text: { en: "CH1 LED", de: "CH1 LED" } }],
         light: M.light,
         aria: { en: "Scope: transformer voltage and LED voltage", de: "Oszi: Trafospannung und LED-Spannung" }
       });

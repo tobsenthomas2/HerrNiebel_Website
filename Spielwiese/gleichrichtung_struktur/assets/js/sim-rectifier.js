@@ -169,7 +169,7 @@
       scSrc.draw({
         t0: 0, t1: M.win, xStep: M.win / 8, yMin: -ymax, yMax: ymax, yStep: ystep, ratio: 0.3, minH: 150, maxH: 210,
         traces: [{ fn: M.e, color: "#4fd1c5", width: 2 }],
-        legend: [{ color: "#4fd1c5", text: st.src === "trafo" ? { en: "CH2 source voltage", de: "CH2 Quellenspannung" } : { en: "CH2 generator (no load)", de: "CH2 Generator (unbelastet)" } }],
+        legend: [{ color: "#4fd1c5", text: st.src === "trafo" ? { en: "source voltage", de: "Quellenspannung" } : { en: "generator (no load)", de: "Generator (unbelastet)" } }],
         aria: { en: "Scope: source voltage", de: "Oszi: Quellenspannung" }
       });
       scLed.draw({

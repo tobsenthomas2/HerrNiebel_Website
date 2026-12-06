@@ -41,7 +41,7 @@
       var H = Math.round(SIM.clamp(W * 0.72, 210, 300)), m = { l: 44, r: 12, t: 26, b: 36 };
       var pw = W - m.l - m.r, ph = H - m.t - m.b;
       svg.setAttribute("viewBox", "0 0 " + W + " " + H); svg.setAttribute("width", W); svg.setAttribute("height", H);
-      svg.setAttribute("aria-label", SITE.t({ en: "Forward characteristics of three diodes", de: "Durchlasskennlinien von drei Dioden" }));
+      svg.setAttribute("aria-label", SITE.t({ en: "Forward characteristics of two diodes", de: "Durchlasskennlinien von zwei Dioden" }));
       while (svg.firstChild) svg.removeChild(svg.firstChild);
       var X = function (u) { return m.l + u / 1.2 * pw; }, Y = function (i) { return m.t + (1 - i) * ph; };
       var g = SIM.el("g", { "font-family": "Fira Code, monospace", "font-size": 11, fill: "#47524c" }, svg);
