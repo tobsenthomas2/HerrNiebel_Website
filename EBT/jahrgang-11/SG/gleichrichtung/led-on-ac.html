@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en" data-title-en="My garden-transformer disaster: LEDs on AC – Watt auf Achse" data-title-de="Mein Gartentrafo-Desaster: LEDs an Wechselspannung – Watt auf Achse">
+<html lang="en" data-title-en="Terrace, part 1: my garden-transformer disaster – LEDs on AC – Watt auf Achse" data-title-de="Terrasse, Teil 1: Mein Gartentrafo-Desaster – LEDs an Wechselspannung – Watt auf Achse">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>My garden-transformer disaster: LEDs on AC – Watt auf Achse</title>
+  <title>Terrace, part 1: my garden-transformer disaster – LEDs on AC – Watt auf Achse</title>
   <script>if (/[?&]lang=de(&|$)/.test(location.search)) document.documentElement.lang = "de";</script>
   <script src="assets/js/config.js"></script>
   <script src="assets/js/week.js"></script>
@@ -23,7 +23,7 @@
     <div class="narrow">
       <a class="backlink" href="index.html"><i data-icon="left"></i><span data-lang="en">All posts</span><span data-lang="de">Alle Beiträge</span></a>
       <span class="post-card__meta">LOG #11 · <span data-lang="en">Oct 2026 · 6 min read</span><span data-lang="de">Okt. 2026 · 6 Min. Lesezeit</span> · #led #ac #reversevoltage</span>
-      <h1><span data-lang="en">My garden-transformer disaster: LEDs on AC</span><span data-lang="de">Mein Gartentrafo-Desaster: LEDs an Wechselspannung</span></h1>
+      <h1><span data-lang="en">Terrace, part 1: my garden-transformer disaster – LEDs on AC</span><span data-lang="de">Terrasse, Teil 1: Mein Gartentrafo-Desaster – LEDs an Wechselspannung</span></h1>
       <p class="lead" data-lang="en">Halogen out, LEDs in – two evenings later, two LEDs were dead. Spoiler: the datasheet had warned me. I just hadn’t read the right line.</p>
       <p class="lead" data-lang="de">Halogen raus, LEDs rein – zwei Abende später waren zwei LEDs tot. Spoiler: Das Datenblatt hatte mich gewarnt. Ich hatte nur die falsche Zeile gelesen.</p>
     </div>
@@ -40,11 +40,10 @@
       <p data-lang="de">Licht an – alles leuchtet. Zwei Abende später: zwei LEDs tot, eine dritte flackert komisch. Trafo in Ordnung, Widerstände in Ordnung. Was hat meine LEDs umgebracht?</p>
 
       <h2 id="ac"><span data-lang="en">AC in 30 seconds</span><span data-lang="de">Wechselspannung in 30 Sekunden</span></h2>
-      <p data-lang="en">“12&nbsp;V~” is the <strong>effective value</strong> (RMS). The real voltage swings back and forth between +û and −û – and the peak value û is quite a bit higher:</p>
-      <p data-lang="de">„12&nbsp;V~“ ist der <strong>Effektivwert</strong>. Die echte Spannung pendelt zwischen +û und −û – und der Scheitelwert û ist deutlich höher:</p>
-      <div class="formula"><span data-lang="en">û = U<sub>eff</sub> · √2 ≈ 12 V · 1.41 ≈ 17 V</span><span data-lang="de">û = U<sub>eff</sub> · √2 ≈ 12 V · 1,41 ≈ 17 V</span></div>
-      <p data-lang="en">And it flips polarity <strong>50 times per second</strong> (f = 50&nbsp;Hz). One period lasts T = 1/f = 20&nbsp;ms: for 10&nbsp;ms the upper wire is plus, for the next 10&nbsp;ms it is minus.</p>
-      <p data-lang="de">Und sie wechselt <strong>50-mal pro Sekunde</strong> die Richtung (f = 50&nbsp;Hz). Eine Periode dauert T = 1/f = 20&nbsp;ms: 10&nbsp;ms lang ist die obere Leitung Plus, die nächsten 10&nbsp;ms Minus.</p>
+      <p data-lang="en">“12&nbsp;V~” is the <strong>effective value</strong> (RMS). The real voltage swings back and forth between +û and −û – and the peak value û is quite a bit higher: for 12&nbsp;V~ it’s about <strong>17&nbsp;V</strong>.</p>
+      <p data-lang="de">„12&nbsp;V~“ ist der <strong>Effektivwert</strong>. Die echte Spannung pendelt zwischen +û und −û – und der Scheitelwert û ist deutlich höher: Bei 12&nbsp;V~ sind es etwa <strong>17&nbsp;V</strong>.</p>
+      <p data-lang="en">And it flips polarity <strong>50 times per second</strong> (f = 50&nbsp;Hz). One period lasts 20&nbsp;ms: for 10&nbsp;ms the upper wire is plus, for the next 10&nbsp;ms it is minus.</p>
+      <p data-lang="de">Und sie wechselt <strong>50-mal pro Sekunde</strong> die Richtung (f = 50&nbsp;Hz). Eine Periode dauert 20&nbsp;ms: 10&nbsp;ms lang ist die obere Leitung Plus, die nächsten 10&nbsp;ms Minus.</p>
 
       <h2 id="led-is-a-diode"><span data-lang="en">An LED is a diode – with a weak spot</span><span data-lang="de">Eine LED ist eine Diode – mit Schwachstelle</span></h2>
       <p data-lang="en">In the forward direction a white LED starts to conduct at about 2.7–3&nbsp;V and lights up. In the reverse direction it blocks – <strong>but only up to a limit</strong>. That limit is in the datasheet as the maximum reverse voltage <strong>U<sub>R</sub></strong>. And for most LEDs it is tiny:</p>
@@ -79,12 +78,12 @@
       <h2 id="flicker"><span data-lang="en">Does it flicker now?</span><span data-lang="de">Flackert das jetzt?</span></h2>
       <p data-lang="en">With one diode the LED only gets current in every second half-wave: 50 light pulses per second, dark in between. My eyes don’t notice – at 50&nbsp;Hz it looks steady. On the scope, though, you see it immediately.</p>
       <p data-lang="de">Mit einer Diode bekommt die LED nur in jeder zweiten Halbwelle Strom: 50 Lichtpulse pro Sekunde, dazwischen dunkel. Meine Augen merken davon nichts – bei 50&nbsp;Hz wirkt es ruhig. Auf dem Oszi sieht man es aber sofort.</p>
-      <p data-lang="en">The circuit with one diode that only lets one half-wave through has a name, by the way: <strong>half-wave rectifier</strong>. More about it in <a href="basics.html">How it works</a>.</p>
-      <p data-lang="de">Die Schaltung mit einer Diode, die nur eine Halbwelle durchlässt, hat übrigens einen Namen: <strong>Einweggleichrichter</strong>. Mehr dazu unter <a href="basics.html">So funktioniert’s</a>.</p>
+      <p data-lang="en">The circuit with one diode that only lets one half-wave through has a name, by the way: <strong>half-wave rectifier</strong>.</p>
+      <p data-lang="de">Die Schaltung mit einer Diode, die nur eine Halbwelle durchlässt, hat übrigens einen Namen: <strong>Einweggleichrichter</strong>.</p>
 
       <h2 id="measure"><span data-lang="en">How I measured it</span><span data-lang="de">So hab ich gemessen</span></h2>
-      <p data-lang="en">Scope probe (CH1) at the plus of the LED, <strong>ground clip at the minus of the LED</strong>. That shows exactly what the LED gets. If you use a second channel, its ground clip goes to the <em>same</em> point – the ground clips of a scope are connected to each other inside.</p>
-      <p data-lang="de">Tastkopf (CH1) an den Pluspol der LED, <strong>Masseklemme an den Minuspol der LED</strong>. So sieht man genau, was die LED abbekommt. Wer einen zweiten Kanal nimmt: dessen Masseklemme an <em>denselben</em> Punkt – die Masseklemmen eines Oszis sind innen miteinander verbunden.</p>
+      <p data-lang="en">Scope probe (CH1) at the plus of the LED, <strong>ground clip at the minus of the LED</strong>. That shows exactly what the LED gets. Only one probe – a second ground clip somewhere else can short the circuit through the scope.</p>
+      <p data-lang="de">Tastkopf (CH1) an den Pluspol der LED, <strong>Masseklemme an den Minuspol der LED</strong>. So sieht man genau, was die LED abbekommt. Nur ein Tastkopf – eine zweite Masseklemme an anderer Stelle kann die Schaltung über das Oszi kurzschließen.</p>
       <div class="box box--warn"><p data-lang="en"><strong>Never</strong> remove the protective earth of the scope to “make it work”. If the measurement only works without it, the setup is wrong.</p><p data-lang="de"><strong>Niemals</strong> den Schutzleiter am Oszi abklemmen, „damit es geht“. Wenn die Messung nur so funktioniert, stimmt der Aufbau nicht.</p></div>
 
       <h2 id="learned"><span data-lang="en">What I learned</span><span data-lang="de">Was ich gelernt habe</span></h2>
@@ -138,7 +137,7 @@
       <hr>
       <div class="btn-row">
         <a class="btn btn--ghost" href="index.html"><i data-icon="left"></i><span data-lang="en">All posts</span><span data-lang="de">Alle Beiträge</span></a>
-        <a class="btn" href="basics.html"><span data-lang="en">How it works</span><span data-lang="de">So funktioniert’s</span><i data-icon="right"></i></a>
+        <a class="btn" href="terrace-part-2.html" data-week="2"><span data-lang="en">Next post: terrace, part 2</span><span data-lang="de">Nächster Beitrag: Terrasse, Teil 2</span><i data-icon="right"></i></a>
       </div>
     </div>
   </main>

@@ -1,12 +1,12 @@
 /* =========================================================================
    Simulation „Dioden-Duell: Was kostet die Diode?“  ·  <div data-sim="diode-loss">
-   Durchlasskennlinien 1N4007 / 1N5817 / 1N5819 (Modell aus scope.js, passend zur Bauteil-Ecke),
+   Durchlasskennlinien 1N4007 / 1N5819 (Modell aus scope.js, passend zur Bauteil-Ecke),
    Arbeitspunkt bei gewähltem Strom, Spannungs-„Budget“ der Quelle.
    U_F steht immer da (Datenblattwert), der prozentuale Verlust nur mit messwerteAnzeigen.
    ========================================================================= */
 (function () {
   "use strict";
-  var TYPES = ["1N4007", "1N5817", "1N5819"];
+  var TYPES = ["1N4007", "1N5819"];
   var COLORS = { "1N4007": "#1d2520", "1N5817": "#e2552b", "1N5819": "#2f5d4c" };
 
   function init(host) {
@@ -41,7 +41,7 @@
       var H = Math.round(SIM.clamp(W * 0.72, 210, 300)), m = { l: 44, r: 12, t: 26, b: 36 };
       var pw = W - m.l - m.r, ph = H - m.t - m.b;
       svg.setAttribute("viewBox", "0 0 " + W + " " + H); svg.setAttribute("width", W); svg.setAttribute("height", H);
-      svg.setAttribute("aria-label", SITE.t({ en: "Forward characteristics of three diodes", de: "Durchlasskennlinien von drei Dioden" }));
+      svg.setAttribute("aria-label", SITE.t({ en: "Forward characteristics of two diodes", de: "Durchlasskennlinien von zwei Dioden" }));
       while (svg.firstChild) svg.removeChild(svg.firstChild);
       var X = function (u) { return m.l + u / 1.2 * pw; }, Y = function (i) { return m.t + (1 - i) * ph; };
       var g = SIM.el("g", { "font-family": "Fira Code, monospace", "font-size": 11, fill: "#47524c" }, svg);

@@ -66,15 +66,6 @@
       ],
       "children": [
         {
-          "id": "gleichrichtung_struktur",
-          "title": "Playground - Struktur",
-          "description": "Arbeitskopie des DIY-Blogs zur Gleichrichtung (EBT 11 · SG), Stand 05.12.2026 – hier wird die Struktur überarbeitet, erst nach Freigabe ins Original.",
-          "icon": "🧭",
-          "tags": [
-            "Struktur-Test"
-          ]
-        },
-        {
           "id": "gleichrichtung_design",
           "title": "Playground - Design Test",
           "description": "Alternatives Design (Modern Tactile) des DIY-Blogs zur Gleichrichtung, EBT 11 · SG. Wird nicht mehr mitgepflegt.",

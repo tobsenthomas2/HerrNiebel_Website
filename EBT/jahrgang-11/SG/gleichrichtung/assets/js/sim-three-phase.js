@@ -1,13 +1,14 @@
 /* =========================================================================
    Simulation „Drei Kabel: Welche Dioden leiten?“  ·  <div data-sim="three-phase">
    Drei Strangspannungen eines Drehstromgenerators, Brücke aus sechs Dioden (B6U).
-   Modus „2 Kabel“: nur L1 und L2 angeschlossen (L3 offen).
+   Modus „2 Kabel“ (erst ab Woche 3 = S+1): nur L1 und L2 angeschlossen (L3 offen). In Woche 2 nicht,
+   weil das genau eine Brücke mit vier Dioden zeigt – die Lösung der Lehrprobe.
    Woche 2: Phasen + leitende Dioden.  Ab Woche 3: zusätzlich die Ausgangsspannung.
    ========================================================================= */
 (function () {
   "use strict";
   function init(host) {
-    var S = SIM.shell(host, "wind");
+    var S = SIM.shell(host, "bolt");
     var st = { mode: "3" };
     var UH = 20;                                          // Scheitelwert je Strang (Beispiel)
     var showOut = SITE.open(3);
@@ -20,10 +21,11 @@
     var controls = document.createElement("div");
     controls.className = "controls";
     S.body.appendChild(controls);
-    controls.appendChild(SIM.seg({ en: "Wired up", de: "Angeschlossen" }, [
+    if (SITE.open(3)) controls.appendChild(SIM.seg({ en: "Wired up", de: "Angeschlossen" }, [
       { id: "2", en: "2 wires (L1, L2)", de: "2 Kabel (L1, L2)" },
       { id: "3", en: "3 wires (L1, L2, L3)", de: "3 Kabel (L1, L2, L3)" }
     ], st.mode, function (id) { st.mode = id; drawCircuit(); update(); }).el);
+    else controls.remove();
 
     var row = document.createElement("div");
     row.className = "sim__row";

@@ -29,9 +29,7 @@
 
   var NAV = [
     { href: "index.html", en: "Blog", de: "Blog" },
-    { href: "basics.html", en: "How it works", de: "So funktioniert’s" },
     { href: "parts.html", en: "Parts corner", de: "Bauteil-Ecke" },
-    { href: "small-wind.html", en: "Advanced", de: "Für Fortgeschrittene", week: 2 },
     { href: "about.html", en: "About me", de: "Über mich" }
   ];
 
@@ -340,4 +338,13 @@
   buildToc();
   buildDock();
   document.dispatchEvent(new CustomEvent("siteready"));
+
+  /* ---------- Kleines „!“ zum Antippen: Begründung ein- und ausblenden ---------- */
+  document.addEventListener("click", function (ev) {
+    var b = ev.target.closest && ev.target.closest("[data-why]");
+    if (!b) return;
+    var id = b.getAttribute("data-why"), open = b.getAttribute("aria-expanded") !== "true";
+    document.querySelectorAll('[data-why="' + id + '"]').forEach(function (x) { x.setAttribute("aria-expanded", String(open)); });
+    document.querySelectorAll('[data-why-text="' + id + '"]').forEach(function (t) { t.hidden = !open; });
+  });
 })();
