@@ -4,7 +4,9 @@
    ab Woche 2: zusätzlich Brückengleichrichter (B2U) und Generator mit Drehzahlregler
    (bewusst ohne Schottky-Dioden und ohne Kondensator)
    Modell (Näherung): Diode U_F ≈ 0,7 V, LED-Schwelle 2,75 V + 0,6 Ω,
-   Trafo mit Vorwiderstand 33 Ω; Generator: û ~ f (0,8 V/Hz), Innenwiderstand 6 Ω + Induktivität 0,16 H.
+   Trafo mit Vorwiderstand 33 Ω; Generator wie Marwi-Seitenläufer: EMK 0,35 V/Hz, Innenwiderstand 6 Ω + Induktivität 0,1 H (Strom ≈ 0,5 A bei zügiger
+   Drehung); angezeigt wird die Leerlaufspannung, gekappt bei ±9 V (Überspannungsschutz im Dynamo, wie in der Oszi-Übung).
+   Helligkeit der Lampen mit Wahrnehmungskurve (Wurzel), damit „Was dein Auge sieht“ bei zügiger Drehung klar leuchtet.
    ========================================================================= */
 (function () {
   "use strict";
@@ -17,10 +19,13 @@
     function model() {
       var f, uhat, Z;
       if (st.src === "trafo") { f = 50; uhat = 12 * Math.SQRT2; Z = 33; }
-      else { f = 3 + (st.speed / 100) * 57; uhat = 0.8 * f; Z = Math.hypot(6, 2 * Math.PI * f * 0.16); }
+      else { f = 3 + (st.speed / 100) * 57; uhat = 0.35 * f; Z = Math.hypot(6, 2 * Math.PI * f * 0.1); }
+      var UCLAMP = 9, gen = st.src !== "trafo";
+      var uShow = gen ? Math.min(uhat, UCLAMP) : uhat;
       var n = st.rect === "b2u" ? 2 : 1, uth = ULED + n * UD;
       var win = st.src === "trafo" ? 0.04 : 0.2;
       function e(t) { return uhat * Math.sin(2 * Math.PI * f * t); }
+      function eShow(t) { return gen ? SIM.clamp(e(t), -UCLAMP, UCLAMP) : e(t); }   // Leerlaufspannung an den Klemmen
       function drive(t) { var v = e(t); return st.rect === "b2u" ? Math.abs(v) : Math.max(0, v); }
       function i(t) { return Math.max(0, (drive(t) - uth) / (Z + RLED)); }
       function uLed(t) {
@@ -29,7 +34,7 @@
         return SIM.clamp(drive(t) - n * 0.55, 0, ULED);
       }
       var iRef = st.src === "trafo" ? 0.42 : 0.5;
-      return { f: f, uhat: uhat, n: n, uth: uth, win: win, e: e, i: i, uLed: uLed, light: function (t) { return Math.min(1, i(t) / iRef); } };
+      return { f: f, uhat: uhat, uShow: uShow, n: n, uth: uth, win: win, e: e, eShow: eShow, i: i, uLed: uLed, light: function (t) { return Math.min(1, i(t) / iRef); } };
     }
 
     /* ---------- Bedienelemente ---------- */
@@ -160,11 +165,11 @@
     var M = model();
     function update() {
       M = model();
-      var ymax = Math.max(5, Math.ceil(M.uhat / 5) * 5);
+      var ymax = Math.max(5, Math.ceil(M.uShow / 5) * 5);
       var ystep = ymax <= 10 ? 2 : ymax <= 25 ? 5 : 10;
       scSrc.draw({
         t0: 0, t1: M.win, xStep: M.win / 8, yMin: -ymax, yMax: ymax, yStep: ystep, ratio: 0.3, minH: 150, maxH: 210,
-        traces: [{ fn: M.e, color: "#4fd1c5", width: 2 }],
+        traces: [{ fn: M.eShow, color: "#4fd1c5", width: 2 }],
         legend: [{ color: "#4fd1c5", text: st.src === "trafo" ? { en: "source voltage", de: "Quellenspannung" } : { en: "generator (no load)", de: "Generator (unbelastet)" } }],
         aria: { en: "Scope: source voltage", de: "Oszi: Quellenspannung" }
       });
@@ -194,7 +199,7 @@
       var pulses = maxGap >= periods / M.f * 0.99 ? 0 : M.f * (st.rect === "b2u" ? 2 : 1);
       readouts.innerHTML =
         '<span class="readout">f = <b>' + SITE.num(M.f, 1) + " Hz</b></span>" +
-        '<span class="readout">û = <b>' + SITE.num(M.uhat, 1) + " V</b></span>" +
+        '<span class="readout">û = <b>' + SITE.num(M.uShow, 1) + " V</b></span>" +
         '<span class="readout">U<sub>d</sub> (LED) = <b>' + SITE.num(sum / N, 2) + " V</b></span>" +
         '<span class="readout">' + SITE.t({ en: "light pulses", de: "Lichtpulse" }) + " = <b>" + SITE.num(pulses, 0) + " /s</b></span>" +
         '<span class="readout">' + SITE.t({ en: "longest dark gap", de: "längste Dunkelphase" }) + " = <b>" + (pulses ? SITE.num(maxGap * 1000, 0) + " ms" : "–") + "</b></span>";
@@ -203,6 +208,7 @@
     /* ---------- Animation ---------- */
     var visible = true, last = performance.now(), tReal = 0;
     if (window.IntersectionObserver) new IntersectionObserver(function (en) { visible = en[0].isIntersecting; }).observe(host);
+    function bright(v) { return Math.sqrt(SIM.clamp(2 * v, 0, 1)); }            // Anzeige: Auge empfindet halbe Leuchtdichte deutlich heller als halb
     function eye(t) {                                  // Mittelwert der letzten 40 ms ≈ Trägheit des Auges
       var s = 0, n = 32;
       for (var k = 0; k < n; k++) s += M.light(t - 0.04 * k / n);
@@ -225,8 +231,8 @@
           C.highlight(segs);
           var led = C.svg.querySelector('[data-seg="led"]'); if (led) led.classList.toggle("lit", on);
         }
-        glowSlow.style.opacity = M.light(st.tCur).toFixed(2);
-        glowEye.style.opacity = SIM.reduced ? (eyeAvg()).toFixed(2) : eye(tReal).toFixed(2);
+        glowSlow.style.opacity = bright(M.light(st.tCur)).toFixed(2);
+        glowEye.style.opacity = bright(SIM.reduced ? eyeAvg() : eye(tReal)).toFixed(2);
       }
       requestAnimationFrame(frame);
     }
