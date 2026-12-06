@@ -89,7 +89,7 @@ kiChat: { url: "…", hinweisBeimLaden: true, hinweisSekunden: 10 }  // Hinweis 
 
 | Woche | Stunde | sichtbar |
 |---|---|---|
-| 1 | Vorstunde S-1 | Start, LED-Beitrag, Grundlagen bis Einweggleichrichter, Bauteil-Ecke 1N4007 + Power-LED, Über mich |
+| 1 | Vorstunde S-1 | Start, Prüfstand-Beitrag (ohne „Langsam gekurbelt“), Terrasse Teil 1 (LED-Beitrag), Bauteil-Ecke 1N4007 + Power-LED, Über mich, Profi-Ecke nur Einweg |
 | 2 | Lehrprobe | + Terrasse, Teil 2 (Tipps, Simulator „Beide Halbwellen nutzen“), „Langsam gekurbelt“ im Prüfstand-Beitrag, Dioden-Duell mit Kommentaren, 1N5819, Wasserrad (für Fortgeschrittene) |
 | 3 | Folgestunde S+1 | + Ausgangsspannung im Drehstrom-Simulator (B6U) – weitere Inhalte folgen |
 
