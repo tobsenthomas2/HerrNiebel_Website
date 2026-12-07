@@ -14,6 +14,7 @@
   <link rel="stylesheet" href="assets/css/site.css">
   <script defer src="assets/js/site.js"></script>
   <script defer src="assets/js/scope.js"></script>
+  <script defer src="assets/js/sim-polarity.js"></script>
   <script defer src="assets/js/sim-led-ac.js"></script>
 </head>
 <body>
@@ -57,6 +58,11 @@
       </table></div>
       <p data-lang="en">The datasheets for both are linked in my <a href="parts.html">parts corner</a> – straight from the manufacturer.</p>
       <p data-lang="de">Die Datenblätter zu beiden sind in meiner <a href="parts.html">Bauteil-Ecke</a> verlinkt – direkt vom Hersteller.</p>
+
+      <h3><span data-lang="en">Try it first: which way round?</span><span data-lang="de">Erst mal ausprobieren: Welche Richtung?</span></h3>
+      <p data-lang="en">Before the garden transformer, a quick warm-up with a battery: pick a battery and flip it. Watch the gauge – from which battery on does it get dangerous for the LED?</p>
+      <p data-lang="de">Bevor’s an den Gartentrafo geht, eine kurze Aufwärmrunde mit Batterie: Batterie wählen und umdrehen. Schau auf die Anzeige – ab welcher Batterie wird es für die LED gefährlich?</p>
+      <div data-sim="polarity" data-title-en="Battery, resistor, LED" data-title-de="Batterie, Widerstand, LED" data-hint-en="Pick a battery and flip it." data-hint-de="Batterie wählen und umdrehen."><noscript><p class="noscript">JavaScript needed.</p></noscript></div>
 
       <h2 id="why"><span data-lang="en">Why my LEDs died</span><span data-lang="de">Warum meine LEDs gestorben sind</span></h2>
       <p data-lang="en">In every negative half-wave the LED blocks. No current flows, so there is no voltage drop across the resistor either – which means the <strong>whole −17&nbsp;V sit across the LED</strong>. That is more than three times what the datasheet allows. Some LEDs survive that for a while. Mine didn’t.</p>

@@ -41,7 +41,7 @@ Die **Datenblätter** kommen vom Hersteller: Kathi kauft bei LUMIATECH (Halbleit
 
 | Datei | Inhalt | ab Woche |
 |---|---|---|
-| `index.html` | Start: Kathi, Knopf „Zu den Beiträgen“, Beiträge **in Unterrichts-Reihenfolge** (Prüfstand → LED → Terrasse 2 → Dioden-Duell → Windrad), Mini-Simulation „Welche Richtung?“, Werkbank-Notizen | 1 |
+| `index.html` | Start: Kathi, Knopf „Zu den Beiträgen“, Beiträge **in Unterrichts-Reihenfolge** (Prüfstand → LED → Terrasse 2 → Dioden-Duell → Windrad), Werkbank-Notizen | 1 |
 | `test-rig.html` | Beitrag LOG #10: Kathis Kurbel-Prüfstand mit Explosionszeichnung und STL-Downloads, **So messe ich am Prüfstand** (ein Tastkopf); ab Woche 2 **Langsam gekurbelt: Warum die Lampe flackert** mit Strompfad-Simulator (startet mit Generator) | 1 / 2 |
 | `led-on-ac.html` | Beitrag LOG #11: LEDs am Gartentrafo – Scheitelwert, LED-Sperrspannung 5 V, Schutzdiode in Reihe / antiparallel, Messen mit dem Oszi, Leserkommentare | 1 |
 | `terrace-part-2.html` | Beitrag LOG #12 **Terrasse, Teil 2: Die Hälfte vom Strom verschenkt** – Kathi will beide Halbwellen nutzen (Weiche-Idee), 3 Tipps zum Aufklappen, Simulation „Beide Halbwellen nutzen“, Knopf „Meine fertige Schaltung“, So messe ich + Kasten geerdete Quelle. **Einzige Stelle zur Brücke auf dem Blog.** | 2 |
@@ -70,7 +70,7 @@ assets/img/                  Logo, Favicon, Titelbild (eigene SVG)
 
 | `data-sim` | Skript | Seite | Woche |
 |---|---|---|---|
-| `polarity` | `sim-polarity.js` | index | 1 |
+| `polarity` | `sim-polarity.js` | led-on-ac (Aufwärmrunde „Welche Richtung?“, seit 07.12. statt auf der Startseite) | 1 |
 | `led-ac` | `sim-led-ac.js` | led-on-ac | 1 |
 | `rectifier` | `sim-rectifier.js` | test-rig | ab 2: E1U an Trafo oder Generator mit Drehzahlregler (`data-source="gen"` = Start mit Generator), „Was dein Auge sieht“ nach Pulszahl |
 | `diode-loss` | `sim-diode-loss.js` | diode-duel | 2 |
