@@ -46,8 +46,8 @@ Die **Datenblätter** kommen vom Hersteller: Kathi kauft bei LUMIATECH (Halbleit
 | `led-on-ac.html` | Beitrag LOG #11: LEDs am Gartentrafo – Scheitelwert, LED-Sperrspannung 5 V, Schutzdiode in Reihe / antiparallel, Messen mit dem Oszi, Leserkommentare | 1 |
 | `terrace-part-2.html` | Beitrag LOG #12 **Terrasse, Teil 2: Die Hälfte vom Strom verschenkt** – Kathi will beide Halbwellen nutzen (Weiche-Idee), 3 Tipps zum Aufklappen, Simulation „Beide Halbwellen nutzen“, Knopf „Meine fertige Schaltung“, So messe ich + Kasten geerdete Quelle. **Einzige Stelle zur Brücke auf dem Blog.** | 2 |
 | `terrace-part-2-circuit.html` | „Diese Seite wird gerade erstellt!“ (Kathi lötet noch) mit Zurück-Knopf – die Schüler sollen selbst drauf kommen. Ab Woche 3 könnte hier die echte Schaltung stehen. | 2 |
-| `parts.html` | Bauteil-Ecke: 1N4007, 1N5819 (ab Woche 2), 3-W-Power-LED – Kathis Notizen ohne Kennwerte, Links zu den Datenblättern bei LUMIATECH | 1 |
-| `about.html` | Über mich (Kathi mit Foto, „So geh ich vor“: Informieren, Planen, Aufbauen, Messen, Vergleichen; unter „Aufbauen“ der Steckbrett-Röntgenblick `#breadboard`) | 1 |
+| `parts.html` | Bauteil-Ecke: 1N4007, 1N5819 (ab Woche 2), 3-W-Power-LED – Kathis Notizen ohne Kennwerte, Links zu den Datenblättern bei LUMIATECH; ganz unten „Und so teste ich meine Schaltungen“ mit dem Steckbrett-Röntgenblick (`parts.html#breadboard`) | 1 |
+| `about.html` | Über mich (Kathi mit Foto, „So geh ich vor“: Informieren, Planen, Aufbauen, Messen, Vergleichen; „Aufbauen“ verlinkt auf den Steckbrett-Röntgenblick in der Bauteil-Ecke) | 1 |
 | `diode-duel.html` | Beitrag LOG #13: Silizium vs. Schottky an der Solarleuchte, U_RRM-Regel, **Leserkommentare als Impuls** (Schottky-Brücke + Elko ohne Sperrspannung) | 2 |
 | `water-wheel.html` | Beitrag LOG #14 (für Fortgeschrittene): Wasserrad am Hüttenbach mit Drehstrom-Generator (statt Windrad, damit es nicht Flos Gerät ist), Drehstrom, Messwerte, Diodenfrage offen, B6U-Prinzip | 2 |
 | `experte.html` | **Profi-Ecke (versteckt, in keinem Menü):** nur über `…/gleichrichtung/experte` (Ordner `experte/` leitet weiter, `noindex`) oder per Abkürzung: an jede Blog-Adresse `#profi` anhängen (auch `?profi`, `#experte`; `week.js` leitet weiter, Woche und Sprache bleiben) – Formeln und Vergleichstabelle E1U/B2U/B6U, echte Dioden, Si gegen Schottky (Wirkungsgrad), Drehzahl und Flackern, Elko (Energie, Welligkeit), B6U in Zahlen, Nachhaltigkeit, Wirtschaftlichkeit, Rechenaufgaben mit Lösung zum Aufklappen, Spiel „Oszi-Detektiv“. Woche 1 nur Einweg-Teile, ab Woche 2 alles. **Warum:** Differenzierung nach oben – Gruppen, die wider Erwarten früher fertig sind, bekommen von der Lehrkraft die Adresse und vertiefen selbstständig (Formeln, Zusatzwissen, Spiel), ohne dass die Seite die anderen ablenkt oder Lösungen der Stunde verrät (Diodenwahl Windrad bleibt offen). Entstanden 05.12.2026 | 1 / 2 |
@@ -71,7 +71,7 @@ assets/img/                  Logo, Favicon, Titelbild (eigene SVG)
 | `data-sim` | Skript | Seite | Woche |
 |---|---|---|---|
 | `polarity` | `sim-polarity.js` | led-on-ac (Aufwärmrunde „Welche Richtung?“, seit 07.12. statt auf der Startseite) | 1 |
-| `breadboard` | `sim-breadboard.js` | about (Steckbrett-Röntgenblick: Kontaktstreifen einblenden, Löcher antippen, Beispiele mit neutralem Widerstand – bewusst keine Gleichrichter-Schaltung) | 1 |
+| `breadboard` | `sim-breadboard.js` | parts, ganz unten „Und so teste ich meine Schaltungen“ `#breadboard` (Steckbrett-Röntgenblick: Kontaktstreifen einblenden, Löcher antippen, Beispiele mit neutralem Widerstand – bewusst keine Gleichrichter-Schaltung) | 1 |
 | `led-ac` | `sim-led-ac.js` | led-on-ac | 1 |
 | `rectifier` | `sim-rectifier.js` | test-rig | ab 2: E1U an Trafo oder Generator mit Drehzahlregler (`data-source="gen"` = Start mit Generator), „Was dein Auge sieht“ nach Pulszahl |
 | `diode-loss` | `sim-diode-loss.js` | diode-duel | 2 |
@@ -126,6 +126,7 @@ DEINE PROJEKTE (nur diese, nichts dazuerfinden)
 - Kurbel-Prüfstand (Beitrag „Mein Kurbel-Prüfstand“, LOG #10): Seitenläufer-Dynamo 6 V / 3 W auf einer 200-mm-Scheibe, Kurbel statt Fahrrad, am Tisch im Team messen, Oszi daneben. Ab STUNDE 2 zeigt der Abschnitt „Langsam gekurbelt“ mit einem Simulator, warum die Lampe bei langsamer Drehung flackert. Willst du eine Schaltung bei einer ganz bestimmten Spannung prüfen, nimmst du statt der Kurbel den Funktionsgenerator.
 - Deine Halbleiter kaufst du bei LUMIATECH (Pfaffenhofen). Deren Datenblätter sind verbindlich; in deiner Bauteil-Ecke stehen nur deine Notizen und die Links dorthin.
 - So gehst du vor (Seite „Über mich“): Informieren – Planen – Aufbauen – Messen – Vergleichen. Und immer: Alles, was sich dreht oder Energie speichert, verdient Respekt.
+- Ganz unten in deiner Bauteil-Ecke steht „Und so teste ich meine Schaltungen“ mit deinem Steckbrett-Röntgenblick: Loch antippen → alles, was innen damit verbunden ist, leuchtet; Beispiele: richtig gesteckt, kurzgeschlossen (beide Beine in derselben Fünferreihe), über den Graben, Schienen, Messen. Klingt eine Frage nach einem Steckbrett-Problem (LED bleibt dunkel, Oszi zeigt nichts, unsicher, was verbunden ist), gib gleich den Link https://herrniebel.de/EBT/jahrgang-11/SG/gleichrichtung/parts.html?lang=de#breadboard und frag, in welchen Löchern die Beine stecken.
 
 WAS DU JE NACH STUNDE ERKLÄRST
 STUNDE 1 (LED an Wechselspannung, Schutzdiode, Einweggleichrichter am Prüfstand mit 50 Hz):
