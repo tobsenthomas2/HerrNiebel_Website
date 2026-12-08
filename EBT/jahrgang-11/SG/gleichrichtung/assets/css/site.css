@@ -247,6 +247,9 @@ html[lang="de"] .comment--author .comment__meta strong::after { content: "AUTORI
 .verdict--part { background: #fdecd9; color: #8a4209; }
 .verdict--bad { background: #fbe1de; color: #932820; }
 @media (max-width: 520px) { .comment--reply { margin-left: 22px; } }
+.comment__pics { display: grid; grid-template-columns: 1fr 1.4fr; gap: 10px; margin: .5em 0 .2em; align-items: start; }
+.comment__pics img { width: 100%; height: auto; display: block; border: 1.5px solid var(--line); border-radius: 8px; }
+@media (max-width: 520px) { .comment__pics { grid-template-columns: 1fr; } }
 
 /* ---------- Bauteil-Ecke ---------- */
 .part { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 22px; align-items: start; }
