@@ -120,3 +120,8 @@
 .ausb-facts > div { display: grid; grid-template-columns: 150px 1fr; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); }
 .ausb-facts dt { color: var(--ink-3); font-size: var(--fs-sm); }
 .ausb-facts dd { margin: 0; font-weight: 650; }
+
+/* Z-Diode: Schaltung über dem Diagramm */
+.zd-circuit svg { display: block; width: 100%; height: auto; max-width: 560px; margin: 0 auto 8px; }
+.pn-explain ul { padding-left: 1.2em; margin: 0; }
+.pn-explain ul li { margin: .35rem 0; }

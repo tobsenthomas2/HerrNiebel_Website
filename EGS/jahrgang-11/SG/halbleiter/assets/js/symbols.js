@@ -45,7 +45,8 @@
   /**
    * Diode / Leuchtdiode (DIN EN 60617-5): Dreieck in Durchlassrichtung,
    * Leitung läuft durch, Querstrich an der Spitze = Kathode.
-   * o: cx, cy, dir (right|left|down|up = Richtung der Spitze), s (Größe), led, lead (halbe Leitungslänge), hl (Hinterlegung)
+   * Z-Diode (zener: true): Querstrich mit einem abgewinkelten Ende zur Anodenseite hin.
+   * o: cx, cy, dir (right|left|down|up = Richtung der Spitze), s (Größe), led, zener, lead (halbe Leitungslänge), hl (Hinterlegung)
    */
   sym.diode = function (o) {
     var s = o.s || 36, h = s / 2, L = o.lead === undefined ? s * 0.9 : o.lead, col = o.color || INK;
@@ -56,6 +57,7 @@
     out += '<line x1="' + f(-Lw) + '" y1="0" x2="' + f(Lw) + '" y2="0"/>';
     out += '<path d="M' + f(-h) + " " + f(-h) + " L" + f(h) + " 0 L" + f(-h) + " " + f(h) + ' Z" stroke-linejoin="miter"/>';
     out += '<line x1="' + f(h) + '" y1="' + f(-h) + '" x2="' + f(h) + '" y2="' + f(h) + '"/>';
+    if (o.zener) out += '<path d="M' + f(h) + " " + f(h) + " H" + f(h - s * 0.24) + '" stroke-linecap="square"/>';
     if (o.led) {
       // zwei Pfeile für das ausgesendete Licht, oberhalb der Dreiecksflanke
       var dx = -0.652, dy = -0.758, len = s * 0.72, head = s * 0.24;

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en" data-title-de="Z-Dioden | LUMIATECH Semiconductor">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zener diodes | LUMIATECH Semiconductor</title>
+  <meta name="description" content="Zener diodes for voltage stabilisation: operating point, load line and power dissipation in the LUMIATECH lab simulator.">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="assets/css/products.css">
+  <script src="assets/js/lang.js"></script>
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/woche.js"></script>
+  <script defer src="assets/js/site.js"></script>
+  <script defer src="assets/js/symbols.js"></script>
+  <script defer src="assets/js/plot.js"></script>
+  <script defer src="assets/js/sim-zdiode.js"></script>
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main id="main">
+    <div class="page-head">
+      <div class="container">
+        <nav class="crumbs" aria-label="Breadcrumb" data-de-aria-label="Brotkrumen"><a href="index.html"><span data-lang="en">Home</span><span data-lang="de">Start</span></a><span aria-hidden="true">/</span><span><span data-lang="en">Products</span><span data-lang="de">Produkte</span></span><span aria-hidden="true">/</span><span><span data-lang="en">Zener diodes</span><span data-lang="de">Z-Dioden</span></span></nav>
+        <h1><span data-lang="en">Zener diodes</span><span data-lang="de">Z-Dioden</span></h1>
+        <p class="lead"><span data-lang="en">Stable voltages with a single component: a Zener diode operated in the reverse direction keeps its voltage almost constant. Try out in our lab simulator how the operating point moves.</span><span data-lang="de">Stabile Spannungen mit einem einzigen Bauteil: Eine Z-Diode in Sperrrichtung hält ihre Spannung nahezu konstant. Probieren Sie im Labor-Simulator aus, wie sich der Arbeitspunkt verschiebt.</span></p>
+      </div>
+    </div>
+
+    <div class="container section--tight">
+      <section id="simulation">
+        <h2><span data-lang="en">Z-diode with series resistor</span><span data-lang="de">Z-Diode mit Vorwiderstand</span></h2>
+        <p class="intro"><span data-lang="en">The operating point lies where the Zener characteristic and the load line of the series resistor intersect. Increase the input voltage step by step and watch the operating point move along the characteristic.</span><span data-lang="de">Der Arbeitspunkt liegt dort, wo sich die Z-Kennlinie und die Widerstandsgerade des Vorwiderstands schneiden. Erhöhen Sie die Eingangsspannung schrittweise und beobachten Sie, wie der Arbeitspunkt die Kennlinie entlangwandert.</span></p>
+        <div data-sim="zdiode" data-title="Z-diode lab: operating point" data-de-data-title="Z-Dioden-Labor: Arbeitspunkt" data-hint="Increase U&lt;sub&gt;b&lt;/sub&gt; and observe when the Z-diode breaks down. The dashed red curve marks P&lt;sub&gt;tot&lt;/sub&gt;." data-de-data-hint="Erhöhen Sie U&lt;sub&gt;b&lt;/sub&gt; und beobachten Sie, wann die Z-Diode durchbricht. Die rote Strichlinie markiert P&lt;sub&gt;tot&lt;/sub&gt;."></div>
+        <p class="table-note"><span data-lang="en">Reference arrows in the reverse direction, so U<sub>Z</sub> and I<sub>Z</sub> are positive. Typical characteristic at 25 °C: nominal value U<sub>Z</sub> at I<sub>Z</sub> = 5 mA, P<sub>tot</sub> = 500 mW. Above U<sub>Z</sub> the characteristic is not exactly vertical. Read off the operating point at the axes.</span><span data-lang="de">Zählpfeile in Sperrrichtung, U<sub>Z</sub> und I<sub>Z</sub> sind daher positiv. Typische Kennlinie bei 25 °C: Nennwert U<sub>Z</sub> bei I<sub>Z</sub> = 5 mA, P<sub>tot</sub> = 500 mW. Oberhalb von U<sub>Z</sub> verläuft die Kennlinie nicht ganz senkrecht. Den Arbeitspunkt an den Achsen ablesen.</span></p>
+      </section>
+    </div>
+  </main>
+
+  <footer id="site-footer"><p><a href="../../../../impressum.html">Impressum</a> · <a href="../../../../datenschutz.html">Datenschutz</a></p></footer>
+</body>
+</html>
