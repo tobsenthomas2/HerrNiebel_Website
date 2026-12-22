@@ -30,6 +30,7 @@
           <div class="btn-row mt-2">
             <a class="btn" href="datenblaetter/LUMIATECH_LZX55_Z-Dioden.pdf" download><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v10m0 0l-4-4m4 4l4-4M4 16h12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-lang="en">Data sheet LZX 55 (PDF)</span><span data-lang="de">Datenblatt LZX 55 (PDF)</span></a>
             <a class="btn btn--ghost" href="#simulation"><span data-lang="en">To the simulator</span><span data-lang="de">Zum Simulator</span></a>
+            <a class="btn btn--ghost" href="z-dioden-applikation.html"><span data-lang="en">Application: overvoltage protection</span><span data-lang="de">Applikation Überspannungsschutz</span></a>
           </div>
         </div>
         <div class="head-art"><div data-art="zener"></div></div>
@@ -56,8 +57,8 @@
             </div>
             <h3 class="mt-3"><span data-lang="en">Typical applications</span><span data-lang="de">Typische Anwendungen</span></h3>
             <ul>
-              <li><span data-lang="en"><strong>Voltage stabilisation:</strong> constant supply or reference voltage for sensors and control electronics</span><span data-lang="de"><strong>Spannungsstabilisierung:</strong> konstante Versorgungs- oder Referenzspannung für Sensoren und Steuerelektronik</span></li>
-              <li><span data-lang="en"><strong>Overvoltage protection:</strong> limits the voltage at inputs, e.g. of a microcontroller</span><span data-lang="de"><strong>Überspannungsschutz:</strong> begrenzt die Spannung an Eingängen, z. B. eines Mikrocontrollers</span></li>
+              <li><span data-lang="en"><strong><a href="z-dioden-applikation.html#stabilisierung">Voltage stabilisation</a>:</strong> constant supply or reference voltage for sensors and control electronics</span><span data-lang="de"><strong><a href="z-dioden-applikation.html#stabilisierung">Spannungsstabilisierung</a>:</strong> konstante Versorgungs- oder Referenzspannung für Sensoren und Steuerelektronik</span></li>
+              <li><span data-lang="en"><strong><a href="z-dioden-applikation.html#ueberspannung">Overvoltage protection</a>:</strong> limits the voltage at inputs, e.g. of a microcontroller</span><span data-lang="de"><strong><a href="z-dioden-applikation.html#ueberspannung">Überspannungsschutz</a>:</strong> begrenzt die Spannung an Eingängen, z. B. eines Mikrocontrollers</span></li>
               <li><span data-lang="en"><strong>Voltage limiting:</strong> cuts off voltage peaks above U<sub>Z</sub></span><span data-lang="de"><strong>Spannungsbegrenzung:</strong> schneidet Spannungsspitzen oberhalb von U<sub>Z</sub> ab</span></li>
             </ul>
             <div class="note note--plain">
@@ -120,7 +121,7 @@
             </div>
             <div class="note">
               <div class="note__title"><span data-lang="en">Practical tip: with a load</span><span data-lang="de">Praxistipp: mit Last</span></div>
-              <p><span data-lang="en">If a load is connected in parallel to the Z-diode, part of the current flows through the load. Dimension R<sub>V</sub> so that at least I<sub>ZT</sub> remains for the Z-diode at maximum load current – and so that P<sub>tot</sub> is not exceeded when the load is disconnected.</span><span data-lang="de">Hängt eine Last parallel zur Z-Diode, fließt ein Teil des Stroms durch die Last. R<sub>V</sub> so auslegen, dass bei größtem Laststrom noch mindestens I<sub>ZT</sub> für die Z-Diode übrig bleibt – und dass P<sub>tot</sub> nicht überschritten wird, wenn die Last abgeklemmt ist.</span></p>
+              <p><span data-lang="en">If a load is connected in parallel to the Z-diode, part of the current flows through the load. Dimension R<sub>V</sub> so that at least I<sub>ZT</sub> remains for the Z-diode at maximum load current – and so that P<sub>tot</sub> is not exceeded when the load is disconnected. Details in the <a href="z-dioden-applikation.html#auslegung">application note</a>.</span><span data-lang="de">Hängt eine Last parallel zur Z-Diode, fließt ein Teil des Stroms durch die Last. R<sub>V</sub> so auslegen, dass bei größtem Laststrom noch mindestens I<sub>ZT</sub> für die Z-Diode übrig bleibt – und dass P<sub>tot</sub> nicht überschritten wird, wenn die Last abgeklemmt ist. Mehr dazu in der <a href="z-dioden-applikation.html#auslegung">Applikationsschrift</a>.</span></p>
             </div>
           </section>
 
@@ -196,7 +197,7 @@
             </div>
             <div class="grid grid-2 mt-2">
               <a class="teaser" href="dioden.html"><strong><span data-lang="en">Silicon diodes BAY 44, BAY 45, BAY 46</span><span data-lang="de">Silizium-Dioden BAY 44, BAY 45, BAY 46</span></strong><span><span data-lang="en">Structure, polarity and characteristic curve of the silicon diode.</span><span data-lang="de">Aufbau, Polung und Kennlinie der Silizium-Diode.</span></span></a>
-              <a class="teaser" href="dioden-applikation.html#schaltungen"><strong><span data-lang="en">Application: calculating diode circuits</span><span data-lang="de">Applikation: Diodenschaltungen berechnen</span></strong><span><span data-lang="en">Does the diode conduct or block? With circuit check.</span><span data-lang="de">Leitet die Diode oder sperrt sie? Mit Schaltungs-Check.</span></span></a>
+              <a class="teaser" href="z-dioden-applikation.html"><strong><span data-lang="en">Application: using Zener diodes correctly</span><span data-lang="de">Applikation: Z-Dioden richtig einsetzen</span></strong><span><span data-lang="en">Overvoltage protection and voltage stabilisation with load, with simulators.</span><span data-lang="de">Überspannungsschutz und Spannungsstabilisierung mit Last, mit Simulatoren.</span></span></a>
             </div>
           </section>
 

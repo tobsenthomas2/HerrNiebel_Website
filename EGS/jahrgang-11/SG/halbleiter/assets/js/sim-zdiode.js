@@ -18,6 +18,8 @@
   function iz(u, Uz) { var x = (u - Uz + X0) / K; return K * (x > 30 ? x : Math.log1p(Math.exp(x))) / RZ; }
   /** Spannung bei Strom i (A) – Umkehrfunktion */
   function uz(i, Uz) { return Uz - X0 + K * Math.log(Math.expm1(i * RZ / K)); }
+  /* Bauteilmodell auch für die Applikationen (sim-zapplikation.js) */
+  LT.zdiode = { iz: iz, PTOT: PTOT, IZT: IZT };
   /** Arbeitspunkt: Schnitt von Kennlinie und Widerstandsgerade */
   function op(Ub, R, Uz) {
     var lo = 0, hi = Math.max(Ub, 0);

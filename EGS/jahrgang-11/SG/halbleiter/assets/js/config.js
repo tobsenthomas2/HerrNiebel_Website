@@ -31,7 +31,7 @@
  *
  * themen  (ab welcher Woche erscheint welches Thema?)
  *   leds:         LED-Produktseite, LED-Applikation, Signalsäule, LED-Datenblätter
- *   zdioden:      Z-Dioden-Produktseite mit Simulation, Datenblatt LZX 55
+ *   zdioden:      Z-Dioden-Produktseite, Z-Dioden-Applikation, Datenblatt LZX 55
  *   transistoren: vorbereitet – die Transistor-Seiten folgen noch
  *   Braucht ein Thema länger, einfach die Zahl erhöhen.
  */

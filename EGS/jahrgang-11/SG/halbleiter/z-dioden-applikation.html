@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en" data-seite="zdioden" data-title-de="Applikation: Z-Dioden richtig einsetzen | LUMIATECH Semiconductor">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Application: using Zener diodes correctly | LUMIATECH Semiconductor</title>
+  <meta name="description" content="Overvoltage protection for inputs and voltage stabilisation with load: the LUMIATECH application note on Zener diodes with interactive simulators.">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="assets/css/products.css">
+  <script src="assets/js/lang.js"></script>
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/woche.js"></script>
+  <script defer src="assets/js/site.js"></script>
+  <script defer src="assets/js/symbols.js"></script>
+  <script defer src="assets/js/plot.js"></script>
+  <script defer src="assets/js/sim-zdiode.js"></script>
+  <script defer src="assets/js/sim-zapplikation.js"></script>
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main id="main">
+    <div class="page-head">
+      <div class="container">
+        <nav class="crumbs" aria-label="Breadcrumb" data-de-aria-label="Brotkrumen"><a href="index.html"><span data-lang="en">Home</span><span data-lang="de">Start</span></a><span aria-hidden="true">/</span><span><span data-lang="en">Applications</span><span data-lang="de">Applikationen</span></span><span aria-hidden="true">/</span><span><span data-lang="en">Using Zener diodes correctly</span><span data-lang="de">Z-Dioden richtig einsetzen</span></span></nav>
+        <h1><span data-lang="en">Using Zener diodes correctly</span><span data-lang="de">Z-Dioden richtig einsetzen</span></h1>
+        <p class="lead"><span data-lang="en">Application note AN-Z03 from our lab: protect inputs against overvoltage, stabilise supply voltages under load and dimension the series resistor safely.</span><span data-lang="de">Applikationsschrift AN-Z03 aus unserem Labor: Eingänge vor Überspannung schützen, Versorgungsspannungen unter Last stabilisieren und den Vorwiderstand sicher auslegen.</span></p>
+      </div>
+    </div>
+
+    <div class="container section--tight">
+      <div class="doc">
+        <aside class="toc" data-toc="#doc-body" aria-label="Table of contents" data-de-aria-label="Inhaltsverzeichnis"></aside>
+        <div class="doc__body" id="doc-body">
+
+          <section id="ueberspannung" data-toc-label="Overvoltage protection" data-de-data-toc-label="Überspannungsschutz">
+            <h2><span data-lang="en">Overvoltage protection for an input</span><span data-lang="de">Überspannungsschutz für einen Eingang</span></h2>
+            <p class="intro"><span data-lang="en">A sensor supplies a signal from 0 to 5 V to a controller. If a wire touches the 24 V supply during maintenance, the input is destroyed – unless a Zener diode limits the voltage.</span><span data-lang="de">Ein Sensor liefert ein Signal von 0 bis 5 V an eine Steuerung. Berührt bei der Wartung eine Ader die 24-V-Versorgung, wird der Eingang zerstört – es sei denn, eine Z-Diode begrenzt die Spannung.</span></p>
+            <div class="grid grid-2 polung-cards">
+              <div class="tile">
+                <h3><span data-lang="en">Normal operation</span><span data-lang="de">Normalbetrieb</span></h3>
+                <p><span data-lang="en">The signal is below U<sub>Z</sub>. The Z-diode -R1 blocks and does not influence the signal. Practically no current flows through the series resistor, so no voltage drops across it.</span><span data-lang="de">Das Signal liegt unter U<sub>Z</sub>. Die Z-Diode -R1 sperrt und beeinflusst das Signal nicht. Durch den Vorwiderstand fließt praktisch kein Strom, an ihm fällt also keine Spannung ab.</span></p>
+              </div>
+              <div class="tile">
+                <h3><span data-lang="en">Fault</span><span data-lang="de">Fehlerfall</span></h3>
+                <p><span data-lang="en">The voltage rises above U<sub>Z</sub>. The Z-diode breaks down and holds the input at about U<sub>Z</sub>. The series resistor -R2 takes up the rest and limits the current.</span><span data-lang="de">Die Spannung steigt über U<sub>Z</sub>. Die Z-Diode bricht durch und hält den Eingang bei etwa U<sub>Z</sub>. Der Vorwiderstand -R2 nimmt den Rest auf und begrenzt den Strom.</span></p>
+              </div>
+            </div>
+            <div class="mt-2" data-sim="zschutz" data-title="Protection lab: 5 V input" data-de-data-title="Schutzschaltungs-Labor: 5-V-Eingang" data-hint="Increase U&lt;sub&gt;e&lt;/sub&gt; to the fault voltage and compare with and without Z-diode. What happens with reversed polarity?" data-de-data-hint="Erhöhen Sie U&lt;sub&gt;e&lt;/sub&gt; bis zur Fehlerspannung und vergleichen Sie mit und ohne Z-Diode. Was passiert bei Verpolung?"></div>
+            <p class="table-note"><span data-lang="en">Signal range 0 … 5 V, permissible at the input: –1 V … 6.5 V (example values of the controller). Z-diode LZX55C5V6, typical values. The input itself draws practically no current.</span><span data-lang="de">Signalbereich 0 … 5 V, am Eingang zulässig: –1 V … 6,5 V (Beispielwerte der Steuerung). Z-Diode LZX55C5V6, typische Werte. Der Eingang selbst nimmt praktisch keinen Strom auf.</span></p>
+            <h3 class="mt-3"><span data-lang="en">Choosing the right Z-diode</span><span data-lang="de">Die passende Z-Diode wählen</span></h3>
+            <p><span data-lang="en">U<sub>Z</sub> must lie between two limits. Because of the tolerance, always check with the minimum and maximum values from the type table:</span><span data-lang="de">U<sub>Z</sub> muss zwischen zwei Grenzen liegen. Wegen der Toleranz immer mit dem Kleinst- und dem Größtwert aus der Typentabelle prüfen:</span></p>
+            <ul>
+              <li><span data-lang="en"><strong>U<sub>Z,min</sub> above the largest signal voltage</strong> – otherwise the Z-diode already conducts in normal operation and distorts the signal.</span><span data-lang="de"><strong>U<sub>Z,min</sub> über der größten Signalspannung</strong> – sonst leitet die Z-Diode schon im Normalbetrieb und verfälscht das Signal.</span></li>
+              <li><span data-lang="en"><strong>U<sub>Z,max</sub> below the permissible input voltage</strong> – otherwise it limits too late.</span><span data-lang="de"><strong>U<sub>Z,max</sub> unter der zulässigen Eingangsspannung</strong> – sonst begrenzt sie zu spät.</span></li>
+            </ul>
+            <div class="calc">
+              <div class="row"><span><span data-lang="en">Condition</span><span data-lang="de">Bedingung</span></span><span><span data-lang="en">5 V &lt; U<sub>Z</sub> &lt; 6.5 V</span><span data-lang="de">5 V &lt; U<sub>Z</sub> &lt; 6,5 V</span></span></div>
+              <div class="row"><span>LZX55C5V1</span><span><span data-lang="en">4.8 V … 5.4 V: may already conduct at 5 V</span><span data-lang="de">4,8 V … 5,4 V: kann schon bei 5 V leiten</span></span></div>
+              <div class="row"><span>LZX55C5V6</span><span><span data-lang="en">5.2 V … 6.0 V: suitable</span><span data-lang="de">5,2 V … 6,0 V: geeignet</span> <span class="res">✓</span></span></div>
+              <div class="row"><span>LZX55C6V2</span><span><span data-lang="en">5.8 V … 6.6 V: may limit too late</span><span data-lang="de">5,8 V … 6,6 V: begrenzt eventuell zu spät</span></span></div>
+            </div>
+            <h3 class="mt-3"><span data-lang="en">Series resistor for the fault at 24 V</span><span data-lang="de">Vorwiderstand für den Fehlerfall mit 24 V</span></h3>
+            <div class="calc">
+              <div class="row"><span><span data-lang="en">Voltage across the series resistor</span><span data-lang="de">Spannung am Vorwiderstand</span></span><span>U<sub>RV</sub><span data-lang="en"> = 24 V − 5.6 V = 18.4 V</span><span data-lang="de"> = 24 V − 5,6 V = 18,4 V</span></span></div>
+              <div class="row"><span><span data-lang="en">Smallest permissible resistance</span><span data-lang="de">Kleinster zulässiger Widerstand</span></span><span>R<sub>V</sub><span data-lang="en"> ≥ 18.4 V / 0.083 A ≈ 222 Ω</span><span data-lang="de"> ≥ 18,4 V / 0,083 A ≈ 222 Ω</span></span></div>
+              <div class="row"><span><span data-lang="en">Chosen with a large reserve</span><span data-lang="de">Gewählt mit großer Reserve</span></span><span><span class="res">1 kΩ</span></span></div>
+              <div class="row"><span><span data-lang="en">Current in the event of a fault</span><span data-lang="de">Strom im Fehlerfall</span></span><span>I<sub>Z</sub><span data-lang="en"> = 18.4 V / 1000 Ω = 18.4 mA</span><span data-lang="de"> = 18,4 V / 1000 Ω = 18,4 mA</span></span></div>
+              <div class="row"><span><span data-lang="en">Power of the Z-diode</span><span data-lang="de">Leistung der Z-Diode</span></span><span>P<sub>Z</sub><span data-lang="en"> = 5.6 V · 0.0184 A ≈ 0.10 W ≤ 0.5 W</span><span data-lang="de"> = 5,6 V · 0,0184 A ≈ 0,10 W ≤ 0,5 W</span> <span class="res">✓</span></span></div>
+              <div class="row"><span><span data-lang="en">Power in the resistor</span><span data-lang="de">Leistung im Widerstand</span></span><span>P<sub>RV</sub><span data-lang="en"> = 18.4 V · 0.0184 A ≈ 0.34 W → 0.5 W type</span><span data-lang="de"> = 18,4 V · 0,0184 A ≈ 0,34 W → 0,5-W-Typ</span></span></div>
+            </div>
+            <div class="note">
+              <div class="note__title"><span data-lang="en">Limits of this protective circuit</span><span data-lang="de">Grenzen dieser Schutzschaltung</span></div>
+              <p><span data-lang="en">It protects low-voltage signal inputs against incorrect voltages of the extra-low voltage level. It is not suitable against mains voltage or lightning – surge protective devices are used there. If the input draws a noticeable current, the voltage drop across R<sub>V</sub> distorts the signal.</span><span data-lang="de">Sie schützt Signaleingänge vor falschen Spannungen im Kleinspannungsbereich. Gegen Netzspannung oder Blitzeinwirkung ist sie nicht geeignet – dort werden Überspannungsschutzgeräte (SPD) eingesetzt. Nimmt der Eingang merklich Strom auf, verfälscht der Spannungsfall an R<sub>V</sub> das Signal.</span></p>
+            </div>
+          </section>
+
+          <section id="stabilisierung" data-toc-label="Stabilisation with load" data-de-data-toc-label="Stabilisierung mit Last">
+            <h2><span data-lang="en">Voltage stabilisation with load</span><span data-lang="de">Spannungsstabilisierung mit Last</span></h2>
+            <p class="intro"><span data-lang="en">The load -R3 is connected in parallel with the Z-diode. If the input voltage or the load current fluctuates, the Z-diode compensates: it takes up more or less current and keeps the voltage nearly constant.</span><span data-lang="de">Die Last -R3 liegt parallel zur Z-Diode. Schwankt die Eingangsspannung oder der Laststrom, gleicht die Z-Diode das aus: Sie nimmt mehr oder weniger Strom auf und hält die Spannung nahezu konstant.</span></p>
+            <div class="formula-list">
+              <div class="formula">I<sub>RV</sub> = I<sub>Z</sub> + I<sub>L</sub></div>
+              <div class="formula">U<sub>RV</sub> = U<sub>b</sub> − U<sub>Z</sub></div>
+              <div class="formula">I<sub>RV</sub> = U<sub>RV</sub> / R<sub>V</sub></div>
+            </div>
+            <div class="mt-2" data-sim="zstabil" data-title="Stabilisation lab: supply under load" data-de-data-title="Stabilisierungs-Labor: Versorgung unter Last" data-hint="Change the load current. When does the stabilisation collapse? When is the Z-diode overloaded?" data-de-data-hint="Verändern Sie den Laststrom. Wann bricht die Stabilisierung zusammen? Wann wird die Z-Diode überlastet?"></div>
+            <p class="table-note"><span data-lang="en">Z-diode LZX55C5V1, typical values at 25 °C. The load draws the set current regardless of its voltage. Green range: permissible Zener current between I<sub>ZT</sub> and I<sub>Z,max</sub>.</span><span data-lang="de">Z-Diode LZX55C5V1, typische Werte bei 25 °C. Die Last nimmt den eingestellten Strom unabhängig von ihrer Spannung auf. Grüner Bereich: zulässiger Z-Strom zwischen I<sub>ZT</sub> und I<sub>Z,max</sub>.</span></p>
+            <div class="grid grid-2 polung-cards">
+              <div class="tile">
+                <h3><span data-lang="en">Critical case 1: full load</span><span data-lang="de">Kritischer Fall 1: volle Last</span></h3>
+                <p><span data-lang="en">Smallest input voltage and largest load current: hardly any current is left for the Z-diode. If I<sub>Z</sub> falls below I<sub>ZT</sub>, the voltage is no longer reliably stable.</span><span data-lang="de">Kleinste Eingangsspannung und größter Laststrom: Für die Z-Diode bleibt kaum Strom übrig. Sinkt I<sub>Z</sub> unter I<sub>ZT</sub>, ist die Spannung nicht mehr sicher stabil.</span></p>
+              </div>
+              <div class="tile">
+                <h3><span data-lang="en">Critical case 2: load disconnected</span><span data-lang="de">Kritischer Fall 2: Last abgeklemmt</span></h3>
+                <p><span data-lang="en">Largest input voltage and no load: the entire current flows through the Z-diode. This is where I<sub>Z,max</sub> and P<sub>tot</sub> must be observed.</span><span data-lang="de">Größte Eingangsspannung und keine Last: Der gesamte Strom fließt durch die Z-Diode. Hier müssen I<sub>Z,max</sub> und P<sub>tot</sub> eingehalten werden.</span></p>
+              </div>
+            </div>
+          </section>
+
+          <section id="auslegung" data-toc-label="Step-by-step dimensioning" data-de-data-toc-label="Auslegung Schritt für Schritt">
+            <h2><span data-lang="en">Dimensioning step by step</span><span data-lang="de">Auslegung Schritt für Schritt</span></h2>
+            <p class="intro"><span data-lang="en">Each of the two critical cases provides a limit for the series resistor. The standard value must lie in between.</span><span data-lang="de">Aus den beiden kritischen Fällen ergibt sich je eine Grenze für den Vorwiderstand. Der Normwert muss dazwischen liegen.</span></p>
+            <div class="formula-list">
+              <div class="formula">R<sub>V,max</sub> = (U<sub>b,min</sub> − U<sub>Z</sub>) / (I<sub>ZT</sub> + I<sub>L,max</sub>)</div>
+              <div class="formula">R<sub>V,min</sub> = (U<sub>b,max</sub> − U<sub>Z</sub>) / I<sub>Z,max</sub></div>
+            </div>
+            <ol class="steps mt-2">
+              <li><div><h3><span data-lang="en">Collect the data</span><span data-lang="de">Daten zusammenstellen</span></h3><p><span data-lang="en">Range of the input voltage, largest load current and required voltage. Take I<sub>ZT</sub> and I<sub>Z,max</sub> from the data sheet.</span><span data-lang="de">Bereich der Eingangsspannung, größter Laststrom und benötigte Spannung. I<sub>ZT</sub> und I<sub>Z,max</sub> aus dem Datenblatt entnehmen.</span></p></div></li>
+              <li><div><h3><span data-lang="en">Calculate the upper limit</span><span data-lang="de">Obere Grenze berechnen</span></h3><p><span data-lang="en">Full load at the smallest input voltage gives R<sub>V,max</sub>.</span><span data-lang="de">Volle Last bei kleinster Eingangsspannung ergibt R<sub>V,max</sub>.</span></p></div></li>
+              <li><div><h3><span data-lang="en">Calculate the lower limit</span><span data-lang="de">Untere Grenze berechnen</span></h3><p><span data-lang="en">Load disconnected at the largest input voltage gives R<sub>V,min</sub>.</span><span data-lang="de">Abgeklemmte Last bei größter Eingangsspannung ergibt R<sub>V,min</sub>.</span></p></div></li>
+              <li><div><h3><span data-lang="en">Choose a standard value</span><span data-lang="de">Normwert wählen</span></h3><p><span data-lang="en">Choose an E12 value between the limits with some distance to both. If there is none, a Z-diode with a higher power rating or a voltage regulator is required.</span><span data-lang="de">Einen E12-Wert zwischen den Grenzen wählen, mit Abstand zu beiden. Gibt es keinen, ist eine Z-Diode mit höherer Leistung oder ein Spannungsregler nötig.</span></p></div></li>
+              <li><div><h3><span data-lang="en">Check the power</span><span data-lang="de">Leistungen prüfen</span></h3><p><span data-lang="en">Calculate P<sub>Z</sub> and P<sub>RV</sub> for the largest input voltage with the load disconnected.</span><span data-lang="de">P<sub>Z</sub> und P<sub>RV</sub> für die größte Eingangsspannung bei abgeklemmter Last berechnen.</span></p></div></li>
+            </ol>
+            <h3 class="mt-3"><span data-lang="en">Worked example: 8.2 V from a fluctuating 15 V supply</span><span data-lang="de">Rechenbeispiel: 8,2 V aus einer schwankenden 15-V-Versorgung</span></h3>
+            <p><span data-lang="en">Given: U<sub>b</sub> = 14 V … 16 V, I<sub>L</sub> = 0 … 20 mA. Chosen: LZX55C8V2 with I<sub>ZT</sub> = 5 mA and I<sub>Z,max</sub> = 57 mA.</span><span data-lang="de">Gegeben: U<sub>b</sub> = 14 V … 16 V, I<sub>L</sub> = 0 … 20 mA. Gewählt: LZX55C8V2 mit I<sub>ZT</sub> = 5 mA und I<sub>Z,max</sub> = 57 mA.</span></p>
+            <div class="calc">
+              <div class="row"><span><span data-lang="en">Upper limit</span><span data-lang="de">Obere Grenze</span></span><span>R<sub>V,max</sub><span data-lang="en"> = (14 V − 8.2 V) / 0.025 A = 232 Ω</span><span data-lang="de"> = (14 V − 8,2 V) / 0,025 A = 232 Ω</span></span></div>
+              <div class="row"><span><span data-lang="en">Lower limit</span><span data-lang="de">Untere Grenze</span></span><span>R<sub>V,min</sub><span data-lang="en"> = (16 V − 8.2 V) / 0.057 A ≈ 137 Ω</span><span data-lang="de"> = (16 V − 8,2 V) / 0,057 A ≈ 137 Ω</span></span></div>
+              <div class="row"><span><span data-lang="en">E12 values in between</span><span data-lang="de">E12-Werte dazwischen</span></span><span>150 Ω, 180 Ω, 220 Ω</span></div>
+              <div class="row"><span><span data-lang="en">Chosen, distance to both limits</span><span data-lang="de">Gewählt, Abstand zu beiden Grenzen</span></span><span><span class="res">180 Ω</span></span></div>
+              <div class="row"><span><span data-lang="en">Full load, U<sub>b</sub> = 14 V</span><span data-lang="de">Volle Last, U<sub>b</sub> = 14 V</span></span><span>I<sub>Z</sub><span data-lang="en"> = 5.8 V / 180 Ω − 20 mA ≈ 12.2 mA ≥ 5 mA</span><span data-lang="de"> = 5,8 V / 180 Ω − 20 mA ≈ 12,2 mA ≥ 5 mA</span> <span class="res">✓</span></span></div>
+              <div class="row"><span><span data-lang="en">Without load, U<sub>b</sub> = 16 V</span><span data-lang="de">Ohne Last, U<sub>b</sub> = 16 V</span></span><span>I<sub>Z</sub><span data-lang="en"> = 7.8 V / 180 Ω ≈ 43.3 mA ≤ 57 mA</span><span data-lang="de"> = 7,8 V / 180 Ω ≈ 43,3 mA ≤ 57 mA</span> <span class="res">✓</span></span></div>
+              <div class="row"><span><span data-lang="en">Power of the Z-diode</span><span data-lang="de">Leistung der Z-Diode</span></span><span>P<sub>Z</sub><span data-lang="en"> = 8.2 V · 0.0433 A ≈ 0.36 W ≤ 0.5 W</span><span data-lang="de"> = 8,2 V · 0,0433 A ≈ 0,36 W ≤ 0,5 W</span> <span class="res">✓</span></span></div>
+              <div class="row"><span><span data-lang="en">Power in the resistor</span><span data-lang="de">Leistung im Widerstand</span></span><span>P<sub>RV</sub><span data-lang="en"> = 7.8 V · 0.0433 A ≈ 0.34 W → 0.5 W type</span><span data-lang="de"> = 7,8 V · 0,0433 A ≈ 0,34 W → 0,5-W-Typ</span></span></div>
+            </div>
+            <div class="note note--plain">
+              <div class="note__title"><span data-lang="en">When is a Z-diode worthwhile?</span><span data-lang="de">Wann lohnt sich eine Z-Diode?</span></div>
+              <p><span data-lang="en">For small load currents and as a reference voltage, the circuit is simple and robust. For larger load currents, the losses in the series resistor and Z-diode become too high – then a voltage regulator is used.</span><span data-lang="de">Bei kleinen Lastströmen und als Referenzspannung ist die Schaltung einfach und robust. Bei größeren Lastströmen werden die Verluste in Vorwiderstand und Z-Diode zu hoch – dann wird ein Spannungsregler eingesetzt.</span></p>
+            </div>
+            <div class="grid grid-2 mt-2">
+              <a class="teaser" href="z-dioden.html#kenndaten"><strong><span data-lang="en">Ratings and type table LZX 55</span><span data-lang="de">Kenndaten und Typentabelle LZX 55</span></strong><span><span data-lang="en">U<sub>Z</sub>, I<sub>Z,max</sub> and data sheet of all types.</span><span data-lang="de">U<sub>Z</sub>, I<sub>Z,max</sub> und Datenblatt aller Typen.</span></span></a>
+              <a class="teaser" href="dioden-applikation.html#verpolschutz"><strong><span data-lang="en">Application: reverse polarity protection</span><span data-lang="de">Applikation: Verpolschutz</span></strong><span><span data-lang="en">Protect motors and devices with silicon diodes.</span><span data-lang="de">Motoren und Geräte mit Silizium-Dioden schützen.</span></span></a>
+            </div>
+          </section>
+
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer id="site-footer"><p><a href="../../../../impressum.html">Impressum</a> · <a href="../../../../datenschutz.html">Datenschutz</a></p></footer>
+</body>
+</html>

@@ -16,6 +16,7 @@ funktioniert auch offline und per Doppelklick auf `index.html`.
 | `leds.html` | L-7113: Vorteile, Aufbau, Lichtentstehung, Farben/Werkstoffe, Kennlinien, Kenndaten, Datenblätter |
 | `led-applikation.html` | Vorwiderstand, Arbeitspunkt grafisch, gemeinsamer Vorwiderstand, Signalsäulen-Konfigurator, Verpolung, Energie |
 | `z-dioden.html` | Z-Dioden LZX 55: Funktion, Zener-/Lawinen-Effekt, Schaltzeichen, Simulator, Vorwiderstand berechnen, Kenndaten, Typen, Datenblatt (Thema `zdioden`) |
+| `z-dioden-applikation.html` | AN-Z03: Überspannungsschutz für einen 5-V-Eingang, Spannungsstabilisierung mit Last, Auslegung Schritt für Schritt (Thema `zdioden`) |
 | `unternehmen.html` | Geschichte, Fertigung, Qualität, Ausbildung |
 | `standardtypen.html` | Standardtypen 1N4001 … 1N4007, Schottky 1N5817 … 1N5819, 3-W-Power-LED L-3W-WW (immer sichtbar; Datenblätter EN, verlinkt aus dem EBT-Blog „Watt auf Achse“) |
 | `downloads.html` | alle Datenblätter (PDF) und Applikationsschriften |
@@ -62,6 +63,7 @@ Eine Simulation wird mit einem Platzhalter eingebunden und das passende Skript i
 | `vergleich` | `sim-vergleich.js` | leds |
 | `arbeitspunkt` | `sim-arbeitspunkt.js` | led-applikation |
 | `zdiode` | `sim-zdiode.js` | z-dioden |
+| `zschutz`, `zstabil` | `sim-zapplikation.js` (nutzt das Bauteilmodell aus `sim-zdiode.js`) | z-dioden-applikation |
 | `signalsaeule` | `sim-signalsaeule.js` | led-applikation |
 
 ## Sprache: Englisch als Standard, Deutsch auf Knopfdruck
@@ -104,7 +106,7 @@ themen: { leds: 2, zdioden: 3, transistoren: 4 },  // ab welcher Woche erscheint
 |---|---|
 | 1 | Technologie, Dioden, Dioden-Applikation, Unternehmen, Downloads (nur Dioden) – Startseite mit Dioden-Hero |
 | 2 | zusätzlich LEDs: Produktseite, LED-Applikation, Signalsäule, LED-Datenblätter, LED-Hero |
-| 3 | zusätzlich Z-Dioden: Produktseite mit Simulator, Datenblatt LZX 55 |
+| 3 | zusätzlich Z-Dioden: Produktseite mit Simulator, Z-Dioden-Applikation, Datenblatt LZX 55 |
 | 4 | vorbereitet für Transistoren (Seiten folgen) |
 
 Braucht ein Thema länger, nur die Zahl unter `themen` erhöhen. Einen früheren Stand zeigt der

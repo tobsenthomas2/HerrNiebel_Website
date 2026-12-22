@@ -33,7 +33,8 @@
       label: T("Applications", "Applikationen"),
       children: [
         { href: "dioden-applikation.html", label: T("Reverse polarity protection & diode circuits", "Verpolschutz & Diodenschaltungen"), sub: T("Using and calculating diodes correctly", "Dioden richtig einsetzen und berechnen") },
-        { href: "led-applikation.html", label: T("Operating LEDs correctly", "LEDs richtig betreiben"), sub: T("Series resistor, operating point, signal tower retrofit", "Vorwiderstand, Arbeitspunkt, Signalsäulen-Retrofit"), thema: "leds" }
+        { href: "led-applikation.html", label: T("Operating LEDs correctly", "LEDs richtig betreiben"), sub: T("Series resistor, operating point, signal tower retrofit", "Vorwiderstand, Arbeitspunkt, Signalsäulen-Retrofit"), thema: "leds" },
+        { href: "z-dioden-applikation.html", label: T("Using Zener diodes correctly", "Z-Dioden richtig einsetzen"), sub: T("Overvoltage protection, voltage stabilisation with load", "Überspannungsschutz, Spannungsstabilisierung mit Last"), thema: "zdioden" }
       ]
     },
     { href: "technologie.html", label: T("Technology", "Technologie") },
@@ -314,7 +315,7 @@
       '<span><span class="brand__name">LUMIATECH</span><span class="brand__claim">Semiconductor GmbH</span></span></a>' +
       "<address>" + COMPANY.name + "<br>" + COMPANY.street + "<br>" + COMPANY.city + "</address></div>" +
       '<div><h4>' + T("Products", "Produkte") + '</h4><ul>' + links([["dioden.html", T("Silicon diodes BAY 44/45/46", "Silizium-Dioden BAY 44/45/46")], ["leds.html", T("5 mm LEDs L-7113", "5-mm-LEDs L-7113"), "leds"], ["z-dioden.html", T("Zener diodes LZX 55", "Z-Dioden LZX 55"), "zdioden"], ["standardtypen.html", T("Standard types", "Standardtypen")], ["downloads.html", T("Data sheets", "Datenblätter")]]) + "</ul></div>" +
-      '<div><h4>' + T("Applications", "Applikationen") + '</h4><ul>' + links([["dioden-applikation.html", T("Reverse polarity protection", "Verpolschutz")], ["dioden-applikation.html#schaltungen", T("Diode circuits", "Diodenschaltungen")], ["led-applikation.html", T("LED series resistor", "LED-Vorwiderstand"), "leds"], ["led-applikation.html#signalsaeule", T("Signal tower retrofit", "Signalsäulen-Retrofit"), "leds"]]) + "</ul></div>" +
+      '<div><h4>' + T("Applications", "Applikationen") + '</h4><ul>' + links([["dioden-applikation.html", T("Reverse polarity protection", "Verpolschutz")], ["dioden-applikation.html#schaltungen", T("Diode circuits", "Diodenschaltungen")], ["led-applikation.html", T("LED series resistor", "LED-Vorwiderstand"), "leds"], ["led-applikation.html#signalsaeule", T("Signal tower retrofit", "Signalsäulen-Retrofit"), "leds"], ["z-dioden-applikation.html", T("Overvoltage protection", "Überspannungsschutz"), "zdioden"]]) + "</ul></div>" +
       '<div><h4>' + T("Company", "Unternehmen") + '</h4><ul><li><a href="unternehmen.html">' + T("About us", "Über uns") + '</a></li><li><a href="unternehmen.html#fertigung">' + T("Manufacturing & testing", "Fertigung & Prüfung") + '</a></li><li><a href="unternehmen.html#ausbildung">' + T("Vocational training", "Ausbildung") + '</a></li><li><a href="technologie.html">' + T("Semiconductor technology", "Halbleitertechnik") + "</a></li></ul></div>" +
       "</div>" +
       '<div class="footer-bottom"><span>© ' + year + " " + COMPANY.name + ' · <span class="footer-rev">Rev. ' + rev() + "</span></span>" + T("<span>Certified to ISO 9001, all products RoHS compliant</span>", "<span>Zertifiziert nach ISO 9001, alle Produkte RoHS-konform</span>") + "</div>" +
