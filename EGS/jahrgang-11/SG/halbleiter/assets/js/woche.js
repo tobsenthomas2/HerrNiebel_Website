@@ -5,7 +5,7 @@
 
    Einstellungen in config.js:
      woche:  aktuelle Unterrichtswoche
-     themen: ab welcher Woche ein Thema erscheint, z. B. { leds: 2, transistoren: 3 }
+     themen: ab welcher Woche ein Thema erscheint, z. B. { leds: 2, zdioden: 3, transistoren: 4 }
              (Dioden und alles Unmarkierte sind immer sichtbar)
 
    Auszeichnung in den Seiten:
@@ -23,7 +23,7 @@
 (function () {
   "use strict";
   var CFG = window.LT_CONFIG || {};
-  var THEMEN = CFG.themen || { leds: 2, transistoren: 3 };
+  var THEMEN = CFG.themen || { leds: 2, zdioden: 3, transistoren: 4 };
   var cfgW = Math.max(1, parseInt(CFG.woche, 10) || 1);
   var urlW = parseInt(new URLSearchParams(location.search).get("w"), 10);
   var W = urlW >= 1 && urlW < cfgW ? urlW : cfgW;

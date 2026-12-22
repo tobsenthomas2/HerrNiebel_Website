@@ -2,7 +2,7 @@
 
 Firmenauftritt der fiktiven LUMIATECH Semiconductor GmbH zu Dioden und LEDs
 (Fach SG, Jahrgang 11, EGS). Die Website wächst mit dem Unterricht: Woche 1 nur Dioden,
-dann LEDs, später Transistoren (Einstellung `woche` in `config.js`). Reines HTML/CSS/JS, keine externen Abhängigkeiten,
+dann LEDs, danach Z-Dioden, später Transistoren (Einstellung `woche` in `config.js`). Reines HTML/CSS/JS, keine externen Abhängigkeiten,
 funktioniert auch offline und per Doppelklick auf `index.html`.
 
 ## Seiten
@@ -12,10 +12,10 @@ funktioniert auch offline und per Doppelklick auf `index.html`.
 | `index.html` | Startseite: umschaltbare Diode (Woche 1) bzw. LED, Produktlinien, Praxisfälle Signalsäule und Verpolschutz |
 | `technologie.html` | Leiter/Halbleiter/Nichtleiter, Dotierung, PN-Übergang |
 | `dioden.html` | BAY 44/45/46: Aufbau, Schaltzeichen, Polung, Kennlinie, Kenndaten, Datenblatt |
-| `z-dioden.html` | Z-Dioden LZX 55: Funktion, Zener-/Lawinen-Effekt, Schaltzeichen, Simulator, Vorwiderstand berechnen, Kenndaten, Typen, Datenblatt (Thema `zdioden`) |
 | `dioden-applikation.html` | Verpolschutz, Diode auswählen, Diodenschaltungen berechnen, Diode als Widerstand |
 | `leds.html` | L-7113: Vorteile, Aufbau, Lichtentstehung, Farben/Werkstoffe, Kennlinien, Kenndaten, Datenblätter |
 | `led-applikation.html` | Vorwiderstand, Arbeitspunkt grafisch, gemeinsamer Vorwiderstand, Signalsäulen-Konfigurator, Verpolung, Energie |
+| `z-dioden.html` | Z-Dioden LZX 55: Funktion, Zener-/Lawinen-Effekt, Schaltzeichen, Simulator, Vorwiderstand berechnen, Kenndaten, Typen, Datenblatt (Thema `zdioden`) |
 | `unternehmen.html` | Geschichte, Fertigung, Qualität, Ausbildung |
 | `standardtypen.html` | Standardtypen 1N4001 … 1N4007, Schottky 1N5817 … 1N5819, 3-W-Power-LED L-3W-WW (immer sichtbar; Datenblätter EN, verlinkt aus dem EBT-Blog „Watt auf Achse“) |
 | `downloads.html` | alle Datenblätter (PDF) und Applikationsschriften |
@@ -92,19 +92,20 @@ Die PDF-Datenblätter sind deutsch.
 
 ## Einstellung: Unterrichtswoche (die Website wächst mit)
 
-Zuerst gibt es nur Dioden, dann kommen LEDs dazu, später weitere Halbleiter wie Transistoren.
+Zuerst gibt es nur Dioden, dann kommen LEDs dazu, danach Z-Dioden, später Transistoren.
 In `assets/js/config.js`:
 
 ```js
 woche: 1,                              // vor jeder Stunde die aktuelle Woche eintragen
-themen: { leds: 2, zdioden: 2, transistoren: 3 },  // ab welcher Woche erscheint welches Thema?
+themen: { leds: 2, zdioden: 3, transistoren: 4 },  // ab welcher Woche erscheint welches Thema?
 ```
 
 | Woche (Standard) | sichtbar |
 |---|---|
 | 1 | Technologie, Dioden, Dioden-Applikation, Unternehmen, Downloads (nur Dioden) – Startseite mit Dioden-Hero |
-| 2 | zusätzlich LEDs: Produktseite, LED-Applikation, Signalsäule, LED-Datenblätter, LED-Hero; Z-Dioden: Produktseite mit Simulator, Datenblatt LZX 55 |
-| 3 | vorbereitet für Transistoren (Seiten folgen) |
+| 2 | zusätzlich LEDs: Produktseite, LED-Applikation, Signalsäule, LED-Datenblätter, LED-Hero |
+| 3 | zusätzlich Z-Dioden: Produktseite mit Simulator, Datenblatt LZX 55 |
+| 4 | vorbereitet für Transistoren (Seiten folgen) |
 
 Braucht ein Thema länger, nur die Zahl unter `themen` erhöhen. Einen früheren Stand zeigt der
 Link-Zusatz `?w=1` (z. B. für eine Parallelklasse); interne Links nehmen ihn mit. Mehr als in

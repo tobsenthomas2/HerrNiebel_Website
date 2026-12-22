@@ -36,8 +36,8 @@
  *   Braucht ein Thema länger, einfach die Zahl erhöhen.
  */
 window.LT_CONFIG = {
-  woche: 2,
-  themen: { leds: 2, zdioden: 2, transistoren: 3 },
+  woche: 3,
+  themen: { leds: 2, zdioden: 3, transistoren: 4 },
 
   messwerteAnzeigen: false,
   kiChat: {
