@@ -41,7 +41,7 @@ window.LT_CONFIG = {
 
   messwerteAnzeigen: false,
   kiChat: {
-    url: "https://app.ais-chat.schule/ua/learning-scenarios/554d2d0d-b615-486d-802b-0a0486584b10/dialog?inviteCode=3BHIYHY9",
+    url: "https://app.ais-chat.schule/ua/learning-scenarios/554d2d0d-b615-486d-802b-0a0486584b10/dialog?inviteCode=GN76MZIN",
     hinweisBeimLaden: true,
     hinweisSekunden: 10
   }
