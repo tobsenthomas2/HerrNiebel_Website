@@ -12,6 +12,7 @@ funktioniert auch offline und per Doppelklick auf `index.html`.
 | `index.html` | Startseite: umschaltbare Diode (Woche 1) bzw. LED, Produktlinien, Praxisfälle Signalsäule und Verpolschutz |
 | `technologie.html` | Leiter/Halbleiter/Nichtleiter, Dotierung, PN-Übergang |
 | `dioden.html` | BAY 44/45/46: Aufbau, Schaltzeichen, Polung, Kennlinie, Kenndaten, Datenblatt |
+| `z-dioden.html` | Z-Dioden LZX 55: Funktion, Zener-/Lawinen-Effekt, Schaltzeichen, Simulator, Vorwiderstand berechnen, Kenndaten, Typen, Datenblatt (Thema `zdioden`) |
 | `dioden-applikation.html` | Verpolschutz, Diode auswählen, Diodenschaltungen berechnen, Diode als Widerstand |
 | `leds.html` | L-7113: Vorteile, Aufbau, Lichtentstehung, Farben/Werkstoffe, Kennlinien, Kenndaten, Datenblätter |
 | `led-applikation.html` | Vorwiderstand, Arbeitspunkt grafisch, gemeinsamer Vorwiderstand, Signalsäulen-Konfigurator, Verpolung, Energie |
@@ -60,6 +61,7 @@ Eine Simulation wird mit einem Platzhalter eingebunden und das passende Skript i
 | `spektrum` | `sim-spektrum.js` | leds |
 | `vergleich` | `sim-vergleich.js` | leds |
 | `arbeitspunkt` | `sim-arbeitspunkt.js` | led-applikation |
+| `zdiode` | `sim-zdiode.js` | z-dioden |
 | `signalsaeule` | `sim-signalsaeule.js` | led-applikation |
 
 ## Sprache: Englisch als Standard, Deutsch auf Knopfdruck
@@ -95,13 +97,13 @@ In `assets/js/config.js`:
 
 ```js
 woche: 1,                              // vor jeder Stunde die aktuelle Woche eintragen
-themen: { leds: 2, transistoren: 3 },  // ab welcher Woche erscheint welches Thema?
+themen: { leds: 2, zdioden: 2, transistoren: 3 },  // ab welcher Woche erscheint welches Thema?
 ```
 
 | Woche (Standard) | sichtbar |
 |---|---|
 | 1 | Technologie, Dioden, Dioden-Applikation, Unternehmen, Downloads (nur Dioden) – Startseite mit Dioden-Hero |
-| 2 | zusätzlich LEDs: Produktseite, LED-Applikation, Signalsäule, LED-Datenblätter, LED-Hero |
+| 2 | zusätzlich LEDs: Produktseite, LED-Applikation, Signalsäule, LED-Datenblätter, LED-Hero; Z-Dioden: Produktseite mit Simulator, Datenblatt LZX 55 |
 | 3 | vorbereitet für Transistoren (Seiten folgen) |
 
 Braucht ein Thema länger, nur die Zahl unter `themen` erhöhen. Einen früheren Stand zeigt der
@@ -164,6 +166,7 @@ Der QR-Code wird im Browser aus dem Link erzeugt, es muss keine Bilddatei ausget
 ## Schaltpläne und Kennzeichnung
 
 Alle Schaltzeichen kommen aus `assets/js/symbols.js` (`LT.sym.diode`, `LT.sym.source`, …).
+Z-Diode: `LT.sym.diode({ …, zener: true })` – Kathodenstrich mit abgewinkeltem Ende zur Anodenseite.
 Kennbuchstaben: -G Quelle, -R Widerstand und Diode, -P LED/Meldeleuchte, -M Motor, -F Sicherung.
 Die Kennzeichnung steht links neben senkrechten und oberhalb von waagerechten Bauteilen.
 

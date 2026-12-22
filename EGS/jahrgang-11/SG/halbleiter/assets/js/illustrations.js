@@ -108,6 +108,37 @@
     return s + "</svg>";
   };
 
+  /** Z-Diode im Glasgehäuse DO-35 (LZX 55) – liegend, gleicher Maßstab wie DO-7 (1 mm ≈ 16,4 px) */
+  LT.artZener = function (o) {
+    o = o || {};
+    var id = "zd" + (++uid);
+    var s = '<svg class="art-diode" viewBox="0 0 520 190" role="img" aria-label="' + T("Zener diode in the DO-35 glass package with cathode band", "Z-Diode im Glasgehäuse DO-35 mit Kathodenring") + '">';
+    s += "<defs>" +
+      '<linearGradient id="' + id + 'g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7dcc0"/><stop offset=".25" stop-color="#fff4e8"/><stop offset=".6" stop-color="#efc39a"/><stop offset="1" stop-color="#d79a63"/></linearGradient>' +
+      '<linearGradient id="' + id + 'w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a7b0ba"/><stop offset=".45" stop-color="#eef1f4"/><stop offset="1" stop-color="#8b96a3"/></linearGradient>' +
+      '<linearGradient id="' + id + 's" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b08a4a"/><stop offset=".5" stop-color="#e4c78e"/><stop offset="1" stop-color="#94703a"/></linearGradient>' +
+      "</defs>";
+    s += '<rect x="20" y="92" width="210" height="6" rx="2" fill="url(#' + id + 'w)"/>';
+    s += '<rect x="290" y="92" width="210" height="6" rx="2" fill="url(#' + id + 'w)"/>';
+    // Glaskörper 4,2 mm × 1,9 mm
+    s += '<rect x="225" y="79" width="70" height="32" rx="9" fill="url(#' + id + 'g)" stroke="#b07a48" stroke-width="1.2"/>';
+    s += '<rect x="240" y="87" width="16" height="16" rx="2" fill="url(#' + id + 's)"/>';
+    s += '<rect x="264" y="87" width="16" height="16" rx="2" fill="url(#' + id + 's)"/>';
+    s += '<rect x="256" y="90" width="8" height="10" fill="#4b5563"/>';
+    // Kathodenring
+    s += '<rect x="228" y="79" width="9" height="32" fill="#17202b"/>';
+    s += '<path d="M230 84 h60" stroke="#fff" stroke-opacity=".75" stroke-width="2.5" stroke-linecap="round"/>';
+    if (o.dims !== false) {
+      s += dim(225, 50, 295, 50, T("4.2 max.", "4,2 max."));
+      s += '<line x1="225" y1="56" x2="225" y2="77" stroke="#6b7684"/><line x1="295" y1="56" x2="295" y2="77" stroke="#6b7684"/>';
+      s += dim(332, 79, 332, 111, T("Ø 1.9 max.", "Ø 1,9 max."));
+      s += '<line x1="297" y1="79" x2="340" y2="79" stroke="#6b7684" stroke-dasharray="3 3"/><line x1="297" y1="111" x2="340" y2="111" stroke="#6b7684" stroke-dasharray="3 3"/>';
+      s += '<path d="M232 115 L200 150" stroke="#17202b" stroke-width="1.2"/><text x="196" y="166" text-anchor="end" font-size="14" font-weight="650" fill="#17202b">' + T("Cathode band", "Kathodenring") + '</text>';
+      s += '<text x="22" y="80" font-size="14" font-weight="700" fill="#17202b">K</text><text x="498" y="80" text-anchor="end" font-size="14" font-weight="700" fill="#17202b">A</text>';
+    }
+    return s + "</svg>";
+  };
+
   /** Signalsäule – Zustände {red:true, green:false, blue:false} oder Helligkeit 0..1 */
   LT.artTower = function (o) {
     o = o || {};
@@ -143,6 +174,7 @@
       var t = n.getAttribute("data-art");
       if (t === "led") n.innerHTML = LT.artLED({ color: n.getAttribute("data-color") || "red", dims: n.getAttribute("data-dims") === "true", lit: n.getAttribute("data-lit") !== "false" });
       else if (t === "diode") n.innerHTML = LT.artDiode({ dims: n.getAttribute("data-dims") !== "false" });
+      else if (t === "zener") n.innerHTML = LT.artZener({ dims: n.getAttribute("data-dims") !== "false" });
       else if (t === "tower") n.innerHTML = LT.artTower({ states: JSON.parse(n.getAttribute("data-states") || '{"red":1,"green":1,"blue":1}') });
     });
   }

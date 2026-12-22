@@ -174,10 +174,10 @@
   /* ---------- fertige Schaltzeichen-Abbildungen ---------- */
   LT.artSymbol = function (o) {
     o = o || {};
-    var led = o.type === "led";
-    var s = '<svg class="art-sym" viewBox="0 0 240 130" role="img" aria-label="' + T("Circuit symbol of a " + (led ? "light-emitting diode" : "diode") + " with anode and cathode", "Schaltzeichen " + (led ? "Leuchtdiode" : "Diode") + " mit Anode und Kathode") + '">';
+    var led = o.type === "led", zener = o.type === "zener";
+    var s = '<svg class="art-sym" viewBox="0 0 240 130" role="img" aria-label="' + T("Circuit symbol of a " + (led ? "light-emitting diode" : zener ? "Zener diode" : "diode") + " with anode and cathode", "Schaltzeichen " + (led ? "Leuchtdiode" : zener ? "Z-Diode" : "Diode") + " mit Anode und Kathode") + '">';
     s += sym.wire("M20 74 H220");
-    s += sym.diode({ cx: 120, cy: 74, s: 44, dir: "right", led: led, lead: 0 });
+    s += sym.diode({ cx: 120, cy: 74, s: 44, dir: "right", led: led, zener: zener, lead: 0 });
     s += sym.bmk({ x: 120, y: 74, side: "top", gap: led ? 58 : 34, name: led ? "-P1" : "-R1" });
     s += '<text x="20" y="62" font-size="15" font-weight="700" fill="' + INK + '">A</text>';
     s += '<text x="220" y="62" text-anchor="end" font-size="15" font-weight="700" fill="' + INK + '">K</text>';
@@ -241,6 +241,7 @@
       var t = n.getAttribute("data-art");
       if (t === "sym-diode") n.innerHTML = LT.artSymbol({ type: "diode" });
       else if (t === "sym-led") n.innerHTML = LT.artSymbol({ type: "led" });
+      else if (t === "sym-zener") n.innerHTML = LT.artSymbol({ type: "zener" });
       else if (t === "sch-grund-led") n.innerHTML = schGrundLED();
       else if (t === "sch-beispiel") n.innerHTML = schBeispiel(n.getAttribute("data-variant") !== "rev");
       else if (t === "sch-verpol") n.innerHTML = schVerpol();

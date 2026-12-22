@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en" data-title-de="Z-Dioden | LUMIATECH Semiconductor">
+<html lang="en" data-seite="zdioden" data-title-de="Z-Dioden Serie LZX 55 | LUMIATECH Semiconductor">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Zener diodes | LUMIATECH Semiconductor</title>
-  <meta name="description" content="Zener diodes for voltage stabilisation: operating point, load line and power dissipation in the LUMIATECH lab simulator.">
+  <title>Zener diodes series LZX 55 | LUMIATECH Semiconductor</title>
+  <meta name="description" content="Zener diodes LZX 55 from 3.3 V to 10 V, 500 mW, DO-35: how they work, circuit symbol, simulator for the operating point, series resistor, ratings and data sheet.">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/css/site.css">
   <link rel="stylesheet" href="assets/css/products.css">
@@ -14,6 +14,7 @@
   <script defer src="assets/js/site.js"></script>
   <script defer src="assets/js/symbols.js"></script>
   <script defer src="assets/js/plot.js"></script>
+  <script defer src="assets/js/illustrations.js"></script>
   <script defer src="assets/js/sim-zdiode.js"></script>
 </head>
 <body>
@@ -21,20 +22,186 @@
 
   <main id="main">
     <div class="page-head">
-      <div class="container">
-        <nav class="crumbs" aria-label="Breadcrumb" data-de-aria-label="Brotkrumen"><a href="index.html"><span data-lang="en">Home</span><span data-lang="de">Start</span></a><span aria-hidden="true">/</span><span><span data-lang="en">Products</span><span data-lang="de">Produkte</span></span><span aria-hidden="true">/</span><span><span data-lang="en">Zener diodes</span><span data-lang="de">Z-Dioden</span></span></nav>
-        <h1><span data-lang="en">Zener diodes</span><span data-lang="de">Z-Dioden</span></h1>
-        <p class="lead"><span data-lang="en">Stable voltages with a single component: a Zener diode operated in the reverse direction keeps its voltage almost constant. Try out in our lab simulator how the operating point moves.</span><span data-lang="de">Stabile Spannungen mit einem einzigen Bauteil: Eine Z-Diode in Sperrrichtung hält ihre Spannung nahezu konstant. Probieren Sie im Labor-Simulator aus, wie sich der Arbeitspunkt verschiebt.</span></p>
+      <div class="container page-head__grid">
+        <div>
+          <nav class="crumbs" aria-label="Breadcrumb" data-de-aria-label="Brotkrumen"><a href="index.html"><span data-lang="en">Home</span><span data-lang="de">Start</span></a><span aria-hidden="true">/</span><span><span data-lang="en">Products</span><span data-lang="de">Produkte</span></span><span aria-hidden="true">/</span><span><span data-lang="en">Zener diodes</span><span data-lang="de">Z-Dioden</span></span></nav>
+          <h1><span data-lang="en">Zener diodes series LZX&nbsp;55</span><span data-lang="de">Z-Dioden Serie LZX&nbsp;55</span></h1>
+          <p class="lead"><span data-lang="en">Stable voltages with a single component: our Zener diodes in the DO-35 glass package stabilise voltages from 3.3 V to 10 V and limit overvoltages at inputs – with up to 500 mW power dissipation.</span><span data-lang="de">Stabile Spannungen mit einem einzigen Bauteil: Unsere Z-Dioden im Glasgehäuse DO-35 stabilisieren Spannungen von 3,3 V bis 10 V und begrenzen Überspannungen an Eingängen – mit bis zu 500 mW Verlustleistung.</span></p>
+          <div class="btn-row mt-2">
+            <a class="btn" href="datenblaetter/LUMIATECH_LZX55_Z-Dioden.pdf" download><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v10m0 0l-4-4m4 4l4-4M4 16h12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-lang="en">Data sheet LZX 55 (PDF)</span><span data-lang="de">Datenblatt LZX 55 (PDF)</span></a>
+            <a class="btn btn--ghost" href="#simulation"><span data-lang="en">To the simulator</span><span data-lang="de">Zum Simulator</span></a>
+          </div>
+        </div>
+        <div class="head-art"><div data-art="zener"></div></div>
       </div>
     </div>
 
     <div class="container section--tight">
-      <section id="simulation">
-        <h2><span data-lang="en">Z-diode with series resistor</span><span data-lang="de">Z-Diode mit Vorwiderstand</span></h2>
-        <p class="intro"><span data-lang="en">The operating point lies where the Zener characteristic and the load line of the series resistor intersect. Increase the input voltage step by step and watch the operating point move along the characteristic.</span><span data-lang="de">Der Arbeitspunkt liegt dort, wo sich die Z-Kennlinie und die Widerstandsgerade des Vorwiderstands schneiden. Erhöhen Sie die Eingangsspannung schrittweise und beobachten Sie, wie der Arbeitspunkt die Kennlinie entlangwandert.</span></p>
-        <div data-sim="zdiode" data-title="Z-diode lab: operating point" data-de-data-title="Z-Dioden-Labor: Arbeitspunkt" data-hint="Increase U&lt;sub&gt;b&lt;/sub&gt; and observe when the Z-diode breaks down. The dashed red curve marks P&lt;sub&gt;tot&lt;/sub&gt;." data-de-data-hint="Erhöhen Sie U&lt;sub&gt;b&lt;/sub&gt; und beobachten Sie, wann die Z-Diode durchbricht. Die rote Strichlinie markiert P&lt;sub&gt;tot&lt;/sub&gt;."></div>
-        <p class="table-note"><span data-lang="en">Reference arrows in the reverse direction, so U<sub>Z</sub> and I<sub>Z</sub> are positive. Typical characteristic at 25 °C: nominal value U<sub>Z</sub> at I<sub>Z</sub> = 5 mA, P<sub>tot</sub> = 500 mW. Above U<sub>Z</sub> the characteristic is not exactly vertical. Read off the operating point at the axes.</span><span data-lang="de">Zählpfeile in Sperrrichtung, U<sub>Z</sub> und I<sub>Z</sub> sind daher positiv. Typische Kennlinie bei 25 °C: Nennwert U<sub>Z</sub> bei I<sub>Z</sub> = 5 mA, P<sub>tot</sub> = 500 mW. Oberhalb von U<sub>Z</sub> verläuft die Kennlinie nicht ganz senkrecht. Den Arbeitspunkt an den Achsen ablesen.</span></p>
-      </section>
+      <div class="doc">
+        <aside class="toc" data-toc="#doc-body" aria-label="Table of contents" data-de-aria-label="Inhaltsverzeichnis"></aside>
+        <div class="doc__body" id="doc-body">
+
+          <section id="funktion" data-toc-label="How it works" data-de-data-toc-label="Funktion">
+            <h2><span data-lang="en">A diode that is allowed to break down</span><span data-lang="de">Eine Diode, die durchbrechen darf</span></h2>
+            <p class="intro"><span data-lang="en">A Zener diode (Z-diode) is a silicon diode with a heavily doped PN junction. In the forward direction it behaves like any silicon diode. In the reverse direction it breaks down at a precisely defined voltage, the Zener voltage U<sub>Z</sub> – and is not damaged as long as the current is limited.</span><span data-lang="de">Eine Z-Diode ist eine Silizium-Diode mit stark dotiertem PN-Übergang. In Durchlassrichtung verhält sie sich wie jede Si-Diode. In Sperrrichtung bricht sie bei einer genau festgelegten Spannung durch, der Z-Spannung U<sub>Z</sub> – und nimmt dabei keinen Schaden, solange der Strom begrenzt wird.</span></p>
+            <div class="grid grid-2 polung-cards">
+              <div class="tile">
+                <h3><span data-lang="en">Forward direction</span><span data-lang="de">Durchlassrichtung</span></h3>
+                <p><span data-lang="en"><span class="pol pol--plus">+</span> at the anode, <span class="pol pol--minus">–</span> at the cathode. Like a normal silicon diode, the Z-diode conducts from about 0.7 V.</span><span data-lang="de"><span class="pol pol--plus">+</span> an der Anode, <span class="pol pol--minus">–</span> an der Kathode. Wie eine normale Si-Diode leitet die Z-Diode ab etwa 0,7 V.</span></p>
+              </div>
+              <div class="tile">
+                <h3><span data-lang="en">Reverse direction – the operating range</span><span data-lang="de">Sperrrichtung – der Arbeitsbereich</span></h3>
+                <p><span data-lang="en"><span class="pol pol--minus">–</span> at the anode, <span class="pol pol--plus">+</span> at the cathode. Up to U<sub>Z</sub> it blocks. From U<sub>Z</sub> on, the current rises steeply while the voltage hardly changes – this is where the Z-diode is operated.</span><span data-lang="de"><span class="pol pol--minus">–</span> an der Anode, <span class="pol pol--plus">+</span> an der Kathode. Bis U<sub>Z</sub> sperrt sie. Ab U<sub>Z</sub> steigt der Strom steil an, während sich die Spannung kaum ändert – hier wird die Z-Diode betrieben.</span></p>
+              </div>
+            </div>
+            <h3 class="mt-3"><span data-lang="en">Typical applications</span><span data-lang="de">Typische Anwendungen</span></h3>
+            <ul>
+              <li><span data-lang="en"><strong>Voltage stabilisation:</strong> constant supply or reference voltage for sensors and control electronics</span><span data-lang="de"><strong>Spannungsstabilisierung:</strong> konstante Versorgungs- oder Referenzspannung für Sensoren und Steuerelektronik</span></li>
+              <li><span data-lang="en"><strong>Overvoltage protection:</strong> limits the voltage at inputs, e.g. of a microcontroller</span><span data-lang="de"><strong>Überspannungsschutz:</strong> begrenzt die Spannung an Eingängen, z. B. eines Mikrocontrollers</span></li>
+              <li><span data-lang="en"><strong>Voltage limiting:</strong> cuts off voltage peaks above U<sub>Z</sub></span><span data-lang="de"><strong>Spannungsbegrenzung:</strong> schneidet Spannungsspitzen oberhalb von U<sub>Z</sub> ab</span></li>
+            </ul>
+            <div class="note note--plain">
+              <div class="note__title"><span data-lang="en">Zener effect and avalanche effect</span><span data-lang="de">Zener-Effekt und Lawinen-Effekt</span></div>
+              <p><span data-lang="en">Below about 5 V, the breakdown is caused mainly by the <strong>Zener effect</strong>: U<sub>Z</sub> decreases slightly as the temperature rises (negative temperature coefficient). Above about 6 V, the <strong>avalanche effect</strong> dominates: U<sub>Z</sub> increases with temperature. Around 5 to 6 V both effects almost cancel each other out – these types are particularly temperature-stable.</span><span data-lang="de">Unterhalb von etwa 5 V entsteht der Durchbruch vor allem durch den <strong>Zener-Effekt</strong>: U<sub>Z</sub> sinkt bei steigender Temperatur leicht (negativer Temperaturkoeffizient). Oberhalb von etwa 6 V überwiegt der <strong>Lawinen-Effekt</strong>: U<sub>Z</sub> steigt mit der Temperatur. Zwischen 5 und 6 V heben sich beide Effekte nahezu auf – diese Typen sind besonders temperaturstabil.</span></p>
+            </div>
+          </section>
+
+          <section id="schaltzeichen" data-toc-label="Circuit symbol" data-de-data-toc-label="Schaltzeichen">
+            <h2><span data-lang="en">Circuit symbol and designation</span><span data-lang="de">Schaltzeichen und Kennzeichnung</span></h2>
+            <p class="intro"><span data-lang="en">The circuit symbol is that of a diode, but the cathode bar has a bent end. In the circuit the Z-diode is connected in the reverse direction: the cathode points towards plus.</span><span data-lang="de">Das Schaltzeichen ist das einer Diode, der Kathodenstrich hat jedoch ein abgewinkeltes Ende. In der Schaltung liegt die Z-Diode in Sperrrichtung: Die Kathode zeigt zum Pluspol.</span></p>
+            <div class="grid grid-2 mt-2">
+              <figure class="figure">
+                <div class="figure__frame center"><div data-art="sym-zener" class="sym-art"></div></div>
+                <figcaption><span data-lang="en">Circuit symbol according to DIN EN 60617: the line runs through the triangle, the cathode bar has a bent end. Reference designation -R1 according to DIN EN 81346-2.</span><span data-lang="de">Schaltzeichen nach DIN EN 60617: Die Leitung läuft durch das Dreieck, der Kathodenstrich hat ein abgewinkeltes Ende. Kennzeichnung -R1 nach DIN EN 81346-2.</span></figcaption>
+              </figure>
+              <figure class="figure">
+                <div class="figure__frame"><div data-art="zener"></div></div>
+                <figcaption><span data-lang="en">Component in the DO-35 glass package: the black band marks the cathode. Dimensions in mm.</span><span data-lang="de">Bauteil im Glasgehäuse DO-35: Der schwarze Ring kennzeichnet die Kathode. Maße in mm.</span></figcaption>
+              </figure>
+            </div>
+            <div class="note note--plain">
+              <div class="note__title"><span data-lang="en">Designation and type code</span><span data-lang="de">Kennzeichnung und Typenschlüssel</span></div>
+              <p><span data-lang="en">Like all diodes, Z-diodes carry the code letter <strong>-R</strong> according to DIN EN 81346-2, e.g. -R1. The type designation states the Zener voltage: in <strong>LZX55C5V1</strong> the “V” stands for the decimal point (5V1 = 5.1 V), the “C” for a tolerance of ±5 %.</span><span data-lang="de">Wie alle Dioden tragen Z-Dioden nach DIN EN 81346-2 den Kennbuchstaben <strong>-R</strong>, z. B. -R1. Die Typbezeichnung nennt die Z-Spannung: Bei <strong>LZX55C5V1</strong> steht das „V“ für das Komma (5V1 = 5,1 V), das „C“ für eine Toleranz von ±5 %.</span></p>
+            </div>
+          </section>
+
+          <section id="simulation" data-toc-label="Simulator" data-de-data-toc-label="Simulator">
+            <h2><span data-lang="en">Z-diode with series resistor</span><span data-lang="de">Z-Diode mit Vorwiderstand</span></h2>
+            <p class="intro"><span data-lang="en">The operating point lies where the Zener characteristic and the load line of the series resistor intersect. Increase the input voltage step by step and watch the operating point move along the characteristic.</span><span data-lang="de">Der Arbeitspunkt liegt dort, wo sich die Z-Kennlinie und die Widerstandsgerade des Vorwiderstands schneiden. Erhöhen Sie die Eingangsspannung schrittweise und beobachten Sie, wie der Arbeitspunkt die Kennlinie entlangwandert.</span></p>
+            <div data-sim="zdiode" data-title="Z-diode lab: operating point" data-de-data-title="Z-Dioden-Labor: Arbeitspunkt" data-hint="Increase U&lt;sub&gt;b&lt;/sub&gt; and observe when the Z-diode breaks down. The dashed red curve marks P&lt;sub&gt;tot&lt;/sub&gt;." data-de-data-hint="Erhöhen Sie U&lt;sub&gt;b&lt;/sub&gt; und beobachten Sie, wann die Z-Diode durchbricht. Die rote Strichlinie markiert P&lt;sub&gt;tot&lt;/sub&gt;."></div>
+            <p class="table-note"><span data-lang="en">Reference arrows in the reverse direction, so U<sub>Z</sub> and I<sub>Z</sub> are positive. Typical characteristic at 25 °C: nominal value U<sub>Z</sub> at I<sub>Z</sub> = 5 mA, P<sub>tot</sub> = 500 mW. Above U<sub>Z</sub> the characteristic is not exactly vertical. Read off the operating point at the axes.</span><span data-lang="de">Zählpfeile in Sperrrichtung, U<sub>Z</sub> und I<sub>Z</sub> sind daher positiv. Typische Kennlinie bei 25 °C: Nennwert U<sub>Z</sub> bei I<sub>Z</sub> = 5 mA, P<sub>tot</sub> = 500 mW. Oberhalb von U<sub>Z</sub> verläuft die Kennlinie nicht ganz senkrecht. Den Arbeitspunkt an den Achsen ablesen.</span></p>
+          </section>
+
+          <section id="berechnung" data-toc-label="Series resistor" data-de-data-toc-label="Vorwiderstand">
+            <h2><span data-lang="en">Calculating the series resistor</span><span data-lang="de">Vorwiderstand berechnen</span></h2>
+            <p class="intro"><span data-lang="en">The series resistor R<sub>V</sub> limits the Zener current. Dimension it so that the Z-diode works safely in the breakdown region: enough current for a stable voltage, but not so much that P<sub>tot</sub> is exceeded.</span><span data-lang="de">Der Vorwiderstand R<sub>V</sub> begrenzt den Z-Strom. Er wird so ausgelegt, dass die Z-Diode sicher im Durchbruchbereich arbeitet: genug Strom für eine stabile Spannung, aber nicht so viel, dass P<sub>tot</sub> überschritten wird.</span></p>
+            <div class="formula-list">
+              <div class="formula">U<sub>RV</sub> = U<sub>b</sub> − U<sub>Z</sub></div>
+              <div class="formula">I<sub>Z</sub> = U<sub>RV</sub> / R<sub>V</sub></div>
+              <div class="formula">P<sub>Z</sub> = U<sub>Z</sub> · I<sub>Z</sub> ≤ P<sub>tot</sub></div>
+            </div>
+            <ol class="steps mt-2">
+              <li><div><h3><span data-lang="en">Choose the Z-diode</span><span data-lang="de">Z-Diode wählen</span></h3><p><span data-lang="en">The required voltage determines the type: take U<sub>Z</sub> from the type table.</span><span data-lang="de">Die benötigte Spannung bestimmt den Typ: U<sub>Z</sub> aus der Typentabelle entnehmen.</span></p></div></li>
+              <li><div><h3><span data-lang="en">Choose the current</span><span data-lang="de">Strom festlegen</span></h3><p><span data-lang="en">I<sub>Z</sub> must lie between the test current I<sub>ZT</sub> = 5 mA (stable voltage) and I<sub>Z,max</sub> = P<sub>tot</sub> / U<sub>Z</sub>.</span><span data-lang="de">I<sub>Z</sub> muss zwischen dem Prüfstrom I<sub>ZT</sub> = 5 mA (stabile Spannung) und I<sub>Z,max</sub> = P<sub>tot</sub> / U<sub>Z</sub> liegen.</span></p></div></li>
+              <li><div><h3><span data-lang="en">Calculate R<sub>V</sub></span><span data-lang="de">R<sub>V</sub> berechnen</span></h3><p><span data-lang="en">R<sub>V</sub> = (U<sub>b</sub> − U<sub>Z</sub>) / I<sub>Z</sub>, then choose a standard value from the E12 series.</span><span data-lang="de">R<sub>V</sub> = (U<sub>b</sub> − U<sub>Z</sub>) / I<sub>Z</sub>, danach einen Normwert aus der E12-Reihe wählen.</span></p></div></li>
+              <li><div><h3><span data-lang="en">Check</span><span data-lang="de">Nachrechnen</span></h3><p><span data-lang="en">With the standard value, check the actual current, the power P<sub>Z</sub> of the Z-diode and the power in the resistor P<sub>RV</sub> = U<sub>RV</sub> · I<sub>Z</sub>.</span><span data-lang="de">Mit dem Normwert den tatsächlichen Strom, die Leistung P<sub>Z</sub> der Z-Diode und die Leistung im Widerstand P<sub>RV</sub> = U<sub>RV</sub> · I<sub>Z</sub> prüfen.</span></p></div></li>
+            </ol>
+
+            <h3 class="mt-3"><span data-lang="en">Worked example: reference voltage for a sensor</span><span data-lang="de">Rechenbeispiel: Referenzspannung für einen Sensor</span></h3>
+            <p><span data-lang="en">A sensor needs a stable 6.8 V from a 12 V supply. Chosen: LZX55C6V8 with I<sub>Z</sub> = 25 mA. According to the data sheet: I<sub>Z,max</sub> = 69 mA, P<sub>tot</sub> = 500 mW.</span><span data-lang="de">Ein Sensor braucht aus einer 12-V-Versorgung stabile 6,8 V. Gewählt: LZX55C6V8 mit I<sub>Z</sub> = 25 mA. Laut Datenblatt: I<sub>Z,max</sub> = 69 mA, P<sub>tot</sub> = 500 mW.</span></p>
+            <div class="calc">
+              <div class="row"><span><span data-lang="en">Voltage across the series resistor</span><span data-lang="de">Spannung am Vorwiderstand</span></span><span>U<sub>RV</sub><span data-lang="en"> = 12 V − 6.8 V = 5.2 V</span><span data-lang="de"> = 12 V − 6,8 V = 5,2 V</span></span></div>
+              <div class="row"><span><span data-lang="en">Calculated resistance</span><span data-lang="de">Rechnerischer Widerstand</span></span><span>R<sub>V</sub><span data-lang="en"> = 5.2 V / 0.025 A = 208 Ω</span><span data-lang="de"> = 5,2 V / 0,025 A = 208 Ω</span></span></div>
+              <div class="row"><span><span data-lang="en">E12 standard value</span><span data-lang="de">Normwert E12</span></span><span class="res">220 Ω</span></div>
+              <div class="row"><span><span data-lang="en">Current with standard value</span><span data-lang="de">Strom mit Normwert</span></span><span>I<sub>Z</sub><span data-lang="en"> = 5.2 V / 220 Ω ≈ 23.6 mA</span><span data-lang="de"> = 5,2 V / 220 Ω ≈ 23,6 mA</span> <span class="res">✓</span></span></div>
+              <div class="row"><span><span data-lang="en">Power of the Z-diode</span><span data-lang="de">Leistung der Z-Diode</span></span><span>P<sub>Z</sub><span data-lang="en"> = 6.8 V · 0.0236 A ≈ 0.16 W ≤ 0.5 W</span><span data-lang="de"> = 6,8 V · 0,0236 A ≈ 0,16 W ≤ 0,5 W</span> <span class="res">✓</span></span></div>
+              <div class="row"><span><span data-lang="en">Power in the resistor</span><span data-lang="de">Leistung im Widerstand</span></span><span>P<sub>RV</sub><span data-lang="en"> = 5.2 V · 0.0236 A ≈ 0.12 W</span><span data-lang="de"> = 5,2 V · 0,0236 A ≈ 0,12 W</span></span></div>
+              <div class="row"><span><span data-lang="en">Result</span><span data-lang="de">Ergebnis</span></span><span class="res"><span data-lang="en">220 Ω, 0.25 W</span><span data-lang="de">220 Ω, 0,25 W</span></span></div>
+            </div>
+            <div class="note">
+              <div class="note__title"><span data-lang="en">Practical tip: with a load</span><span data-lang="de">Praxistipp: mit Last</span></div>
+              <p><span data-lang="en">If a load is connected in parallel to the Z-diode, part of the current flows through the load. Dimension R<sub>V</sub> so that at least I<sub>ZT</sub> remains for the Z-diode at maximum load current – and so that P<sub>tot</sub> is not exceeded when the load is disconnected.</span><span data-lang="de">Hängt eine Last parallel zur Z-Diode, fließt ein Teil des Stroms durch die Last. R<sub>V</sub> so auslegen, dass bei größtem Laststrom noch mindestens I<sub>ZT</sub> für die Z-Diode übrig bleibt – und dass P<sub>tot</sub> nicht überschritten wird, wenn die Last abgeklemmt ist.</span></p>
+            </div>
+          </section>
+
+          <section id="kenndaten" data-toc-label="Ratings &amp; data sheet" data-de-data-toc-label="Kenndaten &amp; Datenblatt">
+            <h2><span data-lang="en">Ratings and data sheet</span><span data-lang="de">Kenndaten und Datenblatt</span></h2>
+            <p class="intro"><span data-lang="en">In the data sheet we distinguish between <strong>limit values</strong>, which must never be exceeded, and <strong>characteristics</strong>, which describe the typical behaviour.</span><span data-lang="de">Im Datenblatt unterscheiden wir <strong>Grenzwerte</strong>, die nie überschritten werden dürfen, und <strong>Kennwerte</strong>, die das typische Verhalten beschreiben.</span></p>
+            <div class="table-wrap">
+              <table class="spec">
+                <caption><span data-lang="en">Limit values at T<sub>amb</sub> = 25 °C, all types</span><span data-lang="de">Grenzwerte bei T<sub>amb</sub> = 25 °C, alle Typen</span></caption>
+                <thead><tr><th>Parameter</th><th><span data-lang="en">Symbol</span><span data-lang="de">Zeichen</span></th><th class="num"><span data-lang="en">Value</span><span data-lang="de">Wert</span></th><th><span data-lang="en">Unit</span><span data-lang="de">Einheit</span></th></tr></thead>
+                <tbody>
+                  <tr><td><span data-lang="en">Total power dissipation (leads 8 mm from the body at ambient temperature)</span><span data-lang="de">Gesamtverlustleistung (Drähte 8 mm vom Gehäuse auf Umgebungstemperatur)</span></td><td class="sym">P<sub>tot</sub></td><td class="num">500</td><td>mW</td></tr>
+                  <tr><td><span data-lang="en">Maximum Zener current</span><span data-lang="de">Maximaler Z-Strom</span></td><td class="sym">I<sub>Z,max</sub></td><td class="num"><span data-lang="en">see type table</span><span data-lang="de">siehe Typentabelle</span></td><td>mA</td></tr>
+                  <tr><td><span data-lang="en">Junction temperature</span><span data-lang="de">Sperrschichttemperatur</span></td><td class="sym">T<sub>j</sub></td><td class="num">175</td><td>°C</td></tr>
+                  <tr><td><span data-lang="en">Storage temperature</span><span data-lang="de">Lagertemperatur</span></td><td class="sym">T<sub>stg</sub></td><td class="num">−55 … +175</td><td>°C</td></tr>
+                  <tr><td><span data-lang="en">Thermal resistance junction to ambient</span><span data-lang="de">Wärmewiderstand Sperrschicht–Umgebung</span></td><td class="sym">R<sub>thJA</sub></td><td class="num">≤ 300</td><td>K/W</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="table-wrap mt-2">
+              <table class="spec">
+                <caption><span data-lang="en">Characteristics at T<sub>amb</sub> = 25 °C, all types</span><span data-lang="de">Kennwerte bei T<sub>amb</sub> = 25 °C, alle Typen</span></caption>
+                <thead><tr><th>Parameter</th><th><span data-lang="en">Condition</span><span data-lang="de">Bedingung</span></th><th><span data-lang="en">Symbol</span><span data-lang="de">Zeichen</span></th><th class="num"><span data-lang="en">Value</span><span data-lang="de">Wert</span></th></tr></thead>
+                <tbody>
+                  <tr><td><span data-lang="en">Test current for U<sub>Z</sub></span><span data-lang="de">Prüfstrom für U<sub>Z</sub></span></td><td>–</td><td class="sym">I<sub>ZT</sub></td><td class="num">5 mA</td></tr>
+                  <tr><td><span data-lang="en">Tolerance of the Zener voltage (code letter C)</span><span data-lang="de">Toleranz der Z-Spannung (Kennbuchstabe C)</span></td><td>I<sub>Z</sub> = I<sub>ZT</sub></td><td class="sym">–</td><td class="num">± 5 %</td></tr>
+                  <tr><td><span data-lang="en">Forward voltage</span><span data-lang="de">Durchlassspannung</span></td><td>I<sub>F</sub> = 100 mA</td><td class="sym">U<sub>F</sub></td><td class="num">≤ <span data-lang="en">1.0</span><span data-lang="de">1,0</span> V</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="table-wrap mt-2">
+              <table class="spec">
+                <caption><span data-lang="en">Type table: Zener voltage at I<sub>ZT</sub> = 5 mA, maximum Zener current and temperature coefficient</span><span data-lang="de">Typentabelle: Z-Spannung bei I<sub>ZT</sub> = 5 mA, maximaler Z-Strom und Temperaturkoeffizient</span></caption>
+                <thead><tr><th><span data-lang="en">Type</span><span data-lang="de">Typ</span></th><th class="num">U<sub>Z</sub> min. (V)</th><th class="num">U<sub>Z</sub> <span data-lang="en">nom.</span><span data-lang="de">nenn</span> (V)</th><th class="num">U<sub>Z</sub> max. (V)</th><th class="num">I<sub>Z,max</sub> (mA)</th><th class="num">α<sub>UZ</sub> typ. (%/K)</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>LZX55C3V3</strong></td><td class="num"><span data-lang="en">3.1</span><span data-lang="de">3,1</span></td><td class="num"><span data-lang="en">3.3</span><span data-lang="de">3,3</span></td><td class="num"><span data-lang="en">3.5</span><span data-lang="de">3,5</span></td><td class="num">142</td><td class="num"><span data-lang="en">−0.06</span><span data-lang="de">−0,06</span></td></tr>
+                  <tr><td><strong>LZX55C3V9</strong></td><td class="num"><span data-lang="en">3.7</span><span data-lang="de">3,7</span></td><td class="num"><span data-lang="en">3.9</span><span data-lang="de">3,9</span></td><td class="num"><span data-lang="en">4.1</span><span data-lang="de">4,1</span></td><td class="num">121</td><td class="num"><span data-lang="en">−0.05</span><span data-lang="de">−0,05</span></td></tr>
+                  <tr><td><strong>LZX55C4V7</strong></td><td class="num"><span data-lang="en">4.4</span><span data-lang="de">4,4</span></td><td class="num"><span data-lang="en">4.7</span><span data-lang="de">4,7</span></td><td class="num"><span data-lang="en">5.0</span><span data-lang="de">5,0</span></td><td class="num">100</td><td class="num"><span data-lang="en">−0.03</span><span data-lang="de">−0,03</span></td></tr>
+                  <tr><td><strong>LZX55C5V1</strong></td><td class="num"><span data-lang="en">4.8</span><span data-lang="de">4,8</span></td><td class="num"><span data-lang="en">5.1</span><span data-lang="de">5,1</span></td><td class="num"><span data-lang="en">5.4</span><span data-lang="de">5,4</span></td><td class="num">92</td><td class="num"><span data-lang="en">≈ 0</span><span data-lang="de">≈ 0</span></td></tr>
+                  <tr><td><strong>LZX55C5V6</strong></td><td class="num"><span data-lang="en">5.2</span><span data-lang="de">5,2</span></td><td class="num"><span data-lang="en">5.6</span><span data-lang="de">5,6</span></td><td class="num"><span data-lang="en">6.0</span><span data-lang="de">6,0</span></td><td class="num">83</td><td class="num"><span data-lang="en">+0.02</span><span data-lang="de">+0,02</span></td></tr>
+                  <tr><td><strong>LZX55C6V2</strong></td><td class="num"><span data-lang="en">5.8</span><span data-lang="de">5,8</span></td><td class="num"><span data-lang="en">6.2</span><span data-lang="de">6,2</span></td><td class="num"><span data-lang="en">6.6</span><span data-lang="de">6,6</span></td><td class="num">75</td><td class="num"><span data-lang="en">+0.04</span><span data-lang="de">+0,04</span></td></tr>
+                  <tr><td><strong>LZX55C6V8</strong></td><td class="num"><span data-lang="en">6.4</span><span data-lang="de">6,4</span></td><td class="num"><span data-lang="en">6.8</span><span data-lang="de">6,8</span></td><td class="num"><span data-lang="en">7.2</span><span data-lang="de">7,2</span></td><td class="num">69</td><td class="num"><span data-lang="en">+0.05</span><span data-lang="de">+0,05</span></td></tr>
+                  <tr><td><strong>LZX55C8V2</strong></td><td class="num"><span data-lang="en">7.7</span><span data-lang="de">7,7</span></td><td class="num"><span data-lang="en">8.2</span><span data-lang="de">8,2</span></td><td class="num"><span data-lang="en">8.7</span><span data-lang="de">8,7</span></td><td class="num">57</td><td class="num"><span data-lang="en">+0.06</span><span data-lang="de">+0,06</span></td></tr>
+                  <tr><td><strong>LZX55C10</strong></td><td class="num"><span data-lang="en">9.4</span><span data-lang="de">9,4</span></td><td class="num"><span data-lang="en">10.0</span><span data-lang="de">10,0</span></td><td class="num"><span data-lang="en">10.6</span><span data-lang="de">10,6</span></td><td class="num">47</td><td class="num"><span data-lang="en">+0.07</span><span data-lang="de">+0,07</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="table-note"><span data-lang="en">I<sub>Z,max</sub> = P<sub>tot</sub> / U<sub>Z,max</sub>, rounded down. α<sub>UZ</sub>: change of U<sub>Z</sub> per kelvin, negative = U<sub>Z</sub> falls with rising temperature.</span><span data-lang="de">I<sub>Z,max</sub> = P<sub>tot</sub> / U<sub>Z,max</sub>, abgerundet. α<sub>UZ</sub>: Änderung von U<sub>Z</sub> je Kelvin, negativ = U<sub>Z</sub> sinkt bei steigender Temperatur.</span></p>
+            <div class="dl-item">
+              <svg class="dl-item__icon" viewBox="0 0 56 64" aria-hidden="true"><path d="M4 2h34l14 14v46H4z" fill="#fff" stroke="#17202b" stroke-width="2"/><path d="M38 2v14h14" fill="none" stroke="#17202b" stroke-width="2"/><rect x="10" y="34" width="36" height="16" rx="2" fill="#c42b2b"/><text x="28" y="46" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">PDF</text></svg>
+              <div><h3><span data-lang="en">Data sheet LZX 55</span><span data-lang="de">Datenblatt LZX 55</span></h3><p><span data-lang="en">Limit values, characteristics, Zener characteristics and application circuit, 2 pages, in English with German terms</span><span data-lang="de">Grenzwerte, Kennwerte, Z-Kennlinien und Applikationsschaltung, 2 Seiten, englisch mit deutschen Fachbegriffen</span></p></div>
+              <a class="btn" href="datenblaetter/LUMIATECH_LZX55_Z-Dioden.pdf" download><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v10m0 0l-4-4m4 4l4-4M4 16h12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-lang="en">Download</span><span data-lang="de">Herunterladen</span></a>
+            </div>
+          </section>
+
+          <section id="bestellen" data-toc-label="Types &amp; ordering" data-de-data-toc-label="Typen &amp; Bestellung">
+            <h2><span data-lang="en">Types and ordering information</span><span data-lang="de">Typen und Bestellangaben</span></h2>
+            <div class="table-wrap">
+              <table class="spec">
+                <thead><tr><th><span data-lang="en">Type</span><span data-lang="de">Typ</span></th><th><span data-lang="en">Part number</span><span data-lang="de">Artikelnummer</span></th><th class="num">U<sub>Z</sub></th><th><span data-lang="en">Package</span><span data-lang="de">Gehäuse</span></th><th><span data-lang="en">Packaging</span><span data-lang="de">Verpackung</span></th></tr></thead>
+                <tbody>
+                  <tr><td><strong>LZX55C3V3</strong></td><td>LT-Z-3V3</td><td class="num"><span data-lang="en">3.3</span><span data-lang="de">3,3</span> V</td><td><span data-lang="en">DO-35, glass</span><span data-lang="de">DO-35, Glas</span></td><td><span data-lang="en">Tape, 5,000 pcs</span><span data-lang="de">Gurt, 5.000 Stück</span></td></tr>
+                  <tr><td><strong>LZX55C3V9</strong></td><td>LT-Z-3V9</td><td class="num"><span data-lang="en">3.9</span><span data-lang="de">3,9</span> V</td><td><span data-lang="en">DO-35, glass</span><span data-lang="de">DO-35, Glas</span></td><td><span data-lang="en">Tape, 5,000 pcs</span><span data-lang="de">Gurt, 5.000 Stück</span></td></tr>
+                  <tr><td><strong>LZX55C4V7</strong></td><td>LT-Z-4V7</td><td class="num"><span data-lang="en">4.7</span><span data-lang="de">4,7</span> V</td><td><span data-lang="en">DO-35, glass</span><span data-lang="de">DO-35, Glas</span></td><td><span data-lang="en">Tape, 5,000 pcs</span><span data-lang="de">Gurt, 5.000 Stück</span></td></tr>
+                  <tr><td><strong>LZX55C5V1</strong></td><td>LT-Z-5V1</td><td class="num"><span data-lang="en">5.1</span><span data-lang="de">5,1</span> V</td><td><span data-lang="en">DO-35, glass</span><span data-lang="de">DO-35, Glas</span></td><td><span data-lang="en">Tape, 5,000 pcs</span><span data-lang="de">Gurt, 5.000 Stück</span></td></tr>
+                  <tr><td><strong>LZX55C5V6</strong></td><td>LT-Z-5V6</td><td class="num"><span data-lang="en">5.6</span><span data-lang="de">5,6</span> V</td><td><span data-lang="en">DO-35, glass</span><span data-lang="de">DO-35, Glas</span></td><td><span data-lang="en">Tape, 5,000 pcs</span><span data-lang="de">Gurt, 5.000 Stück</span></td></tr>
+                  <tr><td><strong>LZX55C6V2</strong></td><td>LT-Z-6V2</td><td class="num"><span data-lang="en">6.2</span><span data-lang="de">6,2</span> V</td><td><span data-lang="en">DO-35, glass</span><span data-lang="de">DO-35, Glas</span></td><td><span data-lang="en">Tape, 5,000 pcs</span><span data-lang="de">Gurt, 5.000 Stück</span></td></tr>
+                  <tr><td><strong>LZX55C6V8</strong></td><td>LT-Z-6V8</td><td class="num"><span data-lang="en">6.8</span><span data-lang="de">6,8</span> V</td><td><span data-lang="en">DO-35, glass</span><span data-lang="de">DO-35, Glas</span></td><td><span data-lang="en">Tape, 5,000 pcs</span><span data-lang="de">Gurt, 5.000 Stück</span></td></tr>
+                  <tr><td><strong>LZX55C8V2</strong></td><td>LT-Z-8V2</td><td class="num"><span data-lang="en">8.2</span><span data-lang="de">8,2</span> V</td><td><span data-lang="en">DO-35, glass</span><span data-lang="de">DO-35, Glas</span></td><td><span data-lang="en">Tape, 5,000 pcs</span><span data-lang="de">Gurt, 5.000 Stück</span></td></tr>
+                  <tr><td><strong>LZX55C10</strong></td><td>LT-Z-10</td><td class="num"><span data-lang="en">10.0</span><span data-lang="de">10,0</span> V</td><td><span data-lang="en">DO-35, glass</span><span data-lang="de">DO-35, Glas</span></td><td><span data-lang="en">Tape, 5,000 pcs</span><span data-lang="de">Gurt, 5.000 Stück</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="grid grid-2 mt-2">
+              <a class="teaser" href="dioden.html"><strong><span data-lang="en">Silicon diodes BAY 44, BAY 45, BAY 46</span><span data-lang="de">Silizium-Dioden BAY 44, BAY 45, BAY 46</span></strong><span><span data-lang="en">Structure, polarity and characteristic curve of the silicon diode.</span><span data-lang="de">Aufbau, Polung und Kennlinie der Silizium-Diode.</span></span></a>
+              <a class="teaser" href="dioden-applikation.html#schaltungen"><strong><span data-lang="en">Application: calculating diode circuits</span><span data-lang="de">Applikation: Diodenschaltungen berechnen</span></strong><span><span data-lang="en">Does the diode conduct or block? With circuit check.</span><span data-lang="de">Leitet die Diode oder sperrt sie? Mit Schaltungs-Check.</span></span></a>
+            </div>
+          </section>
+
+        </div>
+      </div>
     </div>
   </main>
 

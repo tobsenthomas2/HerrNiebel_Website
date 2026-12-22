@@ -330,6 +330,12 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 2rem 0; }
   html:not(.t-leds) .grid--lines > .product .product__visual { border-bottom: 0; border-right: 1px solid var(--line); }
 }
 
+/* Weitere Produktkarte (z. B. Z-Dioden) als dritte Karte quer über die volle Breite */
+@media (min-width: 761px) {
+  .grid--lines > .product--wide { grid-column: 1 / -1; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); grid-template-rows: none; }
+  .grid--lines > .product--wide .product__visual { border-bottom: 0; border-right: 1px solid var(--line); }
+}
+
 /* Teaser-Liste mit Linie */
 .ruled { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--line); }
 .ruled li { border-bottom: 1px solid var(--line); padding: 1rem 0; margin: 0; display: grid; grid-template-columns: 44px 1fr; gap: 14px; }

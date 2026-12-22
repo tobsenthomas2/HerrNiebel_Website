@@ -31,12 +31,13 @@
  *
  * themen  (ab welcher Woche erscheint welches Thema?)
  *   leds:         LED-Produktseite, LED-Applikation, Signalsäule, LED-Datenblätter
+ *   zdioden:      Z-Dioden-Produktseite mit Simulation, Datenblatt LZX 55
  *   transistoren: vorbereitet – die Transistor-Seiten folgen noch
  *   Braucht ein Thema länger, einfach die Zahl erhöhen.
  */
 window.LT_CONFIG = {
   woche: 2,
-  themen: { leds: 2, transistoren: 3 },
+  themen: { leds: 2, zdioden: 2, transistoren: 3 },
 
   messwerteAnzeigen: false,
   kiChat: {
