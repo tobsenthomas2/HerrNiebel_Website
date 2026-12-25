@@ -19,10 +19,10 @@ Die Freitextaufgaben (Teil B) sind nicht enthalten.
 
 | Datei | Inhalt |
 |---|---|
-| `index.html` | Übersicht: Fehlerhinweis, Testkarten (aus `tests.js`), Bedienhinweise |
+| `index.html` | Übersicht: Bedienhinweise („So funktioniert es“), Fehlerhinweis, Testkarten (aus `tests.js`) |
 | `test.html` | Testseite, Aufruf `test.html?t=<Test-ID>`; mit `&ids=B-01,B-03` nur diese Aufgaben |
 | `assets/css/site.css` | Design-Tokens (EBT-Violett), Dark Mode, Druckansicht |
-| `assets/js/site.js` | Kopf, Fuß, Rechtslinks, Fehlerhinweis, Textauszeichnung, Notenschlüssel |
+| `assets/js/site.js` | Kopf, Fuß (mit KI-Hinweis), Rechtslinks, Fehlerhinweis, Textauszeichnung, Notenschlüssel |
 | `assets/js/questions.js` | Aufgabenpool `AP2.Q` und Themen `AP2.TOPICS` |
 | `assets/js/tests.js` | Testzusammenstellung `AP2.TESTS` |
 | `assets/js/hub.js` | erzeugt die Testkarten |

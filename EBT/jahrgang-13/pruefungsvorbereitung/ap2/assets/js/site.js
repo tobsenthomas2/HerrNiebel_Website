@@ -94,8 +94,7 @@
   AP2.errorNote = function () {
     return (
       '<div class="note warn" role="note"><span class="ico" aria-hidden="true">⚠️</span><div>' +
-      "<p><strong>Hinweis:</strong> Die Aufgaben wurden mit Unterstützung von KI erstellt und geprüft. " +
-      "Trotzdem können Fehler passieren.</p>" +
+      "<p><strong>Hinweis:</strong> Bei der Erstellung der Aufgaben können Fehler passieren.</p>" +
       "<p>Ist eine Frage nicht lösbar oder erscheint eine Lösung falsch, melden Sie das bitte Ihrer Lehrkraft " +
       'oder per E-Mail an <a href="mailto:' + AP2.MAIL + '">' + AP2.MAIL + "</a> – am besten mit der " +
       "<strong>Aufgaben-Nr.</strong> (z. B. „Nr. B-03“). Unter jeder ausgewerteten Aufgabe gibt es dafür den Link " +
