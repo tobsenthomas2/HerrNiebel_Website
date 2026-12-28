@@ -35,7 +35,7 @@
     var st = { Ub: 0, R: 100, Uz: 5.1 };
 
     LT.slider(ui.controls, {
-      label: T("Input voltage U<sub>b</sub>", "Eingangsspannung U<sub>b</sub>"), min: 0, max: 12, step: 0.1, value: st.Ub,
+      label: T("Input voltage U<sub>G1</sub>", "Eingangsspannung U<sub>G1</sub>"), min: 0, max: 12, step: 0.1, value: st.Ub,
       format: function (v) { return LT.num(v, 1) + " V"; },
       onInput: function (v) { st.Ub = v; update(); }
     });
@@ -57,8 +57,8 @@
     var txt = document.createElement("div");
     txt.className = "pn-explain";
     txt.innerHTML = T(
-      "<strong>How it works</strong><ul><li>The Z-diode -R1 is operated in the <b>reverse direction</b>: cathode towards plus.</li><li>Below U<sub>Z</sub> it blocks, practically no current flows.</li><li>From U<sub>Z</sub> on it breaks down and keeps its voltage almost constant – without damage, as long as the current is limited.</li><li>The series resistor -R2 limits the current I<sub>Z</sub> and takes up the difference U<sub>RV</sub> = U<sub>b</sub> − U<sub>Z</sub>.</li></ul>",
-      "<strong>So funktioniert’s</strong><ul><li>Die Z-Diode -R1 wird in <b>Sperrrichtung</b> betrieben: Kathode zum Pluspol.</li><li>Unterhalb von U<sub>Z</sub> sperrt sie, es fließt praktisch kein Strom.</li><li>Ab U<sub>Z</sub> bricht sie durch und hält ihre Spannung nahezu konstant – ohne Schaden, solange der Strom begrenzt ist.</li><li>Der Vorwiderstand -R2 begrenzt den Strom I<sub>Z</sub> und nimmt die Differenz U<sub>RV</sub> = U<sub>b</sub> − U<sub>Z</sub> auf.</li></ul>");
+      "<strong>How it works</strong><ul><li>The Z-diode -R1 is operated in the <b>reverse direction</b>: cathode towards plus.</li><li>Below U<sub>Z</sub> it blocks, practically no current flows.</li><li>From U<sub>Z</sub> on it breaks down and keeps its voltage almost constant – without damage, as long as the current is limited.</li><li>The series resistor -R2 limits the current I<sub>Z</sub> and takes up the difference U<sub>RV</sub> = U<sub>G1</sub> − U<sub>Z</sub>.</li></ul>",
+      "<strong>So funktioniert’s</strong><ul><li>Die Z-Diode -R1 wird in <b>Sperrrichtung</b> betrieben: Kathode zum Pluspol.</li><li>Unterhalb von U<sub>Z</sub> sperrt sie, es fließt praktisch kein Strom.</li><li>Ab U<sub>Z</sub> bricht sie durch und hält ihre Spannung nahezu konstant – ohne Schaden, solange der Strom begrenzt ist.</li><li>Der Vorwiderstand -R2 begrenzt den Strom I<sub>Z</sub> und nimmt die Differenz U<sub>RV</sub> = U<sub>G1</sub> − U<sub>Z</sub> auf.</li></ul>");
     ui.controls.appendChild(txt);
 
     var box = document.createElement("div");
@@ -90,7 +90,7 @@
       c.path(c.sample(function (u) { return iz(u, Uz) * 1e3; }, uP, uEnd, 20), { class: "series", stroke: VIO, "stroke-width": 2.8, "stroke-dasharray": "2 4" });
       c.text(c.sx(uEnd) + 6, c.sy(143), "Z-Diode", { class: "series-label", "text-anchor": "start" });
       if (Ub <= 0) return;
-      // Widerstandsgerade P1 (U_b | 0) – P2 (0 | U_b / R_V)
+      // Widerstandsgerade P1 (U_G1 | 0) – P2 (0 | U_G1 / R_V)
       c.path([[0, IK], [Ub, 0]], { stroke: "#17202b", "stroke-width": 2, fill: "none" });
       c.el("circle", { cx: c.sx(Ub), cy: c.sy(0), r: 5.5, fill: "#17202b" }, c.gOver);
       c.text(c.sx(Ub), c.sy(0) - 12, "P1", { "text-anchor": "middle", class: "series-label" });
@@ -111,7 +111,7 @@
 
     function drawCircuit(p) {
       var on = p.I > 0.0005;
-      var s = '<svg viewBox="0 0 520 280" role="img" aria-label="' + T("Circuit: voltage source -G1, series resistor -R2 and Z-diode -R1 in the reverse direction, with reference arrows for U b, U RV, U Z and I Z", "Schaltung: Spannungsquelle -G1, Vorwiderstand -R2 und Z-Diode -R1 in Sperrrichtung, mit Zählpfeilen für U b, U RV, U Z und I Z") + '">';
+      var s = '<svg viewBox="0 0 520 280" role="img" aria-label="' + T("Circuit: voltage source -G1, series resistor -R2 and Z-diode -R1 in the reverse direction, with reference arrows for U G1, U RV, U Z and I Z", "Schaltung: Spannungsquelle -G1, Vorwiderstand -R2 und Z-Diode -R1 in Sperrrichtung, mit Zählpfeilen für U G1, U RV, U Z und I Z") + '">';
       s += S.wire("M120 116 V50 H400 V230 H120 V164");
       if (on) s += '<path class="flow flow--cw" d="M120 140 V50 H400 V230 H120 Z" fill="none" stroke="#e0a100" stroke-width="3.5" stroke-dasharray="2 16" stroke-linecap="round"/>';
       s += S.source({ cx: 120, cy: 140, r: 24 });
@@ -121,11 +121,11 @@
       s += S.diode({ cx: 400, cy: 140, s: 38, dir: "up", zener: true, lead: 0, hl: on ? "#efe7fb" : null });
       s += S.bmk({ x: 400, y: 140, gap: 36, name: "-R1", value: "Z " + LT.num(st.Uz, 1) + " V" });
       s += '<text x="418" y="108" font-size="13" font-weight="750" fill="#17202b">K</text><text x="418" y="182" font-size="13" font-weight="750" fill="#17202b">A</text>';
-      s += S.arrow({ x1: 172, y1: 110, x2: 172, y2: 170, label: idx("U", "b"), lx: 184, ly: 146 });
+      s += S.arrow({ x1: 172, y1: 110, x2: 172, y2: 170, label: idx("U", "G1"), lx: 184, ly: 146 });
       s += S.arrow({ x1: 232, y1: 80, x2: 288, y2: 80, label: idx("U", "RV"), lx: 260, ly: 104, anchor: "middle" });
       s += S.arrow({ x1: 452, y1: 110, x2: 452, y2: 170, label: idx("U", "Z"), lx: 464, ly: 146 });
-      s += S.arrow({ x1: 400, y1: 62, x2: 400, y2: 96 });
-      s += '<text x="412" y="86" font-size="16" font-weight="700" fill="#c42b2b">' + idx("I", "Z") + "</text>";
+      s += S.arrow({ x1: 400, y1: 62, x2: 400, y2: 96, color: S.colI });
+      s += '<text x="412" y="86" font-size="16" font-weight="700" fill="' + S.colI + '">' + idx("I", "Z") + "</text>";
       if (show) {
         s += '<text x="464" y="166" font-size="12.5" font-weight="600" fill="#4a5563">' + LT.num(p.U, 2) + " V</text>";
         s += '<text x="412" y="102" font-size="12.5" font-weight="600" fill="#4a5563">' + LT.num(p.I * 1e3, 1) + " mA</text>";

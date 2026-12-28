@@ -77,8 +77,8 @@
         s += S.dot(330, 50) + S.dot(330, 230);
         s += S.diode({ cx: 330, cy: 140, s: 38, dir: "up", zener: true, lead: 0, hl: on ? "#efe7fb" : null });
         s += S.bmk({ x: 330, y: 140, gap: 36, name: "-R1", value: "5V6" });
-        s += S.arrow(i < -0.0005 ? { x1: 330, y1: 98, x2: 330, y2: 66 } : { x1: 330, y1: 64, x2: 330, y2: 98 });
-        s += '<text x="342" y="88" font-size="16" font-weight="700" fill="#c42b2b">' + (i < -0.0005 ? "I" + '<tspan baseline-shift="sub" font-size="72%">F</tspan>' : idx("I", "Z")) + "</text>";
+        s += S.arrow(i < -0.0005 ? { x1: 330, y1: 98, x2: 330, y2: 66, color: S.colI } : { x1: 330, y1: 64, x2: 330, y2: 98, color: S.colI });
+        s += '<text x="342" y="88" font-size="16" font-weight="700" fill="' + S.colI + '">' + (i < -0.0005 ? "I" + '<tspan baseline-shift="sub" font-size="72%">F</tspan>' : idx("I", "Z")) + "</text>";
       }
       s += '<rect x="440" y="34" width="92" height="212" rx="3" fill="' + (bad ? "#fdeaea" : "#fff") + '" stroke="' + (bad ? RED : INK) + '" stroke-width="2.5"/>';
       s += '<text x="486" y="24" text-anchor="middle" font-size="14" font-weight="750" fill="' + INK + '">-K1</text>';
@@ -118,7 +118,7 @@
       if (IL >= st.Ub / st.R) return 0;
       return solve(function (u) { return Z.iz(u, UZ) + IL - (st.Ub - u) / st.R; }, 0, st.Ub);
     }
-    LT.slider(ui.controls, { label: T("Input voltage U<sub>b</sub>", "Eingangsspannung U<sub>b</sub>"), min: 6, max: 16, step: 0.1, value: st.Ub, format: volt, onInput: function (v) { st.Ub = v; update(); } });
+    LT.slider(ui.controls, { label: T("Input voltage U<sub>G1</sub>", "Eingangsspannung U<sub>G1</sub>"), min: 6, max: 16, step: 0.1, value: st.Ub, format: volt, onInput: function (v) { st.Ub = v; update(); } });
     LT.slider(ui.controls, { label: T("Series resistor R<sub>V</sub>", "Vorwiderstand R<sub>V</sub>"), min: 50, max: 500, step: 10, value: st.R, format: function (v) { return v + " Ω"; }, onInput: function (v) { st.R = v; update(); } });
     LT.slider(ui.controls, { label: T("Load current I<sub>L</sub>", "Laststrom I<sub>L</sub>"), min: 0, max: 80, step: 1, value: st.IL, format: function (v) { return v ? v + " mA" : T("0 (load off)", "0 (Last ab)"); }, onInput: function (v) { st.IL = v; update(); } });
     var status = add(ui.controls), values = show ? add(ui.controls, "readout readout--list", "dl") : null;
@@ -166,11 +166,11 @@
       s += S.bmk({ x: 310, y: 150, gap: 36, name: "-R1", value: "5V1" });
       s += S.resistor({ cx: 470, cy: 150, len: 60, wid: 22, fill: il > 0 ? "#fff6cf" : "#fff" });
       s += S.bmk({ x: 470, y: 150, gap: 20, name: "-R3", value: T("Load", "Last") });
-      s += S.arrow({ x1: 172, y1: 110, x2: 172, y2: 170, label: idx("U", "b"), lx: 184, ly: 146 });
+      s += S.arrow({ x1: 172, y1: 110, x2: 172, y2: 170, label: idx("U", "G1"), lx: 184, ly: 146 });
       s += S.arrow({ x1: 184, y1: 80, x2: 236, y2: 80, label: idx("U", "RV"), lx: 210, ly: 104, anchor: "middle" });
-      s += S.arrow({ x1: 258, y1: 50, x2: 288, y2: 50 }) + '<text x="270" y="36" text-anchor="middle" font-size="16" font-weight="700" fill="#c42b2b">' + idx("I", "RV") + "</text>";
-      s += S.arrow({ x1: 310, y1: 68, x2: 310, y2: 104 }) + '<text x="322" y="94" font-size="16" font-weight="700" fill="#c42b2b">' + idx("I", "Z") + "</text>";
-      s += S.arrow({ x1: 380, y1: 50, x2: 416, y2: 50 }) + '<text x="398" y="36" text-anchor="middle" font-size="16" font-weight="700" fill="#c42b2b">' + idx("I", "L") + "</text>";
+      s += S.arrow({ x1: 258, y1: 50, x2: 288, y2: 50, color: S.colI }) + '<text x="270" y="36" text-anchor="middle" font-size="16" font-weight="700" fill="' + S.colI + '">' + idx("I", "RV") + "</text>";
+      s += S.arrow({ x1: 310, y1: 68, x2: 310, y2: 104, color: S.colI }) + '<text x="322" y="94" font-size="16" font-weight="700" fill="' + S.colI + '">' + idx("I", "Z") + "</text>";
+      s += S.arrow({ x1: 380, y1: 50, x2: 416, y2: 50, color: S.colI }) + '<text x="398" y="36" text-anchor="middle" font-size="16" font-weight="700" fill="' + S.colI + '">' + idx("I", "L") + "</text>";
       s += S.arrow({ x1: 504, y1: 120, x2: 504, y2: 180, label: idx("U", "L"), lx: 514, ly: 156 });
       box.innerHTML = s + "</svg>";
     }

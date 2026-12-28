@@ -1,7 +1,7 @@
 /* =========================================================================
    LUMIATECH – Retrofit-Konfigurator Signalsäule (rot, grün, blau)
    Platzhalter: <div data-sim="signalsaeule" data-title="…" data-hint="…"></div>
-   Jede Leuchte: LED der Serie L-7113 + Vorwiderstand (E12) an U_b.
+   Jede Leuchte: LED der Serie L-7113 + Vorwiderstand (E12) an U_G1.
    ========================================================================= */
 (function () {
   "use strict";

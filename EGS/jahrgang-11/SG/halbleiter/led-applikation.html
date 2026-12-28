@@ -43,8 +43,8 @@
               <div>
                 <p><span data-lang="en">The <strong>series resistor R<sub>V</sub></strong> (-R1 in the circuit diagram) is connected in series with the LED -P1. It limits the current to a value that the LED can withstand permanently and takes up the excess voltage.</span><span data-lang="de">Der <strong>Vorwiderstand R<sub>V</sub></strong> (im Schaltplan -R1) wird in Reihe zur LED -P1 geschaltet. Er begrenzt den Strom auf einen Wert, den die LED dauerhaft verträgt, und nimmt die überschüssige Spannung auf.</span></p>
                 <p><span data-lang="en">For the loop the following applies:</span><span data-lang="de">Für die Masche gilt:</span></p>
-                <div class="formula">U<sub>b</sub> = U<sub>RV</sub> + U<sub>F</sub></div>
-                <p><span data-lang="en">The same current I<sub>F</sub> flows through series resistor and LED. The voltage arrows each point from plus to minus, the current arrow in the conventional current direction.</span><span data-lang="de">Durch Vorwiderstand und LED fließt derselbe Strom I<sub>F</sub>. Die Spannungspfeile zeigen jeweils von Plus nach Minus, der Strompfeil in technischer Stromrichtung.</span></p>
+                <div class="formula">U<sub>G1</sub> = U<sub>RV</sub> + U<sub>F</sub></div>
+                <p><span data-lang="en">U<sub>G1</sub> is the voltage of the source -G1. In data sheets it is usually called operating voltage U<sub>b</sub>. The same current I<sub>F</sub> flows through series resistor and LED. The voltage arrows each point from plus to minus, the current arrow in the conventional current direction.</span><span data-lang="de">U<sub>G1</sub> ist die Spannung der Quelle -G1. In Datenblättern heißt sie meist Betriebsspannung U<sub>b</sub>. Durch Vorwiderstand und LED fließt derselbe Strom I<sub>F</sub>. Die Spannungspfeile zeigen jeweils von Plus nach Minus, der Strompfeil in technischer Stromrichtung.</span></p>
               </div>
               <figure class="figure">
                 <div class="figure__frame"><div data-art="sch-grund-led"></div></div>
@@ -57,7 +57,7 @@
             <h2><span data-lang="en">Calculating the series resistor</span><span data-lang="de">Vorwiderstand berechnen</span></h2>
             <p class="intro"><span data-lang="en">With three formulas and the data sheet, the series resistor is dimensioned in a few minutes.</span><span data-lang="de">Mit drei Formeln und dem Datenblatt ist der Vorwiderstand in wenigen Minuten ausgelegt.</span></p>
             <div class="formula-list">
-              <div class="formula">U<sub>RV</sub> = U<sub>b</sub> − U<sub>F</sub></div>
+              <div class="formula">U<sub>RV</sub> = U<sub>G1</sub> − U<sub>F</sub></div>
               <div class="formula">R<sub>V</sub> = U<sub>RV</sub> / I<sub>F</sub></div>
               <div class="formula">P<sub>RV</sub> = U<sub>RV</sub> · I<sub>F</sub></div>
             </div>
@@ -75,7 +75,7 @@
             </div>
 
             <h3 class="mt-3"><span data-lang="en">Worked example: green status indicator at 24 V</span><span data-lang="de">Rechenbeispiel: grüne Statusanzeige an 24 V</span></h3>
-            <p><span data-lang="en">An LED L-7113SGD (green) is to light up in a control cabinet at U<sub>b</sub> = 24 V DC with I<sub>F</sub> = 20 mA. According to the data sheet: U<sub>F</sub> = 2.2 V at 20 mA, I<sub>F,max</sub> = 25 mA.</span><span data-lang="de">Eine LED L-7113SGD (grün) soll in einem Schaltschrank an U<sub>b</sub> = 24 V DC mit I<sub>F</sub> = 20 mA leuchten. Laut Datenblatt: U<sub>F</sub> = 2,2 V bei 20 mA, I<sub>F,max</sub> = 25 mA.</span></p>
+            <p><span data-lang="en">An LED L-7113SGD (green) is to light up in a control cabinet at U<sub>G1</sub> = 24 V DC with I<sub>F</sub> = 20 mA. According to the data sheet: U<sub>F</sub> = 2.2 V at 20 mA, I<sub>F,max</sub> = 25 mA.</span><span data-lang="de">Eine LED L-7113SGD (grün) soll in einem Schaltschrank an U<sub>G1</sub> = 24 V DC mit I<sub>F</sub> = 20 mA leuchten. Laut Datenblatt: U<sub>F</sub> = 2,2 V bei 20 mA, I<sub>F,max</sub> = 25 mA.</span></p>
             <div class="calc">
               <div class="row"><span><span data-lang="en">Current permissible?</span><span data-lang="de">Strom zulässig?</span></span><span>20 mA ≤ 25 mA <span class="res">✓</span></span></div>
               <div class="row"><span><span data-lang="en">Voltage across the series resistor</span><span data-lang="de">Spannung am Vorwiderstand</span></span><span>U<sub>RV</sub><span data-lang="en"> = 24 V − 2.2 V = 21.8 V</span><span data-lang="de"> = 24 V − 2,2 V = 21,8 V</span></span></div>
@@ -95,8 +95,8 @@
             <h2><span data-lang="en">Determining the operating point graphically</span><span data-lang="de">Arbeitspunkt grafisch bestimmen</span></h2>
             <p class="intro"><span data-lang="en">The calculation assumes a fixed forward voltage. The real characteristic is more accurate: the operating point lies where the LED characteristic and the load line intersect.</span><span data-lang="de">Die Rechnung nimmt eine feste Durchlassspannung an. Genauer wird es mit der echten Kennlinie: Der Arbeitspunkt liegt dort, wo sich LED-Kennlinie und Widerstandsgerade schneiden.</span></p>
             <ol class="steps">
-              <li><div><h3><span data-lang="en">Plot P1: (U<sub>b</sub> | 0)</span><span data-lang="de">P1 eintragen: (U<sub>b</sub> | 0)</span></h3><p><span data-lang="en">If no current flows, the entire operating voltage is across the LED.</span><span data-lang="de">Fließt kein Strom, liegt die gesamte Betriebsspannung an der LED.</span></p></div></li>
-              <li><div><h3><span data-lang="en">Plot P2: (0 | U<sub>b</sub> / R<sub>V</sub>)</span><span data-lang="de">P2 eintragen: (0 | U<sub>b</sub> / R<sub>V</sub>)</span></h3><p><span data-lang="en">If the LED were bridged, the short-circuit current I<sub>K</sub> = U<sub>b</sub> / R<sub>V</sub> would flow.</span><span data-lang="de">Wäre die LED überbrückt, flösse der Kurzschlussstrom I<sub>K</sub> = U<sub>b</sub> / R<sub>V</sub>.</span></p></div></li>
+              <li><div><h3><span data-lang="en">Plot P1: (U<sub>G1</sub> | 0)</span><span data-lang="de">P1 eintragen: (U<sub>G1</sub> | 0)</span></h3><p><span data-lang="en">If no current flows, the entire operating voltage is across the LED.</span><span data-lang="de">Fließt kein Strom, liegt die gesamte Betriebsspannung an der LED.</span></p></div></li>
+              <li><div><h3><span data-lang="en">Plot P2: (0 | U<sub>G1</sub> / R<sub>V</sub>)</span><span data-lang="de">P2 eintragen: (0 | U<sub>G1</sub> / R<sub>V</sub>)</span></h3><p><span data-lang="en">If the LED were bridged, the short-circuit current I<sub>K</sub> = U<sub>G1</sub> / R<sub>V</sub> would flow.</span><span data-lang="de">Wäre die LED überbrückt, flösse der Kurzschlussstrom I<sub>K</sub> = U<sub>G1</sub> / R<sub>V</sub>.</span></p></div></li>
               <li><div><h3><span data-lang="en">Connect P1 and P2</span><span data-lang="de">P1 und P2 verbinden</span></h3><p><span data-lang="en">The connecting line is called the load line.</span><span data-lang="de">Die Verbindungslinie heißt Widerstandsgerade.</span></p></div></li>
               <li><div><h3><span data-lang="en">Read off the intersection</span><span data-lang="de">Schnittpunkt ablesen</span></h3><p><span data-lang="en">The intersection with the characteristic is the operating point. There you read off U<sub>F</sub> and I<sub>F</sub> – and compare I<sub>F</sub> with I<sub>F,max</sub>.</span><span data-lang="de">Der Schnittpunkt mit der Kennlinie ist der Arbeitspunkt. Dort lesen Sie U<sub>F</sub> und I<sub>F</sub> ab – und vergleichen I<sub>F</sub> mit I<sub>F,max</sub>.</span></p></div></li>
             </ol>
@@ -130,7 +130,7 @@
 
           <section id="energie" data-toc-label="Saving energy" data-de-data-toc-label="Energie sparen">
             <h2><span data-lang="en">How much energy you save</span><span data-lang="de">So viel Energie sparen Sie</span></h2>
-            <p class="intro"><span data-lang="en">You calculate the power of a light with P = U · I. For the LED light, the power of the series resistor is part of it. Therefore calculate with the entire operating voltage: P = U<sub>b</sub> · I<sub>F</sub>.</span><span data-lang="de">Die Leistung einer Leuchte berechnen Sie mit P = U · I. Bei der LED-Leuchte gehört die Leistung des Vorwiderstands dazu. Rechnen Sie deshalb mit der gesamten Betriebsspannung: P = U<sub>b</sub> · I<sub>F</sub>.</span></p>
+            <p class="intro"><span data-lang="en">You calculate the power of a light with P = U · I. For the LED light, the power of the series resistor is part of it. Therefore calculate with the entire operating voltage: P = U<sub>G1</sub> · I<sub>F</sub>.</span><span data-lang="de">Die Leistung einer Leuchte berechnen Sie mit P = U · I. Bei der LED-Leuchte gehört die Leistung des Vorwiderstands dazu. Rechnen Sie deshalb mit der gesamten Betriebsspannung: P = U<sub>G1</sub> · I<sub>F</sub>.</span></p>
             <div class="calc">
               <div class="row"><span><span data-lang="en">Incandescent lamp 24 V / 5 W</span><span data-lang="de">Glühlampe 24 V / 5 W</span></span><span>P = 5 W</span></div>
               <div class="row"><span><span data-lang="en">LED with 1.2 kΩ at 24 V</span><span data-lang="de">LED mit 1,2 kΩ an 24 V</span></span><span><span data-lang="en">P = 24 V · 0.0182 A ≈ 0.44 W</span><span data-lang="de">P = 24 V · 0,0182 A ≈ 0,44 W</span></span></div>

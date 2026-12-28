@@ -172,6 +172,8 @@ Alle Schaltzeichen kommen aus `assets/js/symbols.js` (`LT.sym.diode`, `LT.sym.so
 Z-Diode: `LT.sym.diode({ …, zener: true })` – Kathodenstrich mit abgewinkeltem Ende zur Anodenseite.
 Kennbuchstaben: -G Quelle, -R Widerstand und Diode, -P LED/Meldeleuchte, -M Motor, -F Sicherung.
 Die Kennzeichnung steht links neben senkrechten und oberhalb von waagerechten Bauteilen.
+Zählpfeile (`LT.sym.arrow`): Spannung blau (Standard, `LT.sym.colU`), Strom orange (`color: LT.sym.colI`) – wie auf den Arbeitsblättern.
+Die Quellenspannung heißt wie die Quelle: -G1 → U<sub>G1</sub>. In den PDF-Datenblättern steht dafür die allgemeine Betriebsspannung U<sub>b</sub>.
 
 ## Revisionsnummer in der Fußzeile (für die Lehrkraft)
 

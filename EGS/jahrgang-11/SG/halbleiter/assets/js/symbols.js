@@ -152,9 +152,11 @@
     return s;
   };
 
-  /** Zählpfeil (Spannung rot, Strom auf der Leitung) */
+  /** Zählpfeile: Spannung blau neben dem Bauteil, Strom orange auf der Leitung (color: sym.colI) – wie auf den Arbeitsblättern */
+  sym.colU = "#2e75b6";
+  sym.colI = "#c55a11";
   sym.arrow = function (o) {
-    var x1 = o.x1, y1 = o.y1, x2 = o.x2, y2 = o.y2, col = o.color || RED;
+    var x1 = o.x1, y1 = o.y1, x2 = o.x2, y2 = o.y2, col = o.color || sym.colU;
     var dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy), ux = dx / L, uy = dy / L, hd = 11;
     var bx = x2 - ux * hd, by = y2 - uy * hd;
     var s = '<line x1="' + f(x1) + '" y1="' + f(y1) + '" x2="' + f(bx) + '" y2="' + f(by) + '" stroke="' + col + '" stroke-width="2.5"/>';
@@ -187,19 +189,19 @@
 
   /** Grundschaltung LED mit Vorwiderstand und Zählpfeilen */
   function schGrundLED() {
-    var s = '<svg viewBox="0 0 440 330" role="img" aria-label="' + T('Basic circuit: voltage source -G1, series resistor -R1 and light-emitting diode -P1 in series, with reference arrows for U b, U RV, U F and I F', 'Grundschaltung: Spannungsquelle -G1, Vorwiderstand -R1 und Leuchtdiode -P1 in Reihe, mit Zählpfeilen für U b, U RV, U F und I F') + '">';
+    var s = '<svg viewBox="0 0 440 330" role="img" aria-label="' + T('Basic circuit: voltage source -G1, series resistor -R1 and light-emitting diode -P1 in series, with reference arrows for U G1, U RV, U F and I F', 'Grundschaltung: Spannungsquelle -G1, Vorwiderstand -R1 und Leuchtdiode -P1 in Reihe, mit Zählpfeilen für U G1, U RV, U F und I F') + '">';
     s += sym.wire("M120 141 V50 H320 V275 H120 V189");
     s += sym.source({ cx: 120, cy: 165 });
-    s += sym.bmk({ x: 120, y: 165, gap: 34, name: "-G1", value: "U<tspan baseline-shift='sub' font-size='72%'>b</tspan>" });
+    s += sym.bmk({ x: 120, y: 165, gap: 34, name: "-G1" });
     s += sym.resistor({ cx: 320, cy: 112 });
     s += sym.bmk({ x: 320, y: 112, name: "-R1", value: "R<tspan baseline-shift='sub' font-size='72%'>V</tspan>" });
     s += sym.diode({ cx: 320, cy: 205, s: 34, dir: "down", led: true, lead: 0 });
     s += sym.bmk({ x: 320, y: 205, gap: 28, name: "-P1" });
-    s += sym.arrow({ x1: 172, y1: 128, x2: 172, y2: 204, label: sym.idx("U", "b"), lx: 184, ly: 172 });
+    s += sym.arrow({ x1: 172, y1: 128, x2: 172, y2: 204, label: sym.idx("U", "G1"), lx: 184, ly: 172 });
     s += sym.arrow({ x1: 372, y1: 86, x2: 372, y2: 140, label: sym.idx("U", "RV"), lx: 384, ly: 118 });
     s += sym.arrow({ x1: 384, y1: 186, x2: 384, y2: 226, label: sym.idx("U", "F"), lx: 396, ly: 211 });
-    s += sym.arrow({ x1: 320, y1: 238, x2: 320, y2: 262 });
-    s += '<text x="300" y="258" text-anchor="end" font-size="16" font-weight="700" fill="' + RED + '">' + sym.idx("I", "F") + "</text>";
+    s += sym.arrow({ x1: 320, y1: 238, x2: 320, y2: 262, color: sym.colI });
+    s += '<text x="300" y="258" text-anchor="end" font-size="16" font-weight="700" fill="' + sym.colI + '">' + sym.idx("I", "F") + "</text>";
     return s + "</svg>";
   }
 
@@ -214,8 +216,8 @@
     s += sym.diode({ cx: 300, cy: 196, s: 34, dir: fwd ? "down" : "up", lead: 0 });
     s += sym.bmk({ x: 300, y: 196, gap: 28, name: "-R2", value: T("Si diode", "Si-Diode") });
     if (fwd) {
-      s += sym.arrow({ x1: 340, y1: 92, x2: 340, y2: 128, color: "#e0a100" });
-      s += '<text x="352" y="116" font-size="15" font-weight="700" fill="#8a6400">I</text>';
+      s += sym.arrow({ x1: 340, y1: 92, x2: 340, y2: 128, color: sym.colI });
+      s += '<text x="352" y="116" font-size="15" font-weight="700" fill="' + sym.colI + '">I</text>';
     } else {
       s += '<text x="342" y="116" font-size="14" font-weight="700" fill="#6b7684">I = 0</text>';
     }

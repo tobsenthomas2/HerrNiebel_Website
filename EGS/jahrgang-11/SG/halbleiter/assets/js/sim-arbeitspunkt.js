@@ -22,7 +22,7 @@
       { value: "all", label: T("All three", "Alle drei") }
     ], "red", function (v) { st.led = v; update(); });
     LT.slider(ui.controls, {
-      label: T("Operating voltage U<sub>b</sub>", "Betriebsspannung U<sub>b</sub>"), min: 3, max: 24, step: 0.5, value: st.Ub,
+      label: T("Operating voltage U<sub>G1</sub>", "Betriebsspannung U<sub>G1</sub>"), min: 3, max: 24, step: 0.5, value: st.Ub,
       format: function (v) { return LT.num(v, v % 1 ? 1 : 0) + " V"; },
       onInput: function (v) { st.Ub = v; update(); }
     });

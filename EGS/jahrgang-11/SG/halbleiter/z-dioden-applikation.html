@@ -81,7 +81,7 @@
             <p class="intro"><span data-lang="en">The load -R3 is connected in parallel with the Z-diode. If the input voltage or the load current fluctuates, the Z-diode compensates: it takes up more or less current and keeps the voltage nearly constant.</span><span data-lang="de">Die Last -R3 liegt parallel zur Z-Diode. Schwankt die Eingangsspannung oder der Laststrom, gleicht die Z-Diode das aus: Sie nimmt mehr oder weniger Strom auf und hält die Spannung nahezu konstant.</span></p>
             <div class="formula-list">
               <div class="formula">I<sub>RV</sub> = I<sub>Z</sub> + I<sub>L</sub></div>
-              <div class="formula">U<sub>RV</sub> = U<sub>b</sub> − U<sub>Z</sub></div>
+              <div class="formula">U<sub>RV</sub> = U<sub>G1</sub> − U<sub>Z</sub></div>
               <div class="formula">I<sub>RV</sub> = U<sub>RV</sub> / R<sub>V</sub></div>
             </div>
             <div class="mt-2" data-sim="zstabil" data-title="Stabilisation lab: supply under load" data-de-data-title="Stabilisierungs-Labor: Versorgung unter Last" data-hint="Change the load current. When does the stabilisation collapse? When is the Z-diode overloaded?" data-de-data-hint="Verändern Sie den Laststrom. Wann bricht die Stabilisierung zusammen? Wann wird die Z-Diode überlastet?"></div>
@@ -102,8 +102,8 @@
             <h2><span data-lang="en">Dimensioning step by step</span><span data-lang="de">Auslegung Schritt für Schritt</span></h2>
             <p class="intro"><span data-lang="en">Each of the two critical cases provides a limit for the series resistor. The standard value must lie in between.</span><span data-lang="de">Aus den beiden kritischen Fällen ergibt sich je eine Grenze für den Vorwiderstand. Der Normwert muss dazwischen liegen.</span></p>
             <div class="formula-list">
-              <div class="formula">R<sub>V,max</sub> = (U<sub>b,min</sub> − U<sub>Z</sub>) / (I<sub>ZT</sub> + I<sub>L,max</sub>)</div>
-              <div class="formula">R<sub>V,min</sub> = (U<sub>b,max</sub> − U<sub>Z</sub>) / I<sub>Z,max</sub></div>
+              <div class="formula">R<sub>V,max</sub> = (U<sub>G1,min</sub> − U<sub>Z</sub>) / (I<sub>ZT</sub> + I<sub>L,max</sub>)</div>
+              <div class="formula">R<sub>V,min</sub> = (U<sub>G1,max</sub> − U<sub>Z</sub>) / I<sub>Z,max</sub></div>
             </div>
             <ol class="steps mt-2">
               <li><div><h3><span data-lang="en">Collect the data</span><span data-lang="de">Daten zusammenstellen</span></h3><p><span data-lang="en">Range of the input voltage, largest load current and required voltage. Take I<sub>ZT</sub> and I<sub>Z,max</sub> from the data sheet.</span><span data-lang="de">Bereich der Eingangsspannung, größter Laststrom und benötigte Spannung. I<sub>ZT</sub> und I<sub>Z,max</sub> aus dem Datenblatt entnehmen.</span></p></div></li>
@@ -113,14 +113,14 @@
               <li><div><h3><span data-lang="en">Check the power</span><span data-lang="de">Leistungen prüfen</span></h3><p><span data-lang="en">Calculate P<sub>Z</sub> and P<sub>RV</sub> for the largest input voltage with the load disconnected.</span><span data-lang="de">P<sub>Z</sub> und P<sub>RV</sub> für die größte Eingangsspannung bei abgeklemmter Last berechnen.</span></p></div></li>
             </ol>
             <h3 class="mt-3"><span data-lang="en">Worked example: 8.2 V from a fluctuating 15 V supply</span><span data-lang="de">Rechenbeispiel: 8,2 V aus einer schwankenden 15-V-Versorgung</span></h3>
-            <p><span data-lang="en">Given: U<sub>b</sub> = 14 V … 16 V, I<sub>L</sub> = 0 … 20 mA. Chosen: LZX55C8V2 with I<sub>ZT</sub> = 5 mA and I<sub>Z,max</sub> = 57 mA.</span><span data-lang="de">Gegeben: U<sub>b</sub> = 14 V … 16 V, I<sub>L</sub> = 0 … 20 mA. Gewählt: LZX55C8V2 mit I<sub>ZT</sub> = 5 mA und I<sub>Z,max</sub> = 57 mA.</span></p>
+            <p><span data-lang="en">Given: U<sub>G1</sub> = 14 V … 16 V, I<sub>L</sub> = 0 … 20 mA. Chosen: LZX55C8V2 with I<sub>ZT</sub> = 5 mA and I<sub>Z,max</sub> = 57 mA.</span><span data-lang="de">Gegeben: U<sub>G1</sub> = 14 V … 16 V, I<sub>L</sub> = 0 … 20 mA. Gewählt: LZX55C8V2 mit I<sub>ZT</sub> = 5 mA und I<sub>Z,max</sub> = 57 mA.</span></p>
             <div class="calc">
               <div class="row"><span><span data-lang="en">Upper limit</span><span data-lang="de">Obere Grenze</span></span><span>R<sub>V,max</sub><span data-lang="en"> = (14 V − 8.2 V) / 0.025 A = 232 Ω</span><span data-lang="de"> = (14 V − 8,2 V) / 0,025 A = 232 Ω</span></span></div>
               <div class="row"><span><span data-lang="en">Lower limit</span><span data-lang="de">Untere Grenze</span></span><span>R<sub>V,min</sub><span data-lang="en"> = (16 V − 8.2 V) / 0.057 A ≈ 137 Ω</span><span data-lang="de"> = (16 V − 8,2 V) / 0,057 A ≈ 137 Ω</span></span></div>
               <div class="row"><span><span data-lang="en">E12 values in between</span><span data-lang="de">E12-Werte dazwischen</span></span><span>150 Ω, 180 Ω, 220 Ω</span></div>
               <div class="row"><span><span data-lang="en">Chosen, distance to both limits</span><span data-lang="de">Gewählt, Abstand zu beiden Grenzen</span></span><span><span class="res">180 Ω</span></span></div>
-              <div class="row"><span><span data-lang="en">Full load, U<sub>b</sub> = 14 V</span><span data-lang="de">Volle Last, U<sub>b</sub> = 14 V</span></span><span>I<sub>Z</sub><span data-lang="en"> = 5.8 V / 180 Ω − 20 mA ≈ 12.2 mA ≥ 5 mA</span><span data-lang="de"> = 5,8 V / 180 Ω − 20 mA ≈ 12,2 mA ≥ 5 mA</span> <span class="res">✓</span></span></div>
-              <div class="row"><span><span data-lang="en">Without load, U<sub>b</sub> = 16 V</span><span data-lang="de">Ohne Last, U<sub>b</sub> = 16 V</span></span><span>I<sub>Z</sub><span data-lang="en"> = 7.8 V / 180 Ω ≈ 43.3 mA ≤ 57 mA</span><span data-lang="de"> = 7,8 V / 180 Ω ≈ 43,3 mA ≤ 57 mA</span> <span class="res">✓</span></span></div>
+              <div class="row"><span><span data-lang="en">Full load, U<sub>G1</sub> = 14 V</span><span data-lang="de">Volle Last, U<sub>G1</sub> = 14 V</span></span><span>I<sub>Z</sub><span data-lang="en"> = 5.8 V / 180 Ω − 20 mA ≈ 12.2 mA ≥ 5 mA</span><span data-lang="de"> = 5,8 V / 180 Ω − 20 mA ≈ 12,2 mA ≥ 5 mA</span> <span class="res">✓</span></span></div>
+              <div class="row"><span><span data-lang="en">Without load, U<sub>G1</sub> = 16 V</span><span data-lang="de">Ohne Last, U<sub>G1</sub> = 16 V</span></span><span>I<sub>Z</sub><span data-lang="en"> = 7.8 V / 180 Ω ≈ 43.3 mA ≤ 57 mA</span><span data-lang="de"> = 7,8 V / 180 Ω ≈ 43,3 mA ≤ 57 mA</span> <span class="res">✓</span></span></div>
               <div class="row"><span><span data-lang="en">Power of the Z-diode</span><span data-lang="de">Leistung der Z-Diode</span></span><span>P<sub>Z</sub><span data-lang="en"> = 8.2 V · 0.0433 A ≈ 0.36 W ≤ 0.5 W</span><span data-lang="de"> = 8,2 V · 0,0433 A ≈ 0,36 W ≤ 0,5 W</span> <span class="res">✓</span></span></div>
               <div class="row"><span><span data-lang="en">Power in the resistor</span><span data-lang="de">Leistung im Widerstand</span></span><span>P<sub>RV</sub><span data-lang="en"> = 7.8 V · 0.0433 A ≈ 0.34 W → 0.5 W type</span><span data-lang="de"> = 7,8 V · 0,0433 A ≈ 0,34 W → 0,5-W-Typ</span></span></div>
             </div>
