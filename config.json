@@ -146,6 +146,19 @@
                 "Test"
               ],
               "badge": "Neu"
+            },
+            {
+              "id": "abschaltzeit",
+              "title": "Abschaltzeit: Leitungen und Schutzorgane",
+              "description": "Kennlinien-Prüfstand, Planspiel mit neun Aufträgen, Wissenstest und Tabellen.",
+              "icon": "⏱️",
+              "folder": "abschaltzeit",
+              "tags": [
+                "Simulation",
+                "Planspiel",
+                "Test"
+              ],
+              "badge": "Neu"
             }
           ]
         }

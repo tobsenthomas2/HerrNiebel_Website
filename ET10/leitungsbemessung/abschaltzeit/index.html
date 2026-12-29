@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Abschaltzeit: Leitungen und Schutzorgane</title>
+<meta name="description" content="Kennlinien-Prüfstand, Planspiel und Wissenstest zu Leitungen, Sicherungen und LS-Schaltern.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../../../vendor/fonts/syne.css">
+<link rel="stylesheet" href="../../../vendor/fonts/onest.css">
+<link rel="stylesheet" href="../../../vendor/fonts/jetbrains-mono.css">
+<style>
+/* Hallmark · shape: app screen · genre: modern-minimal · theme: Terrazzo (deal 3/3, seed sehr-technische-lernseite-elektroniker-e1e8·298c29ea·2026-12-28·r0)
+ * nav: top bar with four tabs · signature: the trip-curve bench with a device that really trips · states: empty, running, passed, failed, finished · terrazzo: stone, set to the light grey of a switch cabinet
+ * axes: light/geometric-sans/neutral · posture: restrained · contrast: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: R, the bench reorders on phones so the curve and the device come before the controls */
+:root {
+  color-scheme: light;
+  --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px;
+  --text-xs: 0.8125rem; --text-sm: 0.9rem; --text-md: 1rem; --text-lg: 1.2rem; --text-xl: 1.44rem; --text-2xl: 1.9rem;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --dur-micro: 120ms; --dur-short: 220ms;
+  --container: 1360px; --gutter: 40px;
+  --color-paper: oklch(85.5% 0.007 150); --color-paper-2: oklch(91% 0.005 150); --color-paper-3: oklch(77% 0.008 150);
+  --color-plate: oklch(99.3% 0.002 150); --color-ink: oklch(17% 0.008 160); --color-ink-2: oklch(30% 0.008 160); --color-muted: oklch(42% 0.01 160);
+  --color-rule: oklch(80% 0.008 150);
+  --color-accent: oklch(53% 0.17 34); --color-accent-soft: oklch(91% 0.04 40); --color-accent-ink: oklch(99.5% 0.003 82); --color-focus: oklch(45% 0.17 34);
+  --color-success: oklch(42% 0.11 150); --color-success-soft: oklch(92% 0.05 150); --color-error: oklch(48% 0.18 27); --color-error-soft: oklch(92% 0.04 27);
+  --k-rosa: oklch(80% 0.11 355); --k-braun: oklch(42% 0.07 50); --k-gruen: oklch(55% 0.14 150); --k-rot: oklch(54% 0.21 27); --k-schwarz: oklch(20% 0 0); --k-grau: oklch(62% 0.005 250);
+  --k-blau: oklch(48% 0.17 260); --k-violett: oklch(45% 0.17 305); --k-gelb: oklch(87% 0.17 95); --k-weiss: oklch(99% 0 0); --k-kupfer: oklch(60% 0.12 50); --k-silber: oklch(83% 0.008 250);
+  --font-display: "Syne", ui-sans-serif, system-ui, sans-serif; --font-body: "Onest", ui-sans-serif, system-ui, sans-serif; --font-code: "JetBrains Mono", ui-monospace, monospace;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+html { scrollbar-color: var(--color-muted) var(--color-paper); scroll-padding-top: 80px; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--color-paper); color: var(--color-ink); font: 400 var(--text-md)/1.5 var(--font-body); -webkit-font-smoothing: antialiased; caret-color: var(--color-accent); }
+sub { font-size: 0.72em; line-height: 0; }
+::selection { background: color-mix(in oklab, var(--color-accent) 25%, transparent); }
+:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; }
+h1, h2, h3 { margin: 0; font-family: var(--font-display); font-weight: 700; letter-spacing: -0.02em; line-height: 1.1; overflow-wrap: break-word; min-width: 0; text-wrap: balance; }
+h1 { font-size: var(--text-2xl); } h2 { font-size: var(--text-xl); } h3 { font-size: var(--text-lg); line-height: 1.2; }
+p { margin: 0; max-width: 65ch; text-wrap: pretty; }
+a { color: inherit; text-underline-offset: 0.16em; }
+button, input, select { font: inherit; color: inherit; }
+svg { display: block; }
+[hidden] { display: none !important; }
+.wrap { width: 100%; max-width: var(--container); margin-inline: auto; padding-inline: var(--gutter); }
+.code { font-family: var(--font-code); font-weight: 500; font-variant-numeric: tabular-nums; }
+.leise { color: var(--color-muted); }
+.klein { font-size: var(--text-sm); }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip { position: absolute; left: var(--space-md); top: -96px; z-index: 50; padding: var(--space-xs) var(--space-md); background: var(--color-ink); color: var(--color-plate); }
+.skip:focus { top: var(--space-xs); }
+
+/* Kopf */
+.kopf { position: sticky; top: 0; z-index: 20; background: var(--color-ink); color: var(--color-plate); }
+.kopf .wrap { display: flex; align-items: center; gap: var(--space-lg); min-height: 60px; }
+.marke { font: 700 var(--text-lg)/1 var(--font-display); letter-spacing: -0.02em; text-decoration: none; white-space: nowrap; }
+.zurueck { font-size: var(--text-sm); text-underline-offset: 3px; white-space: nowrap; }
+.kopf nav { display: flex; gap: var(--space-2xs); margin-left: auto; overflow-x: auto; scrollbar-width: none; }
+.kopf nav a { display: inline-flex; align-items: center; min-height: 60px; padding: 0 var(--space-md); text-decoration: none; white-space: nowrap; box-shadow: inset 0 0 0 transparent; }
+.kopf nav a:hover { background: var(--color-ink-2); }
+.kopf nav a[aria-current="page"] { box-shadow: inset 0 -5px 0 var(--color-accent); }
+.kopf :focus-visible { outline-color: var(--color-plate); outline-offset: -4px; }
+main { padding-block: var(--space-lg) var(--space-2xl); }
+.einstieg { display: grid; gap: var(--space-xs); margin-bottom: var(--space-lg); }
+
+/* Bausteine */
+.tafel { background: var(--color-plate); border: 2px solid var(--color-ink); }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 var(--space-md); border: 2px solid var(--color-ink); background: var(--color-plate); font-weight: 500; line-height: 1.2; text-align: center; cursor: pointer; transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out); }
+.btn:hover { background: var(--color-paper-2); }
+.btn:active { transform: translateY(1px); }
+.btn:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
+.btn--voll { background: var(--color-ink); color: var(--color-plate); }
+.btn--voll:hover { background: var(--color-ink-2); }
+.feld { display: grid; gap: var(--space-2xs); align-content: start; }
+.feld > label, .feld > .lab, legend { font-weight: 500; font-size: var(--text-sm); }
+.feld input, .feld select { width: 100%; min-height: 44px; padding: 0 var(--space-sm); border: 1px solid var(--color-ink); border-radius: 0; background: var(--color-plate); font-size: 16px; }
+.feld select { appearance: none; padding-right: 36px; background-image: linear-gradient(45deg, transparent 50%, var(--color-ink) 50%), linear-gradient(-45deg, transparent 50%, var(--color-ink) 50%); background-size: 7px 7px; background-position: right 18px center, right 11px center; background-repeat: no-repeat; }
+.feld input[type="range"] { padding: 0; border: 0; background: transparent; accent-color: var(--color-accent); }
+fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
+legend { padding: 0; margin-bottom: var(--space-2xs); }
+.seg { display: flex; flex-wrap: wrap; gap: 0; padding-left: 1px; }
+.seg span { position: relative; flex: 1 1 auto; margin-left: -1px; margin-bottom: -1px; }
+.seg input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.seg label { display: flex; align-items: center; justify-content: center; gap: var(--space-xs); min-height: 44px; padding: 0 var(--space-sm); border: 1px solid var(--color-ink); background: var(--color-plate); white-space: nowrap; }
+.seg input:hover + label { background: var(--color-paper-2); }
+.seg input:checked + label { background: var(--color-ink); color: var(--color-plate); }
+.seg input:focus-visible + label { outline: 3px solid var(--color-focus); outline-offset: 2px; position: relative; z-index: 2; }
+.chip { display: inline-block; flex: none; width: 16px; height: 16px; border: 1px solid var(--color-ink); border-radius: 50%; vertical-align: -2px; }
+dl { margin: 0; }
+.werte > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 var(--space-sm); padding: var(--space-xs) 0; border-top: 1px solid var(--color-rule); }
+.werte > div:first-child { border-top: 0; }
+.werte dt { color: var(--color-muted); font-size: var(--text-sm); } .werte dd { margin: 0; font-family: var(--font-code); font-weight: 500; font-size: var(--text-sm); }
+table { width: 100%; border-collapse: collapse; }
+th { text-align: left; font-weight: 500; font-size: var(--text-sm); }
+th, td { padding: var(--space-xs) var(--space-sm); border-top: 1px solid var(--color-rule); vertical-align: top; }
+thead th { border-top: 0; border-bottom: 2px solid var(--color-ink); }
+.rollen { overflow-x: auto; }
+
+/* Prüfstand */
+.stand { display: grid; grid-template-columns: 230px minmax(0, 1fr) 310px; }
+.stand > * { padding: var(--space-lg); min-width: 0; }
+.stand__kurve { padding-inline: var(--space-sm); border-inline: 2px solid var(--color-ink); display: grid; grid-template-rows: auto minmax(0, 1fr); }
+.stand__geraet { display: grid; gap: var(--space-md); align-content: start; background: var(--color-paper-2); }
+.stand__regler { display: grid; gap: var(--space-md); align-content: start; }
+.zwei { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-sm); }
+.strom { display: grid; grid-template-columns: minmax(0, 1fr) 108px; gap: var(--space-sm); align-items: center; }
+.schnell { display: grid; grid-template-columns: auto auto auto; gap: var(--space-xs); }
+.schnell .btn { padding: 0 var(--space-xs); border-width: 1px; font-size: var(--text-sm); }
+.urteil { min-height: 3lh; padding: 0 var(--space-sm) var(--space-sm); font-size: var(--text-lg); line-height: 1.35; font-weight: 500; max-width: none; }
+.kurve { width: 100%; height: 460px; }
+.stand .kurve { height: 100%; min-height: 460px; }
+.kurve text { font-family: var(--font-body); font-size: 13px; fill: var(--color-ink); }
+.kurve text { paint-order: stroke; stroke: var(--color-plate); stroke-width: 4px; stroke-linejoin: round; }
+.kurve .achse { fill: var(--color-muted); font-variant-numeric: tabular-nums; }
+.kurve .gitter { stroke: var(--color-rule); stroke-width: 1; } .kurve .fein { stroke: var(--color-paper-2); stroke-width: 1; }
+.kurve .band { fill: var(--color-accent); fill-opacity: 0.2; } .kurve .rand { fill: none; stroke: var(--color-accent); stroke-width: 2.5; }
+.kurve .linie { stroke: var(--color-ink); stroke-width: 1.5; } .kurve .linie--i { stroke-width: 3; } .kurve .linie--h { stroke-width: 1.5; }
+.kurve .punkt { fill: var(--color-ink); stroke: var(--color-plate); stroke-width: 2; } .kurve .aus { fill: var(--color-accent); }
+.kurve .fahne { fill: var(--color-plate); }
+.geraet { width: 100%; max-width: 180px; height: auto; margin-inline: auto; }
+.geraet text { font-family: var(--font-body); fill: var(--color-ink); }
+.geraet .hebel, .geraet .melder { transition: transform var(--dur-short) var(--ease-out); }
+.geraet[data-aus="1"] .hebel { transform: translateY(34px); }
+.geraet[data-aus="1"] .melder { transform: translateY(-14px); }
+.geraet[data-aus="1"] .ganz { opacity: 0; } .geraet[data-aus="0"] .kaputt { opacity: 0; }
+.ausloeser { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); font-size: var(--text-xs); text-align: center; border: 1px solid var(--color-ink); background: var(--color-plate); }
+.ausloeser span { padding: var(--space-xs) 2px; } .ausloeser span + span { border-left: 1px solid var(--color-ink); }
+.ausloeser .an { background: var(--color-accent); color: var(--color-accent-ink); }
+.protokoll { margin-top: var(--space-xl); display: grid; gap: var(--space-sm); }
+
+/* Planspiel */
+.spiel { display: grid; grid-template-columns: 270px minmax(0, 1fr); gap: var(--space-lg); align-items: start; }
+.liste { list-style: none; margin: 0; padding: 0; }
+.liste button { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-xs); align-items: center; width: 100%; min-height: 48px; padding: var(--space-xs) var(--space-sm); border: 0; border-top: 1px solid var(--color-rule); background: transparent; text-align: left; line-height: 1.25; cursor: pointer; }
+.liste li:first-child button { border-top: 0; }
+.liste button:hover { background: var(--color-paper-2); }
+.liste button[aria-current="true"] { background: var(--color-ink); color: var(--color-plate); }
+.liste button:focus-visible { outline-offset: -4px; }
+.spiel { grid-template-rows: auto 1fr; } #sp-feld { grid-column: 2; grid-row: 1 / span 2; }
+.team { padding: var(--space-md); display: grid; gap: var(--space-sm); }
+.punkte { font: 600 2.6rem/1 var(--font-body); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.auftrag { display: grid; }
+.auftrag > * { padding: var(--space-lg); min-width: 0; }
+.auftrag__daten { background: var(--color-paper-2); border-top: 2px solid var(--color-ink); }
+.auftrag .auftrag__daten { padding-block: var(--space-md); }
+.auftrag__daten .werte { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: var(--space-sm) var(--space-lg); }
+.auftrag__daten .werte > div { display: block; padding: 0; border: 0; } .auftrag__daten .werte dd { font-family: var(--font-body); font-size: var(--text-md); font-variant-numeric: tabular-nums; }
+.auftrag__text { display: grid; gap: var(--space-sm); align-content: start; }
+.auftrag__text p { font-size: 1.06rem; }
+.planung { border-top: 2px solid var(--color-ink); padding: var(--space-lg); display: grid; gap: var(--space-lg); }
+.va { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--space-xs); }
+.va span { position: relative; }
+.va input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.va label { display: grid; gap: var(--space-2xs); justify-items: center; padding: var(--space-xs); border: 1px solid var(--color-ink); font-weight: 500; font-size: var(--text-md); }
+.va svg { width: 100%; max-width: 110px; height: auto; }
+.va input:hover + label { background: var(--color-paper-2); }
+.va input:checked + label { box-shadow: inset 0 0 0 3px var(--color-accent); background: var(--color-accent-soft); }
+.va input:focus-visible + label { outline: 3px solid var(--color-focus); outline-offset: 2px; }
+.wahl { display: grid; grid-template-columns: 150px minmax(0, 1.5fr) minmax(0, 1.2fr) 130px; gap: var(--space-md); align-items: end; }
+.tat { display: flex; flex-wrap: wrap; gap: var(--space-sm); align-items: center; }
+.ergebnis { border-top: 2px solid var(--color-ink); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.ergebnis > * { padding: var(--space-lg); min-width: 0; display: grid; gap: var(--space-sm); align-content: start; }
+.ergebnis__kurve { border-left: 2px solid var(--color-ink); padding-inline: var(--space-sm); grid-template-rows: auto minmax(0, 1fr); } .ergebnis__kurve h3 { padding-inline: var(--space-sm); }
+.ergebnis .kurve { height: 100%; min-height: 380px; }
+.pruef { list-style: none; margin: 0; padding: 0; }
+.pruef li { display: grid; grid-template-columns: 82px minmax(0, 1fr); gap: 2px var(--space-sm); padding: var(--space-xs) 0; border-top: 1px solid var(--color-rule); }
+.pruef li:first-child { border-top: 0; }
+.pruef b { font-weight: 500; } .pruef small { grid-column: 2; font-size: var(--text-sm); color: var(--color-muted); }
+.marke-ok, .marke-nein, .marke-offen { align-self: start; padding: 0 var(--space-xs); font-size: var(--text-xs); font-weight: 500; text-align: center; }
+.marke-ok { background: var(--color-success-soft); color: var(--color-success); } .marke-nein { background: var(--color-error-soft); color: var(--color-error); } .marke-offen { background: var(--color-paper-2); color: var(--color-muted); }
+#sp-urteil { font-family: var(--font-body); font-weight: 600; letter-spacing: 0; }
+.warum { padding: var(--space-md); background: var(--color-success-soft); } .warum--nein { background: var(--color-error-soft); }
+
+/* Wissenstest */
+.test { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: var(--space-lg); align-items: start; }
+.frage { padding: var(--space-lg); display: grid; gap: var(--space-md); }
+.frage h2 { font-family: var(--font-body); font-weight: 500; letter-spacing: 0; font-size: 1.35rem; line-height: 1.35; max-width: 40ch; }
+.frage .kurve { height: 400px; }
+.antw { display: grid; gap: var(--space-xs); }
+.antw label { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: var(--space-sm); align-items: center; min-height: 48px; padding: var(--space-xs) var(--space-md); border: 1px solid var(--color-ink); cursor: pointer; }
+.antw label:hover { background: var(--color-paper-2); }
+.antw input { width: 20px; height: 20px; margin: 0; accent-color: var(--color-ink); }
+.antw label:has(input:checked) { box-shadow: inset 0 0 0 2px var(--color-ink); }
+.antw label:has(input:focus-visible) { outline: 3px solid var(--color-focus); outline-offset: 2px; } .antw input:focus-visible { outline: none; }
+.antw .richtig { background: var(--color-success-soft); } .antw .falsch { background: var(--color-error-soft); }
+.antw small { grid-column: 2; font-size: var(--text-sm); }
+.zahl { display: grid; grid-template-columns: 160px auto; gap: var(--space-sm); align-items: center; justify-content: start; }
+.zahl input { min-height: 48px; padding: 0 var(--space-md); border: 1px solid var(--color-ink); border-radius: 0; font: 500 1.2rem var(--font-code); width: 100%; background: var(--color-plate); }
+.frage .skizze { width: min(100%, 300px); height: auto; border: 1px solid var(--color-ink); }
+.farbfeld { width: 96px; height: 96px; border: 2px solid var(--color-ink); border-radius: 50%; }
+.stand-leiste { display: grid; gap: var(--space-md); padding: var(--space-lg); }
+.balken { height: 12px; background: var(--color-paper-2); border: 1px solid var(--color-ink); } .balken i { display: block; height: 100%; background: var(--color-accent); transform-origin: left; }
+
+/* Tabellen */
+.tab { display: grid; gap: var(--space-xl); }
+.tab section { padding: var(--space-lg); display: grid; gap: var(--space-md); align-content: start; }
+.tab td, .tab th { white-space: nowrap; } .tab td { font-family: var(--font-code); font-weight: 500; font-size: var(--text-sm); }
+.tab .text td:not(.code) { white-space: normal; font-family: var(--font-body); font-weight: 400; font-size: var(--text-md); }
+.iz th, .iz td { text-align: right; } .iz .ober .erst { text-align: center; } .iz .ober th { border-bottom: 0; } .iz .ober th:first-child { text-align: left; border-bottom: 2px solid var(--color-ink); vertical-align: bottom; } .iz td:first-child { text-align: left; } .iz .erst { border-left: 1px solid var(--color-rule); }
+.farben { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(13, minmax(0, 1fr)); border: 1px solid var(--color-ink); }
+.farben li { display: grid; text-align: center; font-size: var(--text-xs); } .farben li + li { border-left: 1px solid var(--color-ink); }
+.farben i { height: 72px; border-bottom: 1px solid var(--color-ink); } .farben b { font: 500 var(--text-sm)/1 var(--font-code); padding: var(--space-xs) 0 var(--space-2xs); } .farben span { padding-bottom: var(--space-xs); }
+.halb { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-xl); }
+.fuss { border-top: 2px solid var(--color-ink); padding-block: var(--space-lg) var(--space-xl); font-size: var(--text-sm); } .fuss .wrap { display: grid; gap: var(--space-xs); } .fuss p { max-width: 75ch; }
+
+@media (max-width: 900px) { .kopf nav a { padding: 0 var(--space-xs); } .kopf .wrap { gap: var(--space-md); } .ausloeser { font-size: 12px; letter-spacing: -0.01em; } }
+@media (max-width: 1150px) {
+  .stand { grid-template-columns: 210px minmax(0, 1fr); } .stand__kurve { border-right: 0; } .stand__regler { grid-column: 1 / -1; border-top: 2px solid var(--color-ink); grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-md) var(--space-lg); }
+  .spiel, .test { grid-template-columns: minmax(0, 1fr); } #sp-feld { grid-column: 1; grid-row: auto; } .team { order: 3; } .auftraege .liste { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); } .liste li:nth-child(-n+3) button { border-top: 0; }
+  .wahl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 720px) {
+  :root { --gutter: 16px; --text-2xl: 1.6rem; --space-lg: 16px; }
+  .kopf .wrap { flex-wrap: wrap; gap: 0; } .marke { padding: var(--space-sm) 0 0; } .zurueck { margin-left: auto; padding: var(--space-sm) 0 0; } .kopf nav { flex: 1 0 100%; } .kopf nav { margin-inline: calc(-1 * var(--gutter)); width: calc(100% + 2 * var(--gutter)); padding-inline: var(--space-2xs); } .kopf nav a { min-height: 46px; padding: 0 var(--space-sm); font-size: var(--text-sm); }
+  .stand { grid-template-columns: minmax(0, 1fr); } .stand__kurve { order: -1; border: 0; padding-inline: var(--space-2xs); } .stand__geraet { border-top: 2px solid var(--color-ink); grid-template-columns: 110px minmax(0, 1fr); align-items: start; } .stand__geraet .ausloeser { grid-column: 1 / -1; order: 3; }
+  .stand__regler { grid-template-columns: minmax(0, 1fr); }
+  .stand .kurve { height: 340px; min-height: 0; } .ergebnis .kurve, .frage .kurve { height: 320px; min-height: 0; }
+  .auftraege .liste { display: flex; overflow-x: auto; } .liste li { flex: none; } .liste li + li { border-left: 1px solid var(--color-rule); } .liste li button { border-top: 0; padding-inline: var(--space-sm); white-space: nowrap; }
+  .ergebnis, .halb { grid-template-columns: minmax(0, 1fr); } .auftrag__daten .werte { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ergebnis__kurve { border-left: 0; border-top: 2px solid var(--color-ink); }
+  .va { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .farben { grid-template-columns: repeat(5, minmax(0, 1fr)); } .farben li, .farben li + li { border-left: 0; outline: 1px solid var(--color-ink); }
+  th, td { padding-inline: var(--space-xs); } .iz th:first-child, .iz td:first-child { position: sticky; left: 0; background: var(--color-plate); }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+.abst { margin-top: var(--space-md); } #qu-form { display: grid; gap: var(--space-md); } .balken { margin-top: var(--space-xs); }
+.nb { white-space: nowrap; }
+.hn-legal { max-width: none; }
+</style>
+</head>
+<body>
+<a class="skip" href="#inhalt">Zum Inhalt</a>
+<header class="kopf"><div class="wrap">
+  <a class="marke" href="#pruefstand">Abschaltzeit</a><a class="zurueck" href="../../../index.html#/et10/leitungsbemessung">← Leitungsbemessung</a>
+  <nav aria-label="Bereiche"><a href="#pruefstand">Prüfstand</a><a href="#planspiel">Planspiel</a><a href="#wissenstest">Wissenstest</a><a href="#tabellen">Tabellen</a></nav>
+</div></header>
+<main id="inhalt" tabindex="-1"><div class="wrap">
+
+<section id="v-pruefstand">
+  <div class="einstieg"><h1>Wann schaltet das Schutzorgan ab?</h1><p>Strom einstellen, einschalten und die Kennlinie im Betrieb sehen.</p></div>
+  <div class="tafel stand">
+    <div class="stand__geraet">
+      <div id="ps-geraet"></div>
+      <div class="ausloeser" id="ps-ausloeser"></div>
+      <dl class="werte" id="ps-werte"></dl>
+    </div>
+    <div class="stand__kurve">
+      <p class="urteil" id="ps-urteil" aria-live="polite"></p>
+      <svg class="kurve" id="ps-kurve" role="img" aria-label="Strom-Zeit-Kennlinie mit Toleranzbereich"></svg>
+    </div>
+    <div class="stand__regler">
+      <fieldset><legend>Schutzorgan</legend><div class="seg" id="ps-typ"></div></fieldset>
+      <div class="feld"><label for="ps-in">Bemessungsstrom I<sub>n</sub></label><select id="ps-in"></select></div>
+      <div class="feld"><label for="ps-i">Prüfstrom in A</label><div class="strom"><input type="range" id="ps-regler" min="0" max="1000" step="1" aria-label="Prüfstrom einstellen"><input type="number" id="ps-i" min="4" max="3000" step="1" inputmode="decimal"></div></div>
+      <div class="schnell" id="ps-schnell" role="group" aria-label="Prüfströme wählen"></div>
+      <fieldset><legend>Leitung dahinter, 2 belastete Adern</legend><div class="zwei">
+        <div class="feld"><label for="ps-s">Querschnitt</label><select id="ps-s"></select></div>
+        <div class="feld"><label for="ps-va">Verlegeart</label><select id="ps-va"></select></div></div></fieldset>
+      <button class="btn btn--voll" type="button" id="ps-start">Strom einschalten</button>
+    </div>
+  </div>
+  <div class="protokoll" id="ps-protokoll" hidden><h2>Messprotokoll</h2><div class="rollen"><table><thead><tr><th>Schutzorgan</th><th>Strom</th><th>Ergebnis</th><th>Auslöser</th></tr></thead><tbody id="ps-zeilen"></tbody></table></div></div>
+</section>
+
+<section id="v-planspiel" hidden>
+  <div class="einstieg"><h1>Neun Aufträge, eine Abnahme</h1><p>Leitung und Schutzorgan planen, prüfen lassen, nachbessern. Jede Abnahme ohne Fehler bringt bis zu 100 Punkte.</p><p class="leise">Vorgaben für alle Aufträge: höchstens 3 % Spannungsfall und Abschaltung in 0,4 s. Das Schutzorgan muss die Leitung allein gegen Überlast und Kurzschluss schützen. Steckdosen bekommen zusätzlich einen RCD mit 30 mA.</p></div>
+  <div class="spiel">
+    <nav class="tafel auftraege" aria-label="Aufträge"><ol class="liste" id="sp-liste"></ol></nav>
+    <div class="tafel team"><div class="feld"><label for="sp-team">Team</label><input id="sp-team" type="text" maxlength="30" autocomplete="off" placeholder="Name eintragen"></div>
+        <div><span class="punkte" id="sp-punkte">0</span> <span class="leise">von 900 Punkten</span></div>
+        <button class="btn" type="button" id="sp-kopie">Ergebnis kopieren</button><button class="btn" type="button" id="sp-neu">Neu beginnen</button><p class="klein leise" id="sp-meldung" aria-live="polite"></p></div>
+    <div class="tafel" id="sp-feld">
+      <div class="auftrag"><div class="auftrag__text"><h2 id="sp-titel" tabindex="-1"></h2><p id="sp-text"></p></div><div class="auftrag__daten"><dl class="werte" id="sp-daten"></dl></div></div>
+      <form class="planung" id="sp-form">
+        <fieldset><legend>Verlegeart</legend><div class="va" id="sp-va"></div></fieldset>
+        <div class="wahl">
+          <fieldset><legend>Belastete Adern</legend><div class="seg" id="sp-ad"></div></fieldset>
+          <fieldset><legend>Querschnitt in mm²</legend><div class="seg" id="sp-s"></div></fieldset>
+          <fieldset><legend>Schutzorgan</legend><div class="seg" id="sp-typ"></div></fieldset>
+          <div class="feld"><label for="sp-in">Bemessungsstrom</label><select id="sp-in"></select></div>
+        </div>
+        <div class="tat"><button class="btn btn--voll" type="submit" id="sp-pruefen">Abnahme durchführen</button><button class="btn" type="button" id="sp-loesung" hidden>Lösung zeigen</button><span class="klein leise" id="sp-hinweis"></span></div>
+      </form>
+      <div class="ergebnis" id="sp-ergebnis" hidden>
+        <div><h3 id="sp-urteil" tabindex="-1"></h3><ul class="pruef" id="sp-pruef"></ul><p class="warum" id="sp-warum"></p><button class="btn btn--voll" type="button" id="sp-weiter">Nächster Auftrag</button></div>
+        <div class="ergebnis__kurve"><h3>Dein Schutzorgan im Betrieb</h3><svg class="kurve" id="sp-kurve" role="img" aria-label="Kennlinie des gewählten Schutzorgans mit den Strömen des Auftrags"></svg></div>
+      </div>
+    </div>
+  </div>
+  <p class="klein leise abst">Wertung: Jede nicht bestandene Abnahme kostet 20 Punkte, jede unnötige Querschnittsstufe 10 Punkte. Wer sich die Lösung zeigen lässt, bekommt für den Auftrag keine Punkte.</p>
+</section>
+
+<section id="v-wissenstest" hidden>
+  <div class="einstieg"><h1>Wissen testen</h1><p>Zu jeder Antwort gibt es sofort eine Begründung.</p></div>
+  <div class="test"><div class="tafel frage" id="qu-feld"></div>
+    <aside class="tafel stand-leiste"><div class="feld"><label for="qu-thema">Thema</label><select id="qu-thema"></select></div><div class="feld"><label for="qu-anzahl">Umfang</label><select id="qu-anzahl"><option value="10">Kurztest, max. 10</option><option value="99">Alle Fragen</option></select></div><button class="btn" type="button" id="qu-neu">Neuen Test starten</button><div><p id="qu-stand"></p><div class="balken"><i id="qu-balken"></i></div></div></aside></div>
+</section>
+
+<section id="v-tabellen" hidden>
+  <div class="einstieg"><h1>Tabellen zum Nachschlagen</h1><p>Mit diesen Werten rechnen Prüfstand und Planspiel.</p></div>
+  <div class="tab">
+    <section class="tafel"><h2>Strombelastbarkeit in A</h2><p>Kupfer, PVC 70 °C, Umgebung 25 °C. Je Verlegeart stehen die Werte für 2 und 3 belastete Adern.</p><div class="rollen"><table class="iz" id="ta-iz"></table></div><p class="klein leise">Bei 30 °C Umgebung, dem Bezugswert der Norm, sind die Werte rund 6 % kleiner. Bei Häufung im Rohr oder Kanal: Faktor 0,80 für zwei und 0,70 für drei Stromkreise.</p></section>
+    <section class="tafel"><h2>Kennfarben der Schmelzeinsätze</h2><ul class="farben" id="ta-farben"></ul><p class="klein leise">32 A ist je nach Hersteller violett oder schwarz, 40 A ist schwarz.</p></section>
+    <div class="halb">
+      <section class="tafel"><h2>LS-Schalter</h2><div class="rollen"><table id="ta-ls"></table></div><p class="klein leise">Angaben als Vielfache des Bemessungsstroms.</p></section>
+      <section class="tafel"><h2>Schmelzsicherung gG</h2><div class="rollen"><table id="ta-gg"></table></div><p class="klein leise">Grenzwerte in A, zwischen denen die Kennlinie liegen muss.</p></section>
+    </div>
+    <div class="halb">
+      <section class="tafel text"><h2>Betriebsklassen</h2><div class="rollen"><table class="text"><thead><tr><th>Klasse</th><th>Bereich</th><th>Schützt</th></tr></thead><tbody><tr><td>gG</td><td>ganz</td><td>Kabel und Leitungen, allgemein</td></tr><tr><td>gTr</td><td>ganz</td><td>Transformatoren</td></tr><tr><td>gR</td><td>ganz</td><td>Halbleiter</td></tr><tr><td>gB</td><td>ganz</td><td>Bergbauanlagen</td></tr><tr><td>aM</td><td>teil</td><td>Motorstromkreise und Schaltgeräte</td></tr><tr><td>aR</td><td>teil</td><td>Halbleiter</td></tr></tbody></table></div></section>
+      <section class="tafel text"><h2>Rechenwege</h2><div class="rollen"><table class="text"><tbody><tr><th scope="row">Überlast</th><td><code class="code">I<sub>b</sub> ≤ I<sub>n</sub> ≤ I<sub>z</sub> · f</code></td></tr><tr><th scope="row">Auslöseregel</th><td><code class="code">I<sub>2</sub> ≤ 1,45 · I<sub>z</sub> · f</code></td></tr><tr><th scope="row">Spannungsfall Wechselstrom</th><td><code class="code">ΔU = 2 · l · I / (κ · S)</code></td></tr><tr><th scope="row">Spannungsfall Drehstrom</th><td><code class="code">ΔU = √3 · l · I / (κ · S)</code></td></tr><tr><th scope="row">Kurzschlussstrom am Ende</th><td><code class="code">I<sub>k</sub> = 0,95 · 230 V / (Z<sub>v</sub> + 1,24 · 2 · l / (κ · S))</code></td></tr><tr><th scope="row">Abschaltung</th><td><code class="code">I<sub>k</sub> ≥ I<sub>a</sub> bei 0,4 s</code></td></tr></tbody></table></div><p class="klein leise">κ = 56 m/(Ω · mm²), cos φ = 1. I<sub>b</sub> Betriebsstrom, f Häufungsfaktor, Z<sub>v</sub> Schleifenimpedanz am Verteiler, I<sub>a</sub> Abschaltstrom, I<sub>2</sub> großer Prüfstrom.</p><p class="klein leise">LS-Schalter B, C und D lösen bei 1,45 · I<sub>n</sub> sicher aus und erfüllen die Auslöseregel, sobald <span class="nb">I<sub>n</sub> ≤ I<sub>z</sub> · f</span> ist. Schmelzsicherungen gG lösen erst bei 1,6 · I<sub>n</sub> sicher aus. Deshalb ist für gG manchmal nur die nächstkleinere Sicherung erlaubt.</p><p class="klein leise">0,4 s gelten im TN-System bei 230 V für Endstromkreise bis 32 A, mit Steckdosen bis 63 A. Gerechnet wird der Fehler zwischen Außenleiter und Schutzleiter. Die Erwärmung der Leitung im Kurzschluss (I²t ≤ k² · S²) prüft das Modell nicht.</p></section>
+    </div>
+  </div>
+</section>
+</div></main>
+<footer class="fuss"><div class="wrap"><p>Lernmodell für den Unterricht. Die Kennlinien sind Näherungen innerhalb der genormten Grenzen, unter 0,1&nbsp;s nur grob. Echte Kennlinien und andere Diagramme, auch das im Skript, verlaufen etwas anders. Für echte Anlagen gelten Normen und Herstellerdaten.</p><p>Strombelastbarkeit nach DIN VDE 0298-4 wie im Tabellenbuch (Kupfer, PVC, 25 °C). Kennwerte der LS-Schalter nach DIN EN 60898-1, Grenzwerte der Schmelzsicherungen gG nach DIN EN 60269-1.</p><p>Diese Seite enthält mit KI erstellte Inhalte. Trotz sorgfältiger Prüfung können Fehler enthalten sein. Hinweise bitte gern per E-Mail an <a href="mailto:kontakt@herrniebel.de?subject=Fehler%20melden%3A%20Abschaltzeit">kontakt@herrniebel.de</a>.</p></div></footer>
+<style>@media print{.hn-legal{display:none!important}}</style>
+<p class="hn-legal" style="margin:0;padding:10px 12px;text-align:center;font:12px/1.4 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;opacity:.8;position:relative;z-index:1;clear:both"><a href="../../../impressum.html" style="color:inherit;text-decoration:underline">Impressum</a> · <a href="../../../datenschutz.html" style="color:inherit;text-decoration:underline">Datenschutz</a></p>
+<script>
+{
+/* ---------- Fachdaten und Rechenmodell (ohne Oberfläche, einzeln testbar) ---------- */
+const VA = ['A1', 'A2', 'B1', 'B2', 'C', 'E'];
+const QS = [1.5, 2.5, 4, 6, 10, 16];
+/* Strombelastbarkeit Iz in A: Kupfer, PVC 70 °C, Umgebung 25 °C. Je Verlegeart [2, 3 belastete Adern]. */
+const IZ = {
+  1.5: { A1: [16.5, 14.5], A2: [16.5, 14], B1: [18.5, 16.5], B2: [17.5, 16], C: [21, 18.5], E: [23, 19.5] },
+  2.5: { A1: [21, 19], A2: [19.5, 18.5], B1: [25, 22], B2: [24, 21], C: [29, 25], E: [32, 27] },
+  4: { A1: [28, 25], A2: [27, 24], B1: [34, 30], B2: [32, 29], C: [38, 34], E: [42, 36] },
+  6: { A1: [36, 33], A2: [34, 31], B1: [43, 38], B2: [40, 36], C: [49, 43], E: [54, 46] },
+  10: { A1: [49, 45], A2: [46, 41], B1: [60, 53], B2: [55, 49], C: [67, 60], E: [74, 64] },
+  16: { A1: [65, 59], A2: [60, 55], B1: [81, 72], B2: [73, 66], C: [90, 81], E: [100, 85] }
+};
+const iz = (s, va, adern) => IZ[s][va][adern - 2];
+
+/* Leitungsschutzschalter: Prüfströme als Vielfache von In */
+const LS = {
+  Z: { i1: 1.05, i2: 1.2, m1: 2, m2: 3 },
+  B: { i1: 1.13, i2: 1.45, m1: 3, m2: 5 },
+  C: { i1: 1.13, i2: 1.45, m1: 5, m2: 10 },
+  D: { i1: 1.13, i2: 1.45, m1: 10, m2: 20 }
+};
+const LS_IN = [6, 10, 13, 16, 20, 25, 32, 40, 50, 63];
+/* Schmelzsicherung gG: Torwerte [Imin 10 s, Imax 5 s, Imin 0,1 s, Imax 0,1 s, Imin 0,01 s, Imax 0,01 s] */
+const GG = {
+  16: [33, 65, 85, 150, 173, 316], 20: [42, 85, 110, 200, 224, 424], 25: [52, 110, 150, 260, 316, 548],
+  32: [75, 150, 200, 350, 424, 707], 40: [95, 190, 260, 450, 548, 949], 50: [125, 250, 350, 610, 707, 1265],
+  63: [160, 320, 450, 820, 949, 1643]
+};
+const GG_IN = Object.keys(GG).map(Number);
+const inListe = (typ) => (typ === 'gG' ? GG_IN : LS_IN);
+
+/* Monotone kubische Interpolation im doppelt logarithmischen Raster */
+function kurve(punkte) {
+  const x = punkte.map((p) => Math.log(p[0])), y = punkte.map((p) => Math.log(p[1])), n = x.length;
+  const d = [], m = [];
+  for (let i = 0; i < n - 1; i++) d.push((y[i + 1] - y[i]) / (x[i + 1] - x[i]));
+  m[0] = d[0]; m[n - 1] = d[n - 2];
+  for (let i = 1; i < n - 1; i++) m[i] = d[i - 1] * d[i] <= 0 ? 0 : 2 / (1 / d[i - 1] + 1 / d[i]);
+  return (strom) => {
+    const q = Math.log(strom);
+    if (q <= x[0]) return punkte[0][1];
+    if (q >= x[n - 1]) return Math.exp(y[n - 1] + m[n - 1] * (q - x[n - 1]));
+    let i = 0; while (q > x[i + 1]) i++;
+    const h = x[i + 1] - x[i], t = (q - x[i]) / h, t2 = t * t, t3 = t2 * t;
+    return Math.exp((2 * t3 - 3 * t2 + 1) * y[i] + (t3 - 2 * t2 + t) * h * m[i] + (-2 * t3 + 3 * t2) * y[i + 1] + (t3 - t2) * h * m[i + 1]);
+  };
+}
+/* Normpunkte DIN EN 60898-1: 1,13 · In hält 1 h, 2,55 · In frühestens 1 s und spätestens 60 s, Ansprechgrenze (3, 5, 10 · In) frühestens 0,1 s */
+const TH_MIN = [[1.3, 160], [1.5, 30], [1.84, 6.5], [2, 4], [2.55, 1], [3, 0.72], [5, 0.3], [10, 0.1], [20, 0.04]];
+const TH_MAX = [[1.6, 900], [2, 190], [2.55, 60], [3, 38], [5, 12], [7, 5.5], [10, 2.6], [20, 0.7]];
+const cache = {};
+/* Liefert für ein Schutzorgan die Grenzkurven: tMin = früheste, tMax = späteste Auslösung in s */
+function organ(typ, In) {
+  const key = typ + In; if (cache[key]) return cache[key];
+  let o;
+  if (typ === 'gG') {
+    const g = GG[In], u = 1.25 * In, v = 1.6 * In;
+    const kMin = kurve([[u, 3600], [g[0], 10], [g[2], 0.1], [g[4], 0.01]]);
+    const kMax = kurve([[v, 3600], [g[1], 5], [g[3], 0.1], [g[5], 0.01]]);
+    o = { typ, In, i1: u, i2: v, iMagMin: Infinity, iMagMax: Infinity,
+      tMin: (i) => (i < u ? Infinity : Math.max(0.004, kMin(i))), tMax: (i) => (i < v ? Infinity : Math.max(0.004, kMax(i))) };
+  } else {
+    const c = LS[typ];
+    const kMin = kurve([[c.i1, 3600], ...TH_MIN]), kMax = kurve([[c.i2, 3600], ...TH_MAX]);
+    o = { typ, In, i1: c.i1 * In, i2: c.i2 * In, iMagMin: c.m1 * In, iMagMax: c.m2 * In,
+      tMin: (i) => (i < c.i1 * In ? Infinity : i >= c.m1 * In ? 0.01 : kMin(i / In)),
+      tMax: (i) => (i < c.i2 * In ? Infinity : i >= c.m2 * In ? 0.1 : kMax(i / In)) };
+  }
+  return (cache[key] = o);
+}
+/* Kleinster Strom, der spätestens nach t Sekunden sicher auslöst */
+function iaBei(o, t) {
+  if (o.typ !== 'gG' && t >= 0.1) { const m = o.iMagMax; let a = o.i2, b = m; if (o.tMax(m * 0.999) > t) return m; for (let k = 0; k < 60; k++) { const c = Math.sqrt(a * b); if (o.tMax(c) > t) a = c; else b = c; } return b; }
+  let a = o.i2, b = o.In * 60; for (let k = 0; k < 60; k++) { const c = Math.sqrt(a * b); if (o.tMax(c) > t) a = c; else b = c; } return b;
+}
+/* Kleinster Strom, der frühestens nach t Sekunden auslösen kann */
+function iMinBei(o, t) { let a = o.i1, b = o.In * 60; for (let k = 0; k < 60; k++) { const c = Math.sqrt(a * b); if (o.tMin(c) > t) a = c; else b = c; } return b; }
+
+const KAPPA = 56; /* m/(Ω·mm²), Kupfer */
+const spannungsfall = (ph, l, i, s) => (ph === 3 ? Math.sqrt(3) : 2) * l * i / (KAPPA * s);
+const du = (a, s) => { const u = spannungsfall(a.ph, a.l, a.ib, s), n = a.ph === 3 ? 400 : 230; return { u, p: 100 * u / n }; };
+/* Kleinster einpoliger Kurzschlussstrom am Leitungsende: Spannungsfaktor 0,95, Leiter warm (Faktor 1,24) */
+const ik = (a, s) => 0.95 * 230 / (a.zv + 1.24 * 2 * a.l / (KAPPA * s));
+/* Endtemperatur des Leiters im Dauerbetrieb: 70 °C bei Iz, Erwärmung proportional zu I² */
+const tempEnde = (i, izw) => 25 + 45 * (i / izw) ** 2;
+
+const AUFTRAEGE = [
+  { id: 'buero', titel: 'Steckdosen im Büro', text: 'Ein Steckdosenstromkreis wird erneuert. Die NYM-J-Leitung liegt ohne Rohr direkt im Mauerwerk unter Putz.', last: 'Steckdosen 16 A', ph: 1, ib: 16, inMax: 16, l: 16, zv: 0.4, f: 1, va: 'C', ad: 2,
+    warum: 'Die Leitung gibt ihre Wärme direkt an das Mauerwerk ab, das ist Verlegeart C. 1,5 mm² tragen dort 21 A. Bei 16 m liegt der Spannungsfall noch knapp unter 3 %.' },
+  { id: 'garage', titel: 'Werkbank in der Garage', text: 'Zur Werkbank führt eine NYM-J-Leitung, mit Schellen auf der Betonwand befestigt. Der Weg ist weiter als gedacht.', last: 'Steckdosen 16 A', ph: 1, ib: 16, inMax: 16, l: 28, zv: 0.4, f: 1, va: 'C', ad: 2,
+    warum: 'Die Strombelastbarkeit wäre mit 1,5 mm² in Ordnung. Bei 28 m bestimmt aber der Spannungsfall den Querschnitt: 1,5 mm² ergeben 4,6 %, 2,5 mm² nur 2,8 %.' },
+  { id: 'durchlauf', titel: 'Durchlauferhitzer', text: 'Fünf Aderleitungen H07V-U versorgen einen Durchlauferhitzer. Sie liegen gemeinsam in einem Elektroinstallationsrohr unter Putz. Alle drei Außenleiter sind gleich belastet.', last: 'Durchlauferhitzer 11 kW, 400 V', ph: 3, ib: 15.9, l: 14, zv: 0.35, f: 1, va: 'B1', ad: 3,
+    warum: 'Aderleitungen im Rohr sind Verlegeart B1. Mit drei belasteten Adern tragen 1,5 mm² dort 16,5 A, ein LS-Schalter mit 16 A passt also. Eine Schmelzsicherung gG mit 16 A löst erst bei höherem Strom sicher aus und braucht deshalb 2,5 mm².' },
+  { id: 'heizgeblaese', titel: 'Heizgebläse 12 kW', text: 'Ein Heizgebläse am Drehstromnetz bekommt eine eigene fünfadrige NYM-Leitung. Sie liegt im geschlossenen Installationskanal auf der Wand.', last: 'Heizgebläse 12 kW, 400 V', ph: 3, ib: 17.3, l: 12, zv: 0.35, f: 1, va: 'B2', ad: 3,
+    warum: '12000 W geteilt durch (√3 · 400 V) ergeben 17,3 A. Das nächste Schutzorgan hat 20 A. In Verlegeart B2 tragen 1,5 mm² bei drei belasteten Adern nur 16 A, also 2,5 mm² mit 21 A.' },
+  { id: 'cee', titel: 'CEE-Steckdose 16 A', text: 'Eine NYM-Leitung führt zu einer Drehstromsteckdose. Sie liegt im Installationskanal auf der Wand, die letzten 4 m aber im Rohr im Inneren einer wärmegedämmten Wand.', last: 'CEE-Steckdose 16 A, 400 V', ph: 3, ib: 16, inMax: 16, l: 18, zv: 0.25, f: 1, va: 'A2', ad: 3,
+    warum: 'Es zählt der ungünstigste Abschnitt, hier A2. Dort tragen 1,5 mm² nur 14 A. Im Kanal allein (B2) hätten sie mit 16 A gerade noch gereicht. Deshalb 2,5 mm² mit 18,5 A.' },
+  { id: 'heizregister', titel: 'Heizregister der Lüftung', text: 'Das elektrische Heizregister einer Lüftungsanlage bekommt eine fünfadrige NYM-Leitung, mit Schellen auf dem Mauerwerk verlegt. Alle drei Außenleiter sind gleich belastet.', last: 'Heizregister 20 kW, 400 V', ph: 3, ib: 28.9, l: 20, zv: 0.25, f: 1, va: 'C', ad: 3,
+    warum: '28,9 A brauchen ein Schutzorgan mit 32 A. In Verlegeart C tragen 4 mm² mit drei belasteten Adern 34 A. Das reicht für LS-Schalter. Eine Schmelzsicherung gG mit 32 A braucht wegen der Auslöseregel 6 mm².' },
+  { id: 'werkstatt', titel: 'Drei Kreise, ein Kanal', text: 'In der Werkstatt liegen drei gleich belastete Steckdosenstromkreise in einem gemeinsamen Installationskanal. Zu planen ist einer davon, verlegt wird NYM.', last: 'Steckdosen 16 A', ph: 1, ib: 16, inMax: 16, l: 15, zv: 0.4, f: 0.7, va: 'B2', ad: 2,
+    warum: 'Die Kreise heizen sich gegenseitig auf. Der Häufungsfaktor 0,70 drückt 1,5 mm² auf 12,3 A. 2,5 mm² behalten 16,8 A, das reicht für einen LS-Schalter mit 16 A.' },
+  { id: 'trafo', titel: 'Steuertransformator', text: 'Ein Transformator wird primärseitig angeschlossen. Die NYM-Leitung ist mit Schellen auf der Betonwand neben dem Schaltschrank befestigt. Beim Einschalten entsteht ein hoher Stromstoß. Gegen Überlast ist der Transformator auf der Sekundärseite geschützt.', last: 'Transformator 2 kVA, 230 V', ph: 1, ib: 8.7, ie: 140, te: 0.01, l: 10, zv: 0.3, f: 1, va: 'C', ad: 2,
+    warum: 'B16 und C16 können beim Einschaltstrom von 140 A magnetisch auslösen. D16 bleibt bis 160 A ruhig. Auch eine Schmelzsicherung gG mit 16 A hält den kurzen Stoß aus. D20 braucht für die Abschaltung 400 A, am Leitungsende fließen aber nur 367 A.' },
+  { id: 'kompressor', titel: 'Kompressor mit Sanftanlauf', text: 'Ein Sanftanlaufgerät begrenzt den Anlaufstrom des Drehstrommotors, dafür dauert der Anlauf länger. Die NYM-Leitung liegt einzeln auf einer gelochten Kabelrinne. Den Motor schützt das Sanftanlaufgerät gegen Überlast.', last: 'Motor 7,5 kW, 400 V', ph: 3, ib: 15.2, ie: 46, te: 2, l: 35, zv: 0.3, f: 1, va: 'E', ad: 3,
+    warum: '46 A sind fast das 3-Fache von 16 A und das 2,3-Fache von 20 A. Bei so viel Überlast darf ein LS-Schalter schon nach 1 bis 2 s auslösen. B25 hält den Anlauf durch und schaltet auch am Leitungsende rechtzeitig ab, eine Schmelzsicherung gG mit 20 A ebenso. C25 schaltet erst ab 250 A sicher in 0,4 s ab, am Ende der langen Leitung fließen aber nur 238 A.' }
+];
+
+const ieName = (a) => a.te >= 1 ? 'Anlaufstrom' : 'Einschaltstrom';
+const nk = (z, st = 1) => Number(z).toLocaleString('de-DE', { minimumFractionDigits: 0, maximumFractionDigits: st });
+/* Abnahme: sechs Prüfpunkte. offen = kann erst nach richtiger Verlegeart geprüft werden */
+function abnahme(a, w) {
+  const o = organ(w.typ, w.In), r = [];
+  const vaOk = w.va === a.va, adOk = w.ad === a.ad;
+  r.push({ k: 'verlegung', name: 'Verlegeart und belastete Adern', ok: vaOk && adOk,
+    ist: `${w.va}, ${w.ad} belastete Adern`, soll: vaOk && adOk ? 'trifft zu' : !vaOk && !adOk ? 'beides trifft nicht zu' : !vaOk ? 'Verlegeart trifft nicht zu' : 'Zahl der belasteten Adern trifft nicht zu' });
+  const zuGross = a.inMax && w.In > a.inMax;
+  r.push({ k: 'ib', name: 'Betriebsstrom', ok: w.In >= a.ib && !zuGross, ist: `I_n = ${w.In} A`, soll: zuGross ? `höchstens ${a.inMax} A wegen der Steckdose` : `mindestens I_b = ${nk(a.ib)} A` });
+  if (vaOk && adOk) { const z = iz(w.s, a.va, a.ad) * a.f, i2 = o.typ === 'gG' ? o.i2 : 0; r.push(w.In <= z + 1e-9 && i2 ? { k: 'iz', name: 'Schutz bei Überlast', regel2: true, ok: i2 <= 1.45 * z + 1e-9, ist: `I_2 = 1,6 · I_n = ${nk(i2)} A`, soll: `höchstens 1,45 · I_z = ${nk(1.45 * z)} A` } : { k: 'iz', name: 'Schutz bei Überlast', ok: w.In <= z + 1e-9, ist: `I_n = ${w.In} A`, soll: `höchstens I_z = ${nk(z)} A` }); }
+  else r.push({ k: 'iz', name: 'Schutz bei Überlast', ok: null, ist: `I_n = ${w.In} A`, soll: 'erst nach richtiger Verlegeart prüfbar' });
+  const d = du(a, w.s); r.push({ k: 'du', name: 'Spannungsfall', ok: d.p <= 3, ist: `${nk(d.u)} V, das sind ${nk(d.p, 2)} %`, soll: 'höchstens 3 %' });
+  const ia = iaBei(o, 0.4), k = ik(a, w.s); r.push({ k: 'ia', name: 'Abschaltung in 0,4 s', ok: k >= ia, ist: `I_k = ${nk(k, 0)} A am Leitungsende`, soll: `mindestens I_a = ${nk(ia, 0)} A` });
+  if (a.ie) { const t = o.tMin(a.ie), ok = t > a.te; r.push({ k: 'ie', name: ieName(a), ok, ist: `${a.ie} A für ${nk(a.te, 2)} s`, soll: ok ? 'Schutzorgan bleibt ein' : 'Schutzorgan kann auslösen' }); }
+  return r;
+}
+const bestanden = (r) => r.every((p) => p.ok === true);
+/* Kleinster Querschnitt, mit dem der Auftrag überhaupt lösbar ist, samt passender Schutzorgane */
+function bestLoesung(a) {
+  for (const s of QS) { const l = []; for (const typ of ['B', 'C', 'D', 'gG']) for (const In of inListe(typ)) if (bestanden(abnahme(a, { va: a.va, ad: a.ad, s, typ, In }))) l.push({ s, typ, In }); if (l.length) return l; }
+  return [];
+}
+
+/* ---------- Wissenstest ---------- */
+const FARBEN = [[2, 'rosa'], [4, 'braun'], [6, 'grün'], [10, 'rot'], [13, 'schwarz'], [16, 'grau'], [20, 'blau'], [25, 'gelb'], [35, 'schwarz'], [50, 'weiß'], [63, 'kupfer'], [80, 'silber'], [100, 'rot']];
+const farbeVon = (In) => ({ 32: 'violett', 40: 'schwarz' })[In] || (FARBEN.find((f) => f[0] === In) || [0, ''])[1];
+const THEMEN = { L: ['Leitungen', '47 und 55'], V: ['Verlegearten', '48'], S: ['Schmelzsicherungen', '49 bis 52'], A: ['LS- und Leistungsschalter', '53 und 54'] };
+/* art: eine = eine Antwort, mehr = mehrere Antworten, zahl = Zahl eingeben. Bei eine/mehr sind die ersten r Antworten richtig. */
+const FRAGEN = [
+  { id: 'l1', t: 'L', art: 'mehr', r: 6, f: 'Wovon hängt die Strombelastbarkeit einer Leitung ab?', a: ['Leiterquerschnitt', 'Verlegeart', 'Umgebungstemperatur', 'Häufung mit anderen Leitungen', 'Zahl der belasteten Adern', 'Isolierwerkstoff'].concat(['Leitungslänge', 'Aderfarbe']), e: 'Die Länge beeinflusst den Spannungsfall und den Kurzschlussstrom, aber nicht die Erwärmung pro Meter.' },
+  { id: 'l2', t: 'L', art: 'eine', f: 'Welche Leitung eignet sich für die Verdrahtung im Zählerplatz und im Stromkreisverteiler?', a: ['H07V-K', 'H05VV-F', 'NYM-J', 'H03VV-F'], e: 'H07V-K ist eine feindrähtige Aderleitung. H05VV-F ist eine Anschlussleitung für ortsveränderliche Geräte.' },
+  { id: 'l3', t: 'L', art: 'eine', f: 'Wozu dient H05VV-F?', a: ['Anschluss ortsveränderlicher Geräte', 'Feste Verlegung unter Putz', 'Verlegung in Erde', 'Verdrahtung im Zählerplatz'], e: 'Das F steht für feindrähtig. Solche Leitungen bleiben beweglich, etwa an der Waschmaschine.' },
+  { id: 'l4', t: 'L', art: 'zahl', f: 'Eine starre Leitung mit 11 mm Außendurchmesser wird fest verlegt. Wie groß muss der Biegeradius mindestens sein?', soll: 44, von: 44, bis: 44, eh: 'mm', e: 'Für starre Leitungen gilt bei fester Verlegung 4 · d, also 4 · 11 mm = 44 mm.' },
+  { id: 'l5', t: 'L', art: 'zahl', f: 'Welchen Strom nimmt ein Heizlüfter mit 3 kW an 230 V auf?', soll: 13, von: 12.9, bis: 13.1, eh: 'A', e: 'I = P / U = 3000 W / 230 V = 13,0 A.' },
+  { id: 'l6', t: 'L', art: 'eine', f: 'Drei Aderleitungen H07V-U 2,5 mm² (L, N, PE) liegen bei 25 °C im Rohr im Mauerwerk. Darf ein LS-Schalter mit 25 A sie schützen?', a: ['Ja, in Verlegeart B1 tragen sie genau 25 A', 'Nein, 2,5 mm² dürfen nie mit mehr als 20 A abgesichert werden', 'Ja, 2,5 mm² dürfen in jeder Verlegeart mit 25 A abgesichert werden', 'Nein, für Aderleitungen sind nur Schmelzsicherungen zugelassen'], e: 'Bei zwei belasteten Adern ist I_z = 25 A. Eine Schmelzsicherung gG dürfte hier höchstens 20 A haben, weil sie bei Überlast später auslöst.' },
+  { id: 'l7', t: 'L', art: 'mehr', r: 3, f: 'In welchen Verlegearten darf ein LS-Schalter mit 16 A eine Drehstromleitung NYM 5 × 1,5 mm² bei 25 °C schützen?', a: ['B2', 'C', 'E', 'A2'], e: 'Mit drei belasteten Adern tragen 1,5 mm² in B2 genau 16 A, in C 18,5 A und in E 19,5 A. In A2 sind es nur 14 A.' },
+  { id: 'l8', t: 'L', art: 'eine', f: 'Zu mehreren 16-A-Steckdosen führt NYM 3 × 2,5 mm² in Verlegeart C. Ist ein LS-Schalter mit 20 A erlaubt?', a: ['Nein, die Steckdosen sind nur für 16 A gebaut', 'Ja, die Leitung trägt mehr als 20 A', 'Ja, solange nur ein Gerät angeschlossen ist', 'Nein, 2,5 mm² tragen in Verlegeart C keine 20 A'], e: 'Die Leitung würde es aushalten, sie trägt 29 A. Das Schutzorgan muss aber auch die Steckdosen vor Überlast schützen.' },
+  { id: 'l9', t: 'L', art: 'eine', f: 'Mit welchem LS-Schalter darf NYM 3 × 2,5 mm² im Installationskanal (Verlegeart B2) bei 25 °C höchstens abgesichert werden?', a: ['20 A', '25 A', '16 A', '32 A'], e: 'Zwei belastete Adern tragen in Verlegeart B2 24 A. 25 A wären schon zu viel, also 20 A.' },
+  { id: 'v1', t: 'V', art: 'skizze', soll: 'A2' }, { id: 'v2', t: 'V', art: 'skizze', soll: 'B1' }, { id: 'v3', t: 'V', art: 'skizze', soll: 'C' }, { id: 'v4', t: 'V', art: 'skizze', soll: 'E' }, { id: 'v5', t: 'V', art: 'skizze', soll: 'A1' }, { id: 'v6', t: 'V', art: 'skizze', soll: 'B2' },
+  { id: 'v7', t: 'V', art: 'eine', f: 'Bei welcher Verlegeart trägt eine Leitung am wenigsten Strom?', a: ['A2', 'B1', 'C', 'E'], e: 'In der wärmegedämmten Wand staut sich die Wärme. Mehradrige Leitungen im Rohr trifft das am stärksten.' },
+  { id: 'v8', t: 'V', art: 'eine', f: 'Welchen Abstand zur Wand braucht eine mehradrige Leitung in Verlegeart E mindestens?', a: ['0,3 · d', '1 · d', '3 · d', '0,1 · d'], e: 'Ab 0,3 · d kann die Luft rundum zirkulieren. Für einadrige Leitungen in F und G gilt 1 · d.' },
+  { id: 'v9', t: 'V', art: 'eine', f: 'Eine Leitung läuft durch Kanal und wärmegedämmte Wand. Welche Verlegeart gilt für die Bemessung?', a: ['Die mit der schlechtesten Wärmeabgabe', 'Die mit dem längsten Abschnitt', 'Der Mittelwert aus beiden', 'Immer B2'], e: 'Die Leitung wird an der ungünstigsten Stelle am wärmsten. Dort muss der Querschnitt reichen.' },
+  { id: 's1', t: 'S', art: 'eine', f: 'Welche Aufgabe hat der Quarzsand in der Schmelzsicherung?', a: ['Er löscht den Lichtbogen', 'Er hält den Schmelzleiter in Position', 'Er leitet den Betriebsstrom', 'Er drückt den Kennmelder nach außen'], e: 'Der Sand entzieht dem Lichtbogen Wärme. Den Kennmelder wirft die Feder ab, sobald der Haltedraht durchbrennt.' },
+  { id: 's2', t: 'S', art: 'farbe' }, { id: 's3', t: 'S', art: 'farbe' },
+  { id: 's4', t: 'S', art: 'eine', f: 'Was verhindert der Passeinsatz?', a: ['Dass ein Schmelzeinsatz mit zu großem Bemessungsstrom passt', 'Dass der Schmelzeinsatz mehrfach verwendet wird', 'Dass sich die Schraubkappe löst', 'Dass die Sicherung bei Überlast auslöst'], e: 'Der Passeinsatz ist auf den Durchmesser des Fußkontakts abgestimmt. Größere Schmelzeinsätze passen nicht hinein.' },
+  { id: 's5', t: 'S', art: 'eine', f: 'Auf einem NEOZED-Schmelzeinsatz steht D02, 63 A, gG. Welche Farbe hat der Kennmelder?', a: ['Kupfer', 'Weiß', 'Silber', 'Rot'], e: '63 A sind kupferfarben, 50 A weiß und 80 A silbern gekennzeichnet.' },
+  { id: 's6', t: 'S', art: 'eine', f: 'Wofür steht der erste Buchstabe in gG?', a: ['Funktionsklasse: Schutz im ganzen Bereich', 'Schutzobjekt: Geräte', 'Bauform: Glasrohr', 'Auslöseverhalten: gering träge'], e: 'g bedeutet Ganzbereich, also Schutz bei Überlast und Kurzschluss. Der zweite Buchstabe nennt das Schutzobjekt.' },
+  { id: 's7', t: 'S', art: 'eine', f: 'Wovor schützt eine Sicherung der Betriebsklasse aM?', a: ['Nur vor Kurzschluss', 'Nur vor Überlast', 'Vor Überlast und Kurzschluss', 'Vor Überspannung'], e: 'a bedeutet Teilbereich. In Motorstromkreisen übernimmt ein Motorschutzgerät den Überlastschutz.' },
+  { id: 's8', t: 'S', art: 'eine', f: 'Worin unterscheidet sich NEOZED von DIAZED?', a: ['Kleinere Bauform und meist 400 V statt 500 V', 'Größere Bauform und höhere Spannung', 'Der Schmelzeinsatz lässt sich zurücksetzen', 'NEOZED hat keinen Kennmelder'], e: 'NEOZED gibt es als D01, D02 und D03, üblich sind 400 V AC und 250 V DC. DIAZED ist größer, üblich sind 500 V.' },
+  { id: 's9', t: 'S', art: 'eine', f: 'Wo sitzen in der Hausinstallation NH-Sicherungen?', a: ['Im Hausanschlusskasten', 'In der Unterverteilung hinter jedem LS-Schalter', 'In der Steckdose', 'Im Zähler'], e: 'Der Hausanschlusskasten bildet die Übergabestelle vom Netz. Dort sitzen meist NH-Sicherungen.' },
+  { id: 's10', t: 'S', art: 'mehr', r: 3, f: 'Was ist beim Wechseln von NH-Sicherungen vorgeschrieben?', a: ['Fachkundiges Personal', 'Aufsteckgriff mit Unterarmstulpe', 'Helm mit Gesichtsschutz', 'Kombizange', 'Baumwollhandschuhe'], e: 'Beim Ziehen unter Spannung kann ein Lichtbogen entstehen. Griff, Stulpe und Gesichtsschutz halten ihn vom Körper fern.' },
+  { id: 's11', t: 'S', art: 'zahl', kl: ['gG', 50, 10], f: 'Ab welchem Strom kann eine gG-Sicherung mit 50 A schon innerhalb von 10 s auslösen? Lies den Wert im Diagramm ab.', soll: 125, von: 108, bis: 145, eh: 'A', e: 'Die linke Grenzkurve schneidet 10 s bei etwa 125 A.' },
+  { id: 's12', t: 'S', art: 'zahl', kl: ['gG', 50, 5], f: 'Welcher Strom löst eine gG-Sicherung mit 50 A nach spätestens 5 s sicher aus? Lies den Wert im Diagramm ab.', soll: 250, von: 215, bis: 290, eh: 'A', e: 'Die rechte Grenzkurve schneidet 5 s bei etwa 250 A.' },
+  { id: 's13', t: 'S', art: 'zahl', kl: ['gG', 25, 0.1], f: 'Bei welchem Strom schaltet eine gG-Sicherung mit 25 A spätestens nach 0,1 s ab? Lies den Wert im Diagramm ab.', soll: 260, von: 220, bis: 300, eh: 'A', e: 'Die rechte Grenzkurve schneidet 0,1 s bei etwa 260 A.' },
+  { id: 'a1', t: 'A', art: 'eine', f: 'Welchen Vorteil hat ein LS-Schalter gegenüber einer Schmelzsicherung?', a: ['Er lässt sich nach dem Auslösen wieder einschalten', 'Er löst bei jedem Kurzschluss schneller aus', 'Er schützt auch vor Fehlerströmen', 'Er braucht keine Vorsicherung'], e: 'Schmelzeinsätze sind nach dem Auslösen verbraucht. Vor Fehlerströmen schützt erst ein RCD.' },
+  { id: 'a2', t: 'A', art: 'eine', f: 'Welcher Teil des LS-Schalters schaltet bei Überlast ab?', a: ['Das Bimetall', 'Die Magnetspule', 'Die Lichtbogenlöschkammer', 'Der Schalthebel'], e: 'Das Bimetall erwärmt sich, biegt sich und schaltet verzögert ab.' },
+  { id: 'a3', t: 'A', art: 'eine', f: 'Welcher Auslöser schaltet beim Kurzschluss ab?', a: ['Der elektromagnetische', 'Der thermische', 'Der Kennmelder', 'Der Haltedraht'], e: 'Die Spule schaltet unverzögert ab, noch bevor der Kurzschlussstrom seinen Höchstwert erreicht.' },
+  { id: 'a4', t: 'A', art: 'zahl', kl: ['B', 10, 0.1], f: 'Ab welchem Strom löst ein LS-Schalter B10 innerhalb von 0,1 s sicher aus?', soll: 50, von: 48, bis: 52, eh: 'A', e: 'Bei Typ B spricht der magnetische Auslöser spätestens bei 5 · I_n an: 5 · 10 A = 50 A.' },
+  { id: 'a5', t: 'A', art: 'zahl', f: 'Ab welchem Strom löst ein LS-Schalter C16 sicher unverzögert aus?', soll: 160, von: 158, bis: 162, eh: 'A', e: 'Typ C löst spätestens bei 10 · I_n magnetisch aus: 10 · 16 A = 160 A.' },
+  { id: 'a6', t: 'A', art: 'eine', f: 'Welche Charakteristik passt zu einem Transformator mit sehr hohem Einschaltstrom?', a: ['D', 'Z', 'B', 'C'], e: 'Typ D spricht magnetisch erst zwischen 10 und 20 · I_n an.' },
+  { id: 'a7', t: 'A', art: 'eine', f: 'Wofür ist Charakteristik Z gedacht?', a: ['Halbleiter und Messkreise', 'Motoren mit Schweranlauf', 'Steckdosen im Haushalt', 'Hausanschlüsse'], e: 'Z löst schon zwischen 2 und 3 · I_n aus und schützt damit empfindliche Bauteile.' },
+  { id: 'a8', t: 'A', art: 'eine', f: 'Auf dem LS-Schalter steht eine 3 im Kästchen. Was bedeutet sie?', a: ['Strombegrenzungsklasse 3', 'Drei Pole', 'Dreifaches Schaltvermögen', 'Auslösung nach 3 s'], e: 'Klasse 3 begrenzt den Kurzschlussstrom am stärksten und ist in Deutschland gefordert.' },
+  { id: 'a9', t: 'A', art: 'zahl', f: 'Welches Bemessungsschaltvermögen müssen LS-Schalter im Stromkreisverteiler mindestens haben?', soll: 6000, von: 6000, bis: 6000, eh: 'A', e: 'Gefordert sind mindestens 6000 A. Fließt am Einbauort ein größerer Kurzschlussstrom, muss auch das Schaltvermögen größer sein.' },
+  { id: 'a10', t: 'A', art: 'eine', f: 'Was verlangt der Back-up-Schutz von LS-Schaltern?', a: ['Eine vorgeschaltete Schutzeinrichtung mit höchstens 100 A', 'Einen zweiten LS-Schalter gleicher Größe', 'Eine nachgeschaltete Feinsicherung', 'Einen Leistungsschalter mit mindestens 250 A'], e: 'Sie muss mindestens so stark begrenzen wie eine Schmelzsicherung der Betriebsklasse gG.' },
+  { id: 'a11', t: 'A', art: 'eine', f: 'Ein Drehstrommotor hat in nur einem Außenleiter einen Kurzschluss. Was macht der Leistungsschalter?', a: ['Er schaltet alle Pole ab und verhindert so den Zweileiterlauf', 'Er trennt nur den betroffenen Außenleiter', 'Er meldet den Fehler und bleibt eingeschaltet', 'Er begrenzt den Strom, ohne abzuschalten'], e: 'Mit nur zwei Außenleitern liefe der Motor weiter und würde überlastet.' },
+  { id: 'a12', t: 'A', art: 'eine', f: 'Wo wird der Lichtbogen im LS-Schalter gelöscht?', a: ['In der Lichtbogenlöschkammer', 'Am Bimetall', 'Im Quarzsand', 'In der Magnetspule'], e: 'Die Bleche der Kammer teilen den Lichtbogen in viele kurze Teile und kühlen ihn.' }
+];
+const VA_TEXT = {
+  A1: 'Aderleitungen im Rohr in der wärmegedämmten Wand', A2: 'Mehradrige Leitung im Rohr in der wärmegedämmten Wand',
+  B1: 'Aderleitungen im Rohr oder Kanal auf oder in der Wand', B2: 'Mehradrige Leitung im Rohr oder Kanal auf der Wand',
+  C: 'Leitung direkt auf oder in der Wand, auch unter Putz', E: 'Mehradrige Leitung frei in Luft oder auf gelochter Kabelrinne'
+};
+
+/* ---------- Oberfläche ---------- */
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => '&#' + c.charCodeAt(0) + ';');
+/* I_n im Text wird zu I mit tiefgestelltem n */
+const fx = (s) => s.replace(/I_([a-z0-9])/g, 'I<sub>$1</sub>').replace(/LS-Schalter/g, '<span class="nb">LS-Schalter</span>').replace(/(\d) (A|mm²|s|V|kW|°C|%|mm|m)(?![a-zäöü])/g, '$1\u00a0$2'), fsvg = (s) => s.replace(/I_([a-z0-9])/g, 'I<tspan dy="3" font-size="10">$1</tspan><tspan dy="-3">​</tspan>');
+const ruhig = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+const FT = { rosa: 'rosa', braun: 'braun', 'grün': 'gruen', rot: 'rot', schwarz: 'schwarz', grau: 'grau', blau: 'blau', violett: 'violett', gelb: 'gelb', 'weiß': 'weiss', kupfer: 'kupfer', silber: 'silber' };
+const kf = (name) => `var(--k-${FT[name]})`;
+const zeit = (t) => (t === Infinity ? 'gar nicht' : t < 0.0995 ? nk(t * 1000, 0) + ' ms' : t < 1 ? nk(t, 2) + ' s' : t < 10 ? nk(t, 1) + ' s' : t < 120 ? nk(t, 0) + ' s' : t < 3590 ? nk(t / 60, 0) + ' min' : '1 h');
+const organName = (typ, In) => (typ === 'gG' ? `gG ${In} A` : typ + In);
+
+/* Skizzen der Verlegearten: Wand links, Leitung mit Adern */
+function skizze(va) {
+  const ader = (x, y) => `<circle cx="${x}" cy="${y}" r="3.1" fill="var(--k-braun)"/>`;
+  const drei = (x, y) => ader(x - 4, y + 3) + ader(x + 4, y + 3) + ader(x, y - 4);
+  const mantel = (x, y) => `<circle cx="${x}" cy="${y}" r="10.5" fill="var(--k-silber)" stroke="var(--color-ink)" stroke-width="1.5"/>` + drei(x, y);
+  const rohr = (x, y, r) => `<circle cx="${x}" cy="${y}" r="${r}" fill="var(--color-plate)" stroke="var(--color-ink)" stroke-width="2"/>`;
+  const mauer = (b) => { let s = `<rect width="${b}" height="80" fill="var(--color-paper-3)"/>`; for (let i = 0; i < b * 0.9; i++) s += `<circle cx="${((i * 0.7549) % 1 * (b - 6) + 3).toFixed(1)}" cy="${((i * 0.5698) % 1 * 74 + 3).toFixed(1)}" r="1.2" fill="var(--color-muted)"/>`; return s + `<path d="M${b} 0V80" stroke="var(--color-ink)" stroke-width="2"/>`; };
+  const daemm = () => { let s = '<rect x="26" width="62" height="80" fill="var(--color-accent-soft)"/>'; for (let y = -4; y < 84; y += 9) s += `<path d="M26 ${y}q7.75 9 15.5 0t15.5 0t15.5 0t15.5 0" fill="none" stroke="var(--color-accent)" stroke-width="1.2"/>`; return s + '<path d="M88 0V80" stroke="var(--color-ink)" stroke-width="4"/>'; };
+  const kanal = (x, y) => `<rect x="${x}" y="${y}" width="30" height="28" fill="var(--color-plate)" stroke="var(--color-ink)" stroke-width="2"/>`;
+  const t = {
+    A1: mauer(26) + daemm() + rohr(58, 40, 14) + drei(58, 40), A2: mauer(26) + daemm() + rohr(58, 40, 16) + mantel(58, 40),
+    B1: mauer(52) + rohr(28, 22, 14) + drei(28, 22) + kanal(53, 44) + drei(68, 58), B2: mauer(52) + rohr(69, 22, 16) + mantel(69, 22) + kanal(53, 46) + mantel(68, 60),
+    C: mauer(52) + mantel(63.5, 22) + mantel(34, 58), E: mauer(44) + mantel(74, 40) + '<path d="M46 66H62M46 62V70M62.5 62V70" stroke="var(--color-ink)" stroke-width="1.5"/><text x="70" y="71" font-size="11" fill="var(--color-ink)">≥ 0,3 d</text>'
+  };
+  return `<svg viewBox="0 0 120 80" class="skizze" role="img" aria-label="Schnittzeichnung einer Verlegung"><rect width="120" height="80" fill="var(--color-plate)"/>${t[va]}</svg>`;
+}
+
+/* Gerät: LS-Schalter mit Hebel oder Schmelzeinsatz mit Kennmelder */
+function geraet(typ, In, aus) {
+  const a = aus ? 1 : 0;
+  if (typ !== 'gG') return `<svg class="geraet" data-aus="${a}" viewBox="0 0 160 250" role="img" aria-label="LS-Schalter ${typ}${In}, ${aus ? 'ausgelöst' : 'eingeschaltet'}">
+    <path d="M10 40H40V12H120V40H150V210H120V238H40V210H10Z" fill="var(--color-plate)" stroke="var(--color-ink)" stroke-width="2.5"/>
+    <circle cx="80" cy="27" r="7" fill="var(--k-grau)" stroke="var(--color-ink)" stroke-width="2"/><path d="M75 27H85" stroke="var(--color-ink)" stroke-width="2"/><circle cx="80" cy="223" r="7" fill="var(--k-grau)" stroke="var(--color-ink)" stroke-width="2"/><path d="M75 223H85" stroke="var(--color-ink)" stroke-width="2"/>
+    <text x="22" y="62" font-size="11">230/400 V~</text><text x="22" y="94" font-size="31" font-weight="600">${typ}${In}</text>
+    <rect x="98" y="54" width="42" height="17" fill="none" stroke="var(--color-ink)" stroke-width="1.5"/><text x="119" y="67" font-size="12" text-anchor="middle">6000</text>
+    <rect x="98" y="77" width="17" height="17" fill="none" stroke="var(--color-ink)" stroke-width="1.5"/><text x="106.5" y="90" font-size="12" text-anchor="middle">3</text>
+    <rect x="46" y="110" width="68" height="84" fill="var(--color-paper-3)" stroke="var(--color-ink)" stroke-width="2"/><text x="123" y="133" font-size="12">I</text><text x="121" y="184" font-size="12">0</text>
+    <g class="hebel"><rect x="52" y="116" width="56" height="38" fill="var(--color-ink)"/><path d="M60 128H100M60 135H100M60 142H100" stroke="var(--k-grau)" stroke-width="2"/></g></svg>`;
+  const f = farbeVon(In);
+  return `<svg class="geraet" data-aus="${a}" viewBox="0 0 160 250" role="img" aria-label="Schmelzeinsatz ${In} A, Kennfarbe ${f}, ${aus ? 'durchgebrannt' : 'intakt'}">
+    <g class="melder"><rect x="66" y="20" width="28" height="11" fill="${kf(f)}" stroke="var(--color-ink)" stroke-width="2"/></g>
+    <path d="M80 34l-6 4 12 5-12 5 12 5-6 4" fill="none" stroke="var(--color-ink)" stroke-width="1.5"/>
+    <path d="M36 32H60V46H36ZM100 32H124V46H100Z" fill="var(--k-silber)" stroke="var(--color-ink)" stroke-width="2"/>
+    <path d="M32 46H128V150L104 190V228H56V190L32 150Z" fill="var(--color-plate)" stroke="var(--color-ink)" stroke-width="2.5"/>
+    <path d="M54 52H106V148L92 184V226H68V184L54 148Z" fill="var(--color-paper-2)" stroke="var(--color-ink)" stroke-width="1.5"/>
+    ${Array.from({ length: 70 }, (_, i) => `<circle cx="${(58 + (i * 0.7549) % 1 * 44).toFixed(1)}" cy="${(56 + (i * 0.5698) % 1 * 92).toFixed(1)}" r="1" fill="var(--color-muted)"/>`).join('')}
+    <g class="ganz"><path d="M72 52L78 226" stroke="var(--color-accent)" stroke-width="3.5"/><path d="M90 52L82 226" stroke="var(--color-ink)" stroke-width="1.2"/></g>
+    <g class="kaputt"><path d="M72 52L74.4 116M75.8 146L78 226" stroke="var(--color-accent)" stroke-width="3.5"/><path d="M90 52L87.4 112M85.4 150L82 226" stroke="var(--color-ink)" stroke-width="1.2"/><circle cx="80" cy="131" r="15" fill="var(--color-ink)" fill-opacity="0.75"/></g>
+    <rect x="56" y="228" width="48" height="12" fill="var(--k-silber)" stroke="var(--color-ink)" stroke-width="2"/></svg>`;
+}
+
+/* Kennlinie zeichnen. linien: [{i, text, art}], punkt: {i, t, aus}, waag: Zeit für Hilfslinie */
+const TICK_T = [[0.01, '10 ms'], [0.1, '0,1 s'], [1, '1 s'], [10, '10 s'], [60, '1 min'], [600, '10 min'], [3600, '1 h']];
+const TICK_I = [5, 10, 20, 50, 100, 200, 500, 1000, 2000];
+function zeichne(svg, { o, linien = [], punkt = null, waag = null }) {
+  const W = svg.clientWidth || 600, H = svg.clientHeight || 420, x0 = 58, x1 = W - 14, reihe = 18;
+  const li = linien.filter((l) => l.i >= 4 && l.i <= 3000).sort((a, b) => a.i - b.i);
+  const y0 = 12 + (li.length ? li.length * reihe : 4), y1 = H - 44;
+  const X = (i) => x0 + (Math.log(i / 4) / Math.log(3000 / 4)) * (x1 - x0), Y = (t) => y1 - (Math.log(Math.max(t, 0.01) / 0.01) / Math.log(7200 / 0.01)) * (y1 - y0);
+  let s = '';
+  for (let d = 0.01; d < 7200; d *= 10) for (let k = 2; k < 10; k++) if (d * k < 7200) s += `<path class="fein" d="M${x0} ${Y(d * k)}H${x1}"/>`;
+  for (let d = 1; d < 3000; d *= 10) for (let k = 1; k < 10; k++) { const v = d * k; if (v > 4 && v < 3000) s += `<path class="fein" d="M${X(v)} ${y0}V${y1}"/>`; }
+  TICK_T.forEach(([t, n]) => { s += `<path class="gitter" d="M${x0} ${Y(t)}H${x1}"/><text class="achse" x="${x0 - 7}" y="${Y(t) + 4}" text-anchor="end">${n}</text>`; });
+  TICK_I.forEach((i) => { s += `<path class="gitter" d="M${X(i)} ${y0}V${y1}"/>`; if (W > 520 || ![20, 200, 1000].includes(i)) s += `<text class="achse" x="${X(i)}" y="${y1 + 18}" text-anchor="middle">${nk(i, 0)}</text>`; });
+  s += `<text class="achse" x="${x1}" y="${H - 6}" text-anchor="end">Strom in A</text>`;
+  const links = [], rechts = [];
+  for (let i = o.i1; i < 3000; i *= 1.012) { if (i >= o.iMagMin) break; const t = o.tMin(i); if (t < 0.01) break; links.push([i, t]); }
+  if (o.typ !== 'gG') { links.push([o.iMagMin, o.tMin(o.iMagMin * 0.9999)], [o.iMagMin, 0.01]); } else links.push([links.at(-1)[0] * 1.004, 0.01]);
+  for (let i = o.i2; i < 3000; i *= 1.012) { if (i >= o.iMagMax) break; const t = o.tMax(i); if (t < 0.01) break; rechts.push([i, t]); }
+  if (o.typ !== 'gG') { rechts.push([o.iMagMax, o.tMax(o.iMagMax * 0.9999)], [o.iMagMax, 0.01]); }
+  const P = (a) => a.map(([i, t]) => `${X(Math.min(i, 3000)).toFixed(1)} ${Y(t).toFixed(1)}`).join('L');
+  s += `<path class="band" d="M${P(links)}L${P([...rechts].reverse())}Z"/><path class="rand" d="M${P(links)}"/><path class="rand" d="M${P(rechts)}"/>`;
+  if (waag) s += `<path class="linie linie--h" d="M${x0} ${Y(waag)}H${x1}"/>`;
+  li.forEach((l, n) => { const x = X(l.i), y = y0 - 5 - (li.length - 1 - n) * reihe, end = x + 10 + l.text.length * 7 > x1; s += `<path class="linie ${l.art === 'i' ? 'linie--i' : ''}" d="M${x} ${y + 5}V${y1}"/><text x="${end ? x - 6 : x + 6}" y="${y + 2}" text-anchor="${end ? 'end' : 'start'}">${fsvg(esc(l.text))}</text>`; });
+  if (punkt) s += `<circle class="punkt ${punkt.aus ? 'aus' : ''}" cx="${X(punkt.i)}" cy="${Y(punkt.t)}" r="8"/>`;
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.innerHTML = s;
+}
+const seg = (name, werte, aktiv, text = (w) => w) => werte.map((w) => `<span><input type="radio" name="${name}" id="${name}-${String(w).replace('.', '_')}" value="${w}" ${String(w) === String(aktiv) ? 'checked' : ''}><label for="${name}-${String(w).replace('.', '_')}">${text(w)}</label></span>`).join('');
+const optionen = (werte, aktiv, text = (w) => w) => werte.map((w) => `<option value="${w}" ${String(w) === String(aktiv) ? 'selected' : ''}>${text(w)}</option>`).join('');
+const inText = (typ) => (In) => (typ === 'gG' ? `${In} A, ${farbeVon(In)}` : `${In} A`);
+
+/* ---------- Zustand ---------- */
+const frisch = () => ({ va: '', ad: 2, s: 1.5, typ: 'B', In: 16, versuche: 0, punkte: null, gezeigt: false, letzte: null });
+let Z = { ps: { typ: 'B', In: 16, i: 40, s: 1.5, va: 'B2', log: [] }, sp: { nr: 0, team: '', a: AUFTRAEGE.map(frisch) }, qu: null };
+
+/* ---------- Prüfstand ---------- */
+const regZuI = (v) => 4 * (3000 / 4) ** (v / 1000), iZuReg = (i) => Math.round(1000 * Math.log(i / 4) / Math.log(3000 / 4));
+let lauf = null, gemessen = null;
+const psLinien = () => { const p = Z.ps; return [{ i: iz(p.s, p.va, 2), text: `I_z der Leitung ${nk(iz(p.s, p.va, 2))} A` }, { i: p.i, text: `Prüfstrom ${nk(p.i)} A`, art: 'i' }]; };
+function psZeichnen(punkt) { zeichne($('ps-kurve'), { o: organ(Z.ps.typ, Z.ps.In), linien: psLinien(), punkt }); }
+function psAusloeser(w) { const gg = Z.ps.typ === 'gG'; $('ps-ausloeser').innerHTML = gg ? `<span class="${w ? 'an' : ''}">Schmelzleiter</span><span class="${w ? 'an' : ''}">Kennmelder</span>` : `<span class="${w === 'th' ? 'an' : ''}">Bimetall</span><span class="${w === 'mag' ? 'an' : ''}">Magnetspule</span>`; }
+function psAnzeigen() {
+  const p = Z.ps, o = organ(p.typ, p.In), a = o.tMin(p.i), b = o.tMax(p.i), izw = iz(p.s, p.va, 2), te = tempEnde(p.i, izw);
+  $('ps-in').innerHTML = optionen(inListe(p.typ), p.In, inText(p.typ)); $('ps-i').value = nk(p.i).replace(/\./g, '').replace(',', '.'); $('ps-regler').value = iZuReg(p.i);
+  $('ps-regler').setAttribute('aria-valuetext', nk(p.i) + ' A');
+  $('ps-geraet').innerHTML = geraet(p.typ, p.In, false); psAusloeser('');
+  $('ps-urteil').textContent = a === Infinity ? `${nk(p.i)} A: Das Schutzorgan bleibt dauerhaft eingeschaltet.` : b === Infinity ? `${nk(p.i)} A: Es kann auslösen, muss aber nicht.` : p.typ !== 'gG' && p.i >= o.iMagMax ? `${nk(p.i)} A: Es löst magnetisch in weniger als 0,1 s aus.` : `${nk(p.i)} A: Es löst zwischen ${zeit(a)} und ${zeit(b)} aus.`;
+  $('ps-werte').innerHTML = [['Vielfaches von I_n', nk(p.i / p.In, 2)], ['Bleibt sicher ein', `bis ${nk(o.i1)} A`], ['Löst sicher aus', `ab ${nk(o.i2)} A`], ['Leitung, I_z', nk(izw) + ' A'], ['Leiter ohne Abschaltung', te > 160 ? 'über 160 °C' : nk(te, 0) + ' °C'], ['Leitung geschützt', p.In <= izw && o.i2 <= 1.45 * izw + 1e-9 ? 'ja' : 'nein']].map(([k, v]) => `<div><dt>${fx(k)}</dt><dd>${v}</dd></div>`).join('');
+  $('ps-schnell').innerHTML = [[1.45, 'Überlast'], [3, 'Anlauf'], [12, 'Kurzschluss']].map(([f, n]) => `<button class="btn" type="button" data-f="${f}">${n}</button>`).join('');
+  psZeichnen(null);
+}
+function psStopp() { if (lauf) cancelAnimationFrame(lauf.id); lauf = null; gemessen = null; $('ps-start').disabled = false; }
+function psSetze(neu) { psStopp(); Object.assign(Z.ps, neu); if (!inListe(Z.ps.typ).includes(Z.ps.In)) Z.ps.In = inListe(Z.ps.typ).reduce((a, b) => (Math.abs(b - Z.ps.In) < Math.abs(a - Z.ps.In) ? b : a)); psAnzeigen(); }
+function psStart() {
+  const p = { ...Z.ps }, o = organ(p.typ, p.In), a = o.tMin(p.i), b = o.tMax(p.i); psStopp();
+  let ende = 3600, aus = false;
+  if (a !== Infinity) { const bis = b === Infinity ? 7200 : b; const t = Math.exp(Math.log(a) + Math.random() * (Math.log(bis) - Math.log(a))); if (t < 3600) { ende = t; aus = true; } }
+  const magnet = p.typ !== 'gG' && p.i >= o.iMagMin && ende <= 0.1, wer = p.typ === 'gG' ? 'gg' : magnet ? 'mag' : 'th';
+  $('ps-geraet').innerHTML = geraet(p.typ, p.In, false); psAusloeser(''); $('ps-start').disabled = true;
+  const fertig = () => {
+    gemessen = { i: p.i, t: Math.max(ende, 0.01), aus }; lauf = null; psZeichnen(gemessen); $('ps-start').disabled = false;
+    const svg = $('ps-geraet').firstElementChild; svg.setAttribute('data-aus', aus ? 1 : 0); psAusloeser(aus ? wer : '');
+    $('ps-urteil').textContent = aus ? `Ausgelöst nach ${zeit(ende)}, ${wer === 'mag' ? 'magnetisch durch den hohen Strom' : wer === 'th' ? 'thermisch durch Überlast' : 'der Schmelzleiter ist durchgebrannt'}.` : 'Nach 1 h nicht ausgelöst.';
+    Z.ps.log.unshift({ g: organName(p.typ, p.In), i: p.i, e: aus ? 'aus nach ' + zeit(ende) : 'nach 1 h noch ein', w: aus ? { mag: 'Magnetspule', th: 'Bimetall', gg: 'Schmelzleiter' }[wer] : 'keiner' }); Z.ps.log.length = Math.min(Z.ps.log.length, 8); psLog();
+  };
+  if (ruhig()) return fertig();
+  const L0 = Math.log(0.01), L1 = Math.log(Math.max(ende, 0.0101)), dauer = 350 + 1500 * (L1 - L0) / (Math.log(3600) - L0), start = performance.now(); lauf = {};
+  const tick = (n) => { const q = Math.min(1, (n - start) / dauer), t = Math.exp(L0 + (L1 - L0) * q); if (q >= 1) return fertig(); psZeichnen({ i: p.i, t }); $('ps-urteil').textContent = `Strom fließt seit ${zeit(t)}.`; lauf.id = requestAnimationFrame(tick); };
+  lauf.id = requestAnimationFrame(tick);
+}
+function psLog() { $('ps-protokoll').hidden = !Z.ps.log.length; $('ps-zeilen').innerHTML = Z.ps.log.map((r) => `<tr><td class="code">${esc(r.g)}</td><td class="code">${nk(r.i)} A</td><td>${esc(r.e)}</td><td>${esc(r.w)}</td></tr>`).join(''); }
+
+/* ---------- Planspiel ---------- */
+const spSumme = () => Z.sp.a.reduce((s, x) => s + (x.punkte || 0), 0);
+function spListe() {
+  $('sp-liste').innerHTML = AUFTRAEGE.map((a, n) => { const x = Z.sp.a[n]; return `<li><button type="button" data-nr="${n}" ${n === Z.sp.nr ? 'aria-current="true"' : ''}><span>${a.titel}</span><span class="code">${x.punkte === null ? '' : x.punkte}</span></button></li>`; }).join('');
+  $('sp-punkte').textContent = spSumme(); if (document.activeElement !== $('sp-team')) $('sp-team').value = Z.sp.team;
+}
+function spAuftrag() {
+  const a = AUFTRAEGE[Z.sp.nr], x = Z.sp.a[Z.sp.nr], zu = x.punkte !== null;
+  $('sp-titel').textContent = a.titel; $('sp-text').textContent = a.text;
+  $('sp-daten').innerHTML = [['Verbraucher', a.last], ['Netz', a.ph === 3 ? 'Drehstrom 400\u00a0V, <span style="white-space:nowrap">TN-System</span>' : 'Wechselstrom 230\u00a0V, <span style="white-space:nowrap">TN-System</span>'], ['Betriebsstrom I_b', nk(a.ib) + ' A'], a.ie && [ieName(a), `${a.ie} A für ${nk(a.te, 2)} s`], ['Leitungslänge', a.l + ' m'], a.f < 1 && ['Häufungsfaktor', nk(a.f, 2)], ['Schleifenimpedanz am Verteiler', nk(a.zv, 2) + ' Ω'], ['Umgebung', '25 °C']].filter(Boolean).map(([k, v]) => `<div><dt>${fx(k)}</dt><dd>${v}</dd></div>`).join('');
+  $('sp-va').innerHTML = VA.map((v) => `<span><input type="radio" name="sp-va" id="sp-va-${v}" value="${v}" ${x.va === v ? 'checked' : ''} ${zu ? 'disabled' : ''}><label for="sp-va-${v}">${skizze(v)}${v}</label></span>`).join('');
+  $('sp-ad').innerHTML = seg('sp-ad', [2, 3], x.ad); $('sp-s').innerHTML = seg('sp-s', QS, x.s, (s) => nk(s)); $('sp-typ').innerHTML = seg('sp-typ', ['B', 'C', 'D', 'gG'], x.typ);
+  $('sp-in').innerHTML = optionen(inListe(x.typ), x.In, inText(x.typ));
+  $('sp-form').querySelectorAll('input, select').forEach((e) => { e.disabled = zu; });
+  $('sp-pruefen').hidden = zu; $('sp-loesung').hidden = zu || x.versuche < 2; $('sp-hinweis').textContent = zu ? '' : x.versuche ? `${x.versuche} ${x.versuche === 1 ? 'Abnahme' : 'Abnahmen'} nicht bestanden` : '';
+  spErgebnis();
+}
+function spErgebnis() {
+  const a = AUFTRAEGE[Z.sp.nr], x = Z.sp.a[Z.sp.nr], w = x.letzte; $('sp-ergebnis').hidden = !w; if (!w) return;
+  const r = abnahme(a, w), gut = bestanden(r), o = organ(w.typ, w.In), min = bestLoesung(a)[0].s;
+  $('sp-urteil').textContent = x.gezeigt ? 'Eine mögliche Lösung' : gut ? `Abnahme bestanden, ${x.punkte} Punkte` : 'Abnahme nicht bestanden';
+  $('sp-pruef').innerHTML = r.map((p) => `<li><span class="${p.ok === null ? 'marke-offen' : p.ok ? 'marke-ok' : 'marke-nein'}">${p.ok === null ? 'offen' : p.ok ? 'erfüllt' : 'Mangel'}</span><b>${p.name}</b><small>${fx(p.ist)}, ${fx(p.soll)}</small></li>`).join('');
+  const f = $('sp-warum'); f.className = 'warum' + (gut ? '' : ' warum--nein');
+  f.innerHTML = fx(gut ? a.warum + (w.s > min ? ` ${nk(min)} mm² hätten gereicht.` : '') : tipp(r, a));
+  $('sp-weiter').hidden = !gut; $('sp-weiter').textContent = Z.sp.a.every((q) => q.punkte !== null) ? 'Zum Wissenstest' : 'Nächster Auftrag';
+  const l = [{ i: a.ib, text: `I_b ${nk(a.ib)} A` }, { i: ik(a, w.s), text: `I_k am Ende ${nk(ik(a, w.s), 0)} A` }]; if (r[2].ok !== null) l.push({ i: iz(w.s, a.va, a.ad) * a.f, text: `I_z ${nk(iz(w.s, a.va, a.ad) * a.f)} A` }); if (a.ie) l.push({ i: a.ie, text: `${ieName(a)} ${a.ie} A` });
+  zeichne($('sp-kurve'), { o, linien: l, punkt: a.ie ? { i: a.ie, t: a.te } : null, waag: 0.4 });
+}
+function tipp(r, a) {
+  const k = r.find((p) => p.ok === false).k;
+  return { verlegung: `Auftragstext genau lesen: Wo liegt die Leitung, wie gibt sie Wärme ab, und wie viele Adern führen Strom?${a.id === 'cee' ? ' Bei gemischter Verlegung zählt der ungünstigste Abschnitt.' : ''}`, ib: 'Das Schutzorgan muss den Betriebsstrom dauerhaft führen, darf aber die Steckdose nicht überlasten.', iz: r.find((p) => p.k === 'iz').regel2 ? 'Die Leitung trägt I_n zwar dauerhaft. Eine gG-Sicherung löst aber erst bei 1,6 · I_n sicher aus, das ist für diese Leitung zu spät. Größerer Querschnitt, kleinere Sicherung oder ein LS-Schalter helfen.' : 'Das Schutzorgan lässt mehr Strom zu, als die Leitung verträgt. Entweder den Querschnitt vergrößern oder den Bemessungsstrom verkleinern.', du: 'Auf der langen Strecke geht zu viel Spannung verloren. Hier hilft nur ein größerer Querschnitt.', ia: 'Beim Kurzschluss am Leitungsende fließt zu wenig Strom für eine schnelle Abschaltung. Ein größerer Querschnitt erhöht I_k, eine andere Charakteristik senkt I_a.', ie: 'Beim Einschalten erreicht der Strom das Toleranzband. Eine trägere Charakteristik oder ein höherer Bemessungsstrom hilft.' }[k];
+}
+function spLesen() { const x = Z.sp.a[Z.sp.nr], d = new FormData($('sp-form')); x.va = d.get('sp-va') || ''; x.ad = +d.get('sp-ad'); x.s = +d.get('sp-s'); x.typ = d.get('sp-typ'); x.In = +$('sp-in').value; return x; }
+function spPruefen() {
+  const a = AUFTRAEGE[Z.sp.nr], x = spLesen(); if (x.punkte !== null) return;
+  if (!x.va) { $('sp-hinweis').textContent = 'Bitte zuerst eine Verlegeart wählen.'; $('sp-va-A1').focus(); return; }
+  x.letzte = { va: x.va, ad: x.ad, s: x.s, typ: x.typ, In: x.In };
+  if (bestanden(abnahme(a, x.letzte))) x.punkte = Math.max(0, 100 - 20 * x.versuche - 10 * (QS.indexOf(x.s) - QS.indexOf(bestLoesung(a)[0].s))); else x.versuche++;
+  spListe(); spAuftrag(); $('sp-urteil').focus({ preventScroll: true }); $('sp-ergebnis').scrollIntoView({ block: 'nearest', behavior: ruhig() ? 'auto' : 'smooth' });
+}
+function spLoesung() { const a = AUFTRAEGE[Z.sp.nr], x = Z.sp.a[Z.sp.nr], b = bestLoesung(a)[0]; Object.assign(x, { va: a.va, ad: a.ad, s: b.s, typ: b.typ, In: b.In, punkte: 0, gezeigt: true }); x.letzte = { va: a.va, ad: a.ad, s: b.s, typ: b.typ, In: b.In }; spListe(); spAuftrag(); $('sp-urteil').focus(); }
+function spWeiter() { const n = AUFTRAEGE.length; for (let k = 1; k <= n; k++) { const i = (Z.sp.nr + k) % n; if (Z.sp.a[i].punkte === null) { spWaehle(i); return; } } location.hash = 'wissenstest'; }
+function spWaehle(i) { Z.sp.nr = i; spListe(); spAuftrag(); $('sp-titel').focus({ preventScroll: true }); $('sp-feld').scrollIntoView({ block: 'nearest', behavior: ruhig() ? 'auto' : 'smooth' }); }
+function spKopie() {
+  const t = [`Planspiel Abschaltzeit${Z.sp.team ? ', Team ' + Z.sp.team : ''}: ${spSumme()} von 900 Punkten`, ...AUFTRAEGE.map((a, n) => { const x = Z.sp.a[n]; return `${a.titel}: ${x.punkte === null ? 'offen' : x.gezeigt ? 'Lösung angesehen, 0 Punkte' : `${x.punkte} Punkte, ${nk(x.s)} mm² mit ${organName(x.typ, x.In)}, ${x.versuche} nicht bestandene Abnahmen`}`; })].join('\n');
+  const m = $('sp-meldung'); Promise.resolve().then(() => navigator.clipboard.writeText(t)).then(() => { m.textContent = 'Ergebnis kopiert.'; }).catch(() => { m.textContent = 'Kopieren ist hier gesperrt. Bitte die Punkte ablesen.'; });
+}
+let sicher = false;
+function spNeu() { const b = $('sp-neu'); if (!sicher) { sicher = true; b.textContent = 'Wirklich alles löschen?'; setTimeout(() => { sicher = false; b.textContent = 'Neu beginnen'; }, 4000); return; } sicher = false; b.textContent = 'Neu beginnen'; Z.sp = { nr: 0, team: Z.sp.team, a: AUFTRAEGE.map(frisch) }; spListe(); spAuftrag(); $('sp-meldung').textContent = 'Alle Aufträge sind wieder offen.'; }
+
+/* ---------- Wissenstest ---------- */
+const mische = (a) => { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
+function quFrage(q, benutzt) {
+  if (q.art === 'skizze') return { ...q, art: 'eine', bild: q.soll, f: 'Welche Verlegeart zeigt die Skizze?', a: [q.soll, ...mische(VA.filter((v) => v !== q.soll)).slice(0, 3)], e: `${q.soll}: ${VA_TEXT[q.soll]}.`, r: 1 };
+  if (q.art === 'farbe') { const f = mische(FARBEN.filter((x) => !benutzt.has(x[0])))[0]; benutzt.add(f[0]); const g = `${f[0]} A`; return { ...q, art: 'eine', f: `Welche Kennfarbe hat ein Schmelzeinsatz mit ${g}?`, a: [f[1], ...mische([...new Set(FARBEN.map((x) => x[1]))].filter((x) => x !== f[1])).slice(0, 3)], farbig: true, e: `${g} ist ${f[1]} gekennzeichnet.`, r: 1 }; }
+  return { r: 1, ...q };
+}
+function quStart(thema, anzahl) {
+  const pool = FRAGEN.filter((q) => thema === 'alle' || q.t === thema), benutzt = new Set(); let w;
+  if (thema === 'alle' && anzahl < 90) { const je = Object.keys(THEMEN).map((t) => mische(pool.filter((q) => q.t === t))); w = [...je[0].slice(0, 2), ...je[1].slice(0, 2), ...je[2].slice(0, 3), ...je[3].slice(0, 3)]; } else w = mische(pool).slice(0, anzahl);
+  Z.qu = { thema, anzahl, nr: 0, fr: mische(w).map((q) => { const x = quFrage(q, benutzt); if (x.a) x.folge = mische(x.a.map((_, i) => i)); return x; }), erg: [], antwort: null }; quZeigen();
+}
+function quZeigen(fokus) {
+  const s = Z.qu, n = s.fr.length; $('qu-thema').value = s.thema; $('qu-anzahl').value = String(s.anzahl);
+  const ri = s.erg.filter((e) => e.ok).length; $('qu-stand').textContent = `${s.erg.length} von ${n} beantwortet, ${ri} richtig`; $('qu-balken').style.transform = `scaleX(${s.erg.length / n})`;
+  if (s.nr >= n) return quEnde(fokus);
+  const q = s.fr[s.nr], fertig = s.antwort !== null, w = s.antwort || [];
+  let h = `<p class="leise">Frage ${s.nr + 1} von ${n}: ${THEMEN[q.t][0]}</p><h2 id="qu-titel" tabindex="-1">${fx(q.f)}</h2>`;
+  if (q.bild) h += skizze(q.bild); if (q.kl) h += `<svg class="kurve" id="qu-kurve" role="img" aria-label="Kennlinie ${organName(q.kl[0], q.kl[1])} zum Ablesen"></svg>`;
+  h += '<form id="qu-form">';
+  if (q.art === 'zahl') h += `<div class="zahl"><input type="text" inputmode="decimal" id="qu-zahl" autocomplete="off" aria-label="Antwort in ${q.eh}" value="${fertig ? esc(w[0]) : ''}" ${fertig ? 'disabled' : ''}><span class="code">${q.eh}</span></div>`;
+  else h += `<fieldset class="antw"><legend>${q.art === 'mehr' ? 'Mehrere Antworten sind richtig' : 'Eine Antwort ist richtig'}</legend>${q.folge.map((i) => { const r = i < q.r, g = w.includes(i); return `<label class="${fertig && r ? 'richtig' : fertig && g ? 'falsch' : ''}"><input type="${q.art === 'mehr' ? 'checkbox' : 'radio'}" name="qu" value="${i}" ${g ? 'checked' : ''} ${fertig ? 'disabled' : ''}><span>${q.farbig ? `<i class="chip" style="background:${kf(q.a[i])}"></i> ` : ''}${q.a[i]}</span>${fertig && (r || g) ? `<small>${r ? (g ? 'richtig gewählt' : 'wäre richtig') : 'nicht richtig'}</small>` : ''}</label>`; }).join('')}</fieldset>`;
+  if (fertig) { const ok = s.erg.at(-1).ok; h += `<p class="warum ${ok ? '' : 'warum--nein'}" role="status"><strong>${ok ? 'Richtig.' : 'Nicht richtig.'}</strong> ${fx(q.e)}</p>`; }
+  h += `<div class="tat"><button class="btn btn--voll" type="submit">${fertig ? (s.nr + 1 < n ? 'Nächste Frage' : 'Auswertung zeigen') : 'Antwort prüfen'}</button><span class="klein" id="qu-hinweis" role="status"></span></div></form>`;
+  $('qu-feld').innerHTML = h; $('qu-form').addEventListener('submit', quSenden);
+  if (q.kl) quKurve(); if (fokus) $('qu-titel').focus({ preventScroll: true });
+}
+function quKurve() { const s = Z.qu, q = s && s.fr[s.nr]; if (q && q.kl && $('qu-kurve')) zeichne($('qu-kurve'), { o: organ(q.kl[0], q.kl[1]), waag: q.kl[2], linien: s.antwort ? [{ i: q.soll, text: `${q.soll} A`, art: 'i' }] : [] }); }
+function quSenden(e) {
+  e.preventDefault(); const s = Z.qu, q = s.fr[s.nr];
+  if (s.antwort !== null) { s.nr++; s.antwort = null; quZeigen(true); $('v-wissenstest').scrollIntoView({ block: 'start' }); return; }
+  let ok, w;
+  if (q.art === 'zahl') { const roh = $('qu-zahl').value.trim(), z = zahl(roh); if (!Number.isFinite(z)) { $('qu-hinweis').textContent = 'Bitte eine Zahl eingeben.'; $('qu-zahl').focus(); return; } w = [roh]; ok = z >= q.von && z <= q.bis; }
+  else { w = [...document.querySelectorAll('#qu-form input:checked')].map((x) => +x.value); if (!w.length) { $('qu-hinweis').textContent = 'Bitte eine Antwort wählen.'; return; } ok = w.length === q.r && w.every((i) => i < q.r); }
+  s.antwort = w; s.erg.push({ t: q.t, ok }); quZeigen(); const b = document.querySelector('#qu-form button'); b.focus({ preventScroll: true }); b.scrollIntoView({ block: 'nearest' });
+}
+/* 6000, 6.000, 17,4 und 17.4 gelten als Zahl */
+const zahl = (s) => { let t = s.replace(/\s|[a-zA-Z]/g, ''); if (/^\d{1,3}(\.\d{3})+(,\d+)?$/.test(t)) t = t.replace(/\./g, ''); return t === '' ? NaN : Number(t.replace(',', '.')); };
+function quEnde(fokus) {
+  const s = Z.qu, ri = s.erg.filter((e) => e.ok).length, n = s.fr.length;
+  const z = Object.keys(THEMEN).filter((t) => s.erg.some((e) => e.t === t)).map((t) => { const alle = s.erg.filter((e) => e.t === t), g = alle.filter((e) => e.ok).length; return `<tr><td>${THEMEN[t][0]}</td><td class="code">${g} von ${alle.length}</td><td>${g === alle.length ? 'sitzt' : `Skript Seite ${THEMEN[t][1]}`}</td></tr>`; }).join('');
+  $('qu-feld').innerHTML = `<h2 id="qu-titel" tabindex="-1">${ri} von ${n} Fragen richtig</h2><div class="rollen"><table><thead><tr><th>Thema</th><th>Richtig</th><th>Nachlesen</th></tr></thead><tbody>${z}</tbody></table></div><div class="tat"><button class="btn btn--voll" type="button" id="qu-nochmal">Neuen Test starten</button><a class="btn" href="#planspiel" style="text-decoration:none">Zum Planspiel</a></div>`;
+  $('qu-nochmal').addEventListener('click', () => quStart(s.thema, s.anzahl)); if (fokus) $('qu-titel').focus({ preventScroll: true });
+}
+
+/* ---------- Tabellen ---------- */
+function tabellen() {
+  $('ta-iz').innerHTML = `<thead><tr class="ober"><th rowspan="2" scope="col">mm²</th>${VA.map((v) => `<th class="erst" colspan="2" scope="colgroup">${v}</th>`).join('')}</tr><tr>${VA.map(() => '<th class="erst" scope="col">2</th><th scope="col">3</th>').join('')}</tr></thead><tbody>${QS.map((s) => `<tr><td>${nk(s)}</td>${VA.map((v) => `<td class="erst">${nk(IZ[s][v][0])}</td><td>${nk(IZ[s][v][1])}</td>`).join('')}</tr>`).join('')}</tbody>`;
+  $('ta-farben').innerHTML = FARBEN.map(([i, f]) => `<li><i style="background:${kf(f)}"></i><b>${i} A</b><span>${f}</span></li>`).join('');
+  $('ta-ls').innerHTML = `<thead><tr><th>Typ</th><th>hält</th><th>löst in 1 h aus</th><th>magnetisch</th></tr></thead><tbody>${Object.entries(LS).map(([t, c]) => `<tr><td>${t}</td><td>${nk(c.i1, 2)}</td><td>${nk(c.i2, 2)}</td><td>${c.m1} bis ${c.m2}</td></tr>`).join('')}</tbody>`;
+  $('ta-gg').innerHTML = `<thead><tr><th>I<sub>n</sub></th><th>min 10 s</th><th>max 5 s</th><th>min 0,1 s</th><th>max 0,1 s</th></tr></thead><tbody>${GG_IN.map((i) => `<tr><td>${i}</td>${GG[i].slice(0, 4).map((w) => `<td>${w}</td>`).join('')}</tr>`).join('')}</tbody>`;
+}
+
+/* ---------- Navigation und Start ---------- */
+const SEITEN = ['pruefstand', 'planspiel', 'wissenstest', 'tabellen'];
+function seite() {
+  const h = SEITEN.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'pruefstand';
+  SEITEN.forEach((s) => { $('v-' + s).hidden = s !== h; }); document.querySelectorAll('.kopf nav a').forEach((a) => { if (a.hash === '#' + h) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  neuZeichnen();
+}
+function neuZeichnen() { if (!$('v-pruefstand').hidden && !lauf) psZeichnen(gemessen); if (!$('v-planspiel').hidden) spErgebnis(); if (!$('v-wissenstest').hidden) quKurve(); }
+function ereignisse() {
+  $('ps-typ').addEventListener('change', (e) => psSetze({ typ: e.target.value })); $('ps-in').addEventListener('change', (e) => psSetze({ In: +e.target.value }));
+  $('ps-s').addEventListener('change', (e) => psSetze({ s: +e.target.value })); $('ps-va').addEventListener('change', (e) => psSetze({ va: e.target.value }));
+  $('ps-regler').addEventListener('input', (e) => { const v = regZuI(+e.target.value); psSetze({ i: v < 100 ? Math.round(v * 2) / 2 : Math.round(v) }); });
+  $('ps-i').addEventListener('change', (e) => { const v = Number(e.target.value); psSetze({ i: Number.isFinite(v) && v > 0 ? Math.min(3000, Math.max(4, v)) : Z.ps.i }); });
+  $('ps-schnell').addEventListener('click', (e) => { const b = e.target.closest('[data-f]'); if (b) psSetze({ i: Math.min(3000, Math.round(Z.ps.In * b.dataset.f * 10) / 10) }); }); $('ps-start').addEventListener('click', psStart);
+  $('sp-liste').addEventListener('click', (e) => { const b = e.target.closest('[data-nr]'); if (b) { if (Z.sp.a[Z.sp.nr].punkte === null) spLesen(); spWaehle(+b.dataset.nr); } });
+  $('sp-form').addEventListener('submit', (e) => { e.preventDefault(); spPruefen(); });
+  $('sp-form').addEventListener('change', (e) => { const x = spLesen(); if (e.target.name === 'sp-typ') { if (!inListe(x.typ).includes(x.In)) x.In = 16; $('sp-in').innerHTML = optionen(inListe(x.typ), x.In, inText(x.typ)); } $('sp-hinweis').textContent = ''; });
+  $('sp-loesung').addEventListener('click', spLoesung); $('sp-weiter').addEventListener('click', spWeiter); $('sp-kopie').addEventListener('click', spKopie); $('sp-neu').addEventListener('click', spNeu);
+  $('sp-team').addEventListener('input', (e) => { Z.sp.team = e.target.value; });
+  $('qu-neu').addEventListener('click', () => quStart($('qu-thema').value, +$('qu-anzahl').value)); ['qu-thema', 'qu-anzahl'].forEach((i) => $(i).addEventListener('change', () => quStart($('qu-thema').value, +$('qu-anzahl').value)));
+  addEventListener('hashchange', () => { seite(); scrollTo(0, 0); }); let br = innerWidth; const ro = new ResizeObserver(() => { if (innerWidth !== br) { br = innerWidth; neuZeichnen(); } }); ro.observe(document.body);
+}
+function start(alt) {
+  if (alt && alt.ps && alt.sp && alt.sp.a.length === AUFTRAEGE.length) Z = alt;
+  $('ps-typ').innerHTML = seg('ps-typ', ['gG', 'Z', 'B', 'C', 'D'], Z.ps.typ); $('ps-s').innerHTML = optionen(QS, Z.ps.s, (s) => nk(s) + ' mm²'); $('ps-va').innerHTML = optionen(VA, Z.ps.va);
+  $('qu-thema').innerHTML = `<option value="alle">Alle Themen</option>${Object.entries(THEMEN).map(([k, v]) => `<option value="${k}">${v[0]}</option>`).join('')}`;
+  psAnzeigen(); psLog(); tabellen(); spListe(); spAuftrag(); if (Z.qu) quZeigen(); else quStart('alle', 10); ereignisse(); seite();
+}
+
+start();
+}
+</script>
+</body>
+</html>
